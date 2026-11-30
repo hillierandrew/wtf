@@ -2,12 +2,12 @@
   {
     "id": "1b8de29c9b",
     "name": "AMD Ryzen 7 9800X3D 8-Core 4nm AM5 104MB Cache 120W ZEN 5 CPU",
-    "price": 549.99,
+    "price": 529.98,
     "was": 689.0,
     "brand": "AMD",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "264908"
   },
   {
@@ -24,12 +24,12 @@
   {
     "id": "4e3c9e95a9",
     "name": "AMD Ryzen 9 9950X3D 16-Core/32Thread 4nm ZEN 5 CPU",
-    "price": 929.98,
+    "price": 799.98,
     "was": 999.0,
     "brand": "AMD",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "267978"
   },
   {
@@ -123,12 +123,12 @@
   {
     "id": "6b6a7ee6d1",
     "name": "Intel Core i5-14600KF Desktop Processor 14 cores (6P+8E) LGA1700",
-    "price": 329.99,
-    "was": null,
+    "price": 279.99,
+    "was": 329.99,
     "brand": "Intel",
     "kind": "intel",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "244472"
   },
   {
@@ -189,12 +189,12 @@
   {
     "id": "62c09ff9b0",
     "name": "AMD Ryzen 7 5800XT 8-Core/16-Thread 7nm ZEN 3 Processor",
-    "price": 359.0,
-    "was": null,
+    "price": 339.99,
+    "was": 359.0,
     "brand": "AMD",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "292416"
   },
   {

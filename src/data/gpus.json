@@ -13,12 +13,12 @@
   {
     "id": "19efa38d0a",
     "name": "ASUS Prime Radeon RX 9070 XT OC Edition GDDR6 Triple Fans",
-    "price": 1539.99,
-    "was": null,
+    "price": 1299.99,
+    "was": 1539.99,
     "brand": "ASUS",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "267968"
   },
   {
@@ -35,45 +35,45 @@
   {
     "id": "ee9febe999",
     "name": "Prime GeForce RTX 5070 OC Edition 12GB GDDR7",
-    "price": 1299.99,
-    "was": null,
+    "price": 1205.99,
+    "was": 1299.99,
     "brand": "ASUS",
     "kind": "nvidia",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "268301"
   },
   {
     "id": "ee138c181b",
     "name": "SAPPHIRE PULSE AMD RADEON RX 9060 XT GAMING OC 16GB GDDR6",
-    "price": 1149.0,
-    "was": null,
+    "price": 899.99,
+    "was": 1149.0,
     "brand": "SAPPHIRE",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "273994"
   },
   {
     "id": "6ee552c244",
     "name": "SAPPHIRE PULSE AMD RADEON RX 9070 XT 16GB GDDR6",
-    "price": 1399.0,
+    "price": 1649.99,
     "was": null,
     "brand": "SAPPHIRE",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "269139"
   },
   {
     "id": "588b489c72",
     "name": "SAPPHIRE PURE AMD RADEON RX 9060 XT GAMING OC 16GB GDDR6",
-    "price": 1159.0,
-    "was": null,
+    "price": 899.99,
+    "was": 1159.0,
     "brand": "SAPPHIRE",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "273993"
   },
   {
@@ -178,12 +178,12 @@
   {
     "id": "67e13adf85",
     "name": "GIGABYTE Radeon RX 9070 GAMING OC GDDR6 Triple Fans",
-    "price": 1369.0,
-    "was": null,
+    "price": 1099.99,
+    "was": 1369.0,
     "brand": "GIGABYTE",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "267626"
   },
   {
@@ -211,12 +211,12 @@
   {
     "id": "e3f8a2b698",
     "name": "ASUS Prime Radeon RX 9070 XT White OC Edition GDDR6 Triple Fans",
-    "price": 1569.99,
-    "was": null,
+    "price": 1449.99,
+    "was": 1569.99,
     "brand": "ASUS",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "281410"
   },
   {
@@ -366,12 +366,12 @@
   {
     "id": "5dd7494c3d",
     "name": "ZOTAC GAMING GeForce RTX 5060 Ti 8GB Twin Edge OC DLSS 4 GDDR7 128-bit",
-    "price": 809.99,
-    "was": null,
+    "price": 789.99,
+    "was": 809.99,
     "brand": "ZOTAC",
     "kind": "nvidia",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "295264"
   },
   {
@@ -432,12 +432,12 @@
   {
     "id": "2555a9980e",
     "name": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF OC GDDR7",
-    "price": 2129.0,
-    "was": null,
+    "price": 1949.0,
+    "was": 2129.0,
     "brand": "ZOTAC",
     "kind": "nvidia",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "290517"
   },
   {
@@ -454,23 +454,23 @@
   {
     "id": "4ca4befa5f",
     "name": "XFX Swift AMD Radeon RX 9070 GRE Triple Fan 12GB GDDR6",
-    "price": 1049.0,
-    "was": null,
+    "price": 899.99,
+    "was": 1049.0,
     "brand": "XFX",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "289825"
   },
   {
     "id": "c37bb50e38",
     "name": "XFX Swift AMD Radeon RX 9070 GRE White Triple Fan 12GB GDDR6",
-    "price": 1049.0,
-    "was": null,
+    "price": 899.99,
+    "was": 1049.0,
     "brand": "XFX",
     "kind": "amd",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "289824"
   },
   {
@@ -487,23 +487,23 @@
   {
     "id": "39f719ab24",
     "name": "INTEL ARC PRO B70 32GB GDDR6",
-    "price": 2799.99,
-    "was": null,
+    "price": 2399.99,
+    "was": 2799.99,
     "brand": "Intel",
     "kind": "intel",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "287504"
   },
   {
     "id": "07da7c3c49",
     "name": "ASUS Dual GeForce RTX 5070 12GB GDDR7 OC",
-    "price": 1269.99,
-    "was": null,
+    "price": 1199.99,
+    "was": 1269.99,
     "brand": "ASUS",
     "kind": "nvidia",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "ccId": "280464"
   },
   {
