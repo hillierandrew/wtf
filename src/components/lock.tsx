@@ -2,14 +2,17 @@ import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState 
 import { Mushrooms } from "@/components/mushrooms";
 
 const CODE = "1234";
+const WEB = "6969";
 const PHONE = "5678";
 const STORE = "7777";
 const SHOW = "6767";
 const MIND = "6666";
+const ZERO = "0000";
 const Storefront = lazy(() => import("@/components/storefront").then((mod) => ({ default: mod.Storefront })));
 const Phone = lazy(() => import("@/components/phone").then((mod) => ({ default: mod.Phone })));
 const GlassStore = lazy(() => import("@/components/glass-store").then((mod) => ({ default: mod.GlassStore })));
 const Spread = lazy(() => import("@/components/spread").then((mod) => ({ default: mod.Spread })));
+const Zero = lazy(() => import("@/components/zero").then((mod) => ({ default: mod.Zero })));
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK"] as const;
 
 export const DoorLock = createContext<() => void>(() => {});
@@ -35,14 +38,16 @@ function tone(kind: "tap" | "no" | "yes") {
   }
 }
 
+type Door = "wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread" | "zero";
+
 export function Gate({ children }: { children: React.ReactNode }) {
-  const [door, setDoor] = useState<"wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread">("closed");
+  const [door, setDoor] = useState<Door>("closed");
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem("drew-gate");
-      setDoor(saved === "spread" ? "spread" : saved === "glass" ? "glass" : saved === "store" ? "store" : saved === "phone" ? "phone" : saved === "1" ? "site" : "closed");
+      setDoor(saved === "zero" ? "zero" : saved === "spread" ? "spread" : saved === "glass" ? "glass" : saved === "store" ? "store" : saved === "phone" ? "phone" : saved === "1" ? "site" : "closed");
     } catch {
       setDoor("closed");
     }
@@ -54,9 +59,9 @@ export function Gate({ children }: { children: React.ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [show]);
 
-  function enter(next: "site" | "phone" | "store" | "glass" | "spread", intro = false) {
+  function enter(next: Exclude<Door, "wait" | "closed">, intro = false) {
     try {
-      sessionStorage.setItem("drew-gate", next === "spread" ? "spread" : next === "glass" ? "glass" : next === "store" ? "store" : next === "phone" ? "phone" : "1");
+      sessionStorage.setItem("drew-gate", next === "site" ? "1" : next);
     } catch {
       /* the door still opens for this visit */
     }
@@ -75,6 +80,14 @@ export function Gate({ children }: { children: React.ReactNode }) {
   }
 
   if (door === "wait") return <div className="min-h-dvh bg-[#141210]" />;
+  if (door === "zero") {
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+        <Zero onLock={lock} />
+      </Suspense>
+    );
+  }
+
   if (door === "spread") {
     return (
       <Suspense fallback={<div className="min-h-dvh bg-[#07110c]" />}>
@@ -138,7 +151,7 @@ function playUwu() {
   void audio.play().catch(() => {});
 }
 
-function Lock({ onOpen }: { onOpen: (next: "site" | "phone" | "store" | "glass" | "spread", intro?: boolean) => void }) {
+function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, intro?: boolean) => void }) {
   const [digits, setDigits] = useState("");
   const [state, setState] = useState<"armed" | "denied" | "open">("armed");
   const [showPad, setShowPad] = useState(true);
@@ -159,7 +172,13 @@ function Lock({ onOpen }: { onOpen: (next: "site" | "phone" | "store" | "glass" 
       window.setTimeout(() => onOpen("spread"), 280);
       return;
     }
-    if (value === CODE || value === PHONE || value === STORE) {
+    if (value === ZERO) {
+      setState("open");
+      tone("yes");
+      window.setTimeout(() => onOpen("zero"), 280);
+      return;
+    }
+    if (value === CODE || value === WEB || value === PHONE || value === STORE) {
       setState("open");
       tone("yes");
       window.setTimeout(() => onOpen(value === STORE ? "store" : value === PHONE ? "phone" : "site"), 480);
