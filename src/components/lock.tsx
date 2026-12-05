@@ -8,11 +8,13 @@ const STORE = "7777";
 const SHOW = "6767";
 const MIND = "6666";
 const ZERO = "0000";
+const FIT = "2000";
 const Storefront = lazy(() => import("@/components/storefront").then((mod) => ({ default: mod.Storefront })));
 const Phone = lazy(() => import("@/components/phone").then((mod) => ({ default: mod.Phone })));
 const GlassStore = lazy(() => import("@/components/glass-store").then((mod) => ({ default: mod.GlassStore })));
 const Spread = lazy(() => import("@/components/spread").then((mod) => ({ default: mod.Spread })));
 const Zero = lazy(() => import("@/components/zero").then((mod) => ({ default: mod.Zero })));
+const Fit = lazy(() => import("@/components/fit").then((mod) => ({ default: mod.Fit })));
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK"] as const;
 
 export const DoorLock = createContext<() => void>(() => {});
@@ -38,7 +40,7 @@ function tone(kind: "tap" | "no" | "yes") {
   }
 }
 
-type Door = "wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread" | "zero";
+type Door = "wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit";
 
 export function Gate({ children }: { children: React.ReactNode }) {
   const [door, setDoor] = useState<Door>("closed");
@@ -47,7 +49,7 @@ export function Gate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem("drew-gate");
-      setDoor(saved === "zero" ? "zero" : saved === "spread" ? "spread" : saved === "glass" ? "glass" : saved === "store" ? "store" : saved === "phone" ? "phone" : saved === "1" ? "site" : "closed");
+      setDoor(saved === "fit" ? "fit" : saved === "zero" ? "zero" : saved === "spread" ? "spread" : saved === "glass" ? "glass" : saved === "store" ? "store" : saved === "phone" ? "phone" : saved === "1" ? "site" : "closed");
     } catch {
       setDoor("closed");
     }
@@ -80,6 +82,14 @@ export function Gate({ children }: { children: React.ReactNode }) {
   }
 
   if (door === "wait") return <div className="min-h-dvh bg-[#141210]" />;
+  if (door === "fit") {
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+        <Fit onLock={lock} />
+      </Suspense>
+    );
+  }
+
   if (door === "zero") {
     return (
       <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
@@ -176,6 +186,12 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
       setState("open");
       tone("yes");
       window.setTimeout(() => onOpen("zero"), 280);
+      return;
+    }
+    if (value === FIT) {
+      setState("open");
+      tone("yes");
+      window.setTimeout(() => onOpen("fit"), 280);
       return;
     }
     if (value === CODE || value === WEB || value === PHONE || value === STORE) {
