@@ -2,24 +2,24 @@
   {
     "id": "437bf83536",
     "name": "CORSAIR 3500X RS-R ARGB Mid-Tower PC Case, Black",
-    "price": 114.99,
-    "was": 154.99,
+    "price": 154.99,
+    "was": null,
     "brand": "CORSAIR",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "275911",
     "member": 109.99
   },
   {
     "id": "7b7228d36f",
     "name": "CORSAIR FRAME 4000D RS ARGB, Black",
-    "price": 114.99,
-    "was": 154.99,
+    "price": 154.99,
+    "was": null,
     "brand": "CORSAIR",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "265522"
   },
   {
@@ -58,12 +58,12 @@
   {
     "id": "9a46f342eb",
     "name": "Phanteks XT Pro Ultra DRGB Mid tower Case, Black",
-    "price": 99.99,
-    "was": 119.99,
+    "price": 119.99,
+    "was": null,
     "brand": "Phanteks",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "259151"
   },
   {
@@ -80,12 +80,12 @@
   {
     "id": "4d02f4a913",
     "name": "DeepCool CG530 4F ATX Panoramic case, Black, 4x Pre-installed PWM ARG",
-    "price": 74.99,
-    "was": 104.99,
+    "price": 104.99,
+    "was": null,
     "brand": "DeepCool",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "268388"
   },
   {
@@ -124,12 +124,12 @@
   {
     "id": "33ebed6029",
     "name": "Phanteks XT Pro Mid tower Case, Black",
-    "price": 79.99,
-    "was": 94.99,
+    "price": 94.99,
+    "was": null,
     "brand": "Phanteks",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "259089"
   },
   {
@@ -146,12 +146,12 @@
   {
     "id": "9d9a47894c",
     "name": "be quiet! Dark Base Pro 901 Black",
-    "price": 354.99,
+    "price": 384.99,
     "was": 449.99,
     "brand": "be quiet!",
     "kind": "full",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "249386"
   },
   {
@@ -179,12 +179,12 @@
   {
     "id": "32b07987e4",
     "name": "CORSAIR iCUE LINK 3500X RGB Mid-Tower PC Case, Black",
-    "price": 209.99,
-    "was": null,
+    "price": 149.99,
+    "was": 209.99,
     "brand": "CORSAIR",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "258299"
   },
   {
@@ -256,12 +256,12 @@
   {
     "id": "0c9dd1c954",
     "name": "DarkFlash DRX70 Mesh ATX PC Case, 4x ARGB Fans Included, Black",
-    "price": 99.99,
-    "was": null,
+    "price": 79.99,
+    "was": 99.99,
     "brand": "DarkFlash",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "262775"
   },
   {
@@ -289,12 +289,12 @@
   {
     "id": "26f23fe953",
     "name": "CORSAIR iCUE LINK 3500X RGB Mid-Tower PC Case",
-    "price": 209.99,
-    "was": null,
+    "price": 149.99,
+    "was": 209.99,
     "brand": "CORSAIR",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "258304"
   },
   {
@@ -344,12 +344,12 @@
   {
     "id": "f3b83ca030",
     "name": "be quiet! LIGHT BASE 600 DX Black",
-    "price": 124.99,
+    "price": 134.99,
     "was": 204.99,
     "brand": "be quiet!",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "260427"
   },
   {
@@ -487,23 +487,23 @@
   {
     "id": "900922b7b2",
     "name": "MSI MAG PANO 100R PZ, Black",
-    "price": 129.99,
-    "was": 199.99,
+    "price": 199.99,
+    "was": null,
     "brand": "MSI",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "261355"
   },
   {
     "id": "ca2d63bc34",
     "name": "be quiet! Pure Base 501 Airflow Window ATX PC Case, White",
-    "price": 84.99,
+    "price": 94.99,
     "was": 154.99,
     "brand": "be quiet!",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "265427"
   },
   {
@@ -520,12 +520,12 @@
   {
     "id": "5e73459107",
     "name": "be quiet! Light Base 600 Black",
-    "price": 149.99,
+    "price": 164.99,
     "was": 254.99,
     "brand": "be quiet!",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "260430"
   },
   {
@@ -553,34 +553,34 @@
   {
     "id": "27ae68fef7",
     "name": "be quiet! Light Base 600 LX White",
-    "price": 149.99,
+    "price": 159.99,
     "was": 269.99,
     "brand": "be quiet!",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "260431"
   },
   {
     "id": "38addcc550",
     "name": "DarkFlash DRX70 Mesh ATX PC Case, 4x ARGB Fans Included, White",
-    "price": 99.99,
-    "was": null,
+    "price": 79.99,
+    "was": 99.99,
     "brand": "DarkFlash",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "262776"
   },
   {
     "id": "3d0b3f65fa",
     "name": "CORSAIR 3500X RS-R ARGB Mid-Tower PC Case, White",
-    "price": 114.99,
-    "was": 154.99,
+    "price": 154.99,
+    "was": null,
     "brand": "CORSAIR",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "275914"
   },
   {
@@ -762,12 +762,12 @@
   {
     "id": "5461daa7db",
     "name": "be quiet! PURE BASE 501 DX Black",
-    "price": 99.99,
+    "price": 109.99,
     "was": 189.99,
     "brand": "be quiet!",
     "kind": "mid",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "268481"
   },
   {
