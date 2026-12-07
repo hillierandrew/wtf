@@ -13,12 +13,12 @@
   {
     "id": "ae86bde1a2",
     "name": "CORSAIR VENGEANCE LPX 32GB (2x16GB) DDR4 3200MHz CL16 UDIMM",
-    "price": 359.99,
+    "price": 389.99,
     "was": 442.99,
     "brand": "CORSAIR",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "183957"
   },
   {
@@ -57,12 +57,12 @@
   {
     "id": "56d75188a9",
     "name": "G.SKILL Ripjaws V 32GB (2x16GB) DDR4 3200MHz CL16 UDIMM",
-    "price": 349.99,
-    "was": 379.99,
+    "price": 369.99,
+    "was": null,
     "brand": "G.SKILL",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "99478"
   },
   {
@@ -79,34 +79,34 @@
   {
     "id": "5aea3092cd",
     "name": "TEAMGROUP T-FORCE DELTA RGB 32GB (2x16GB) DDR5 6000MHz CL30 UDIMM",
-    "price": 845.99,
-    "was": 909.99,
+    "price": 909.99,
+    "was": null,
     "brand": "TEAMGROUP",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "246174"
   },
   {
     "id": "82443bcb61",
     "name": "TEAMGROUP T-FORCE DELTA RGB 32GB (2x16GB) DDR5 6000MHz CL30 UDIMM",
-    "price": 845.99,
-    "was": 909.99,
+    "price": 909.99,
+    "was": null,
     "brand": "TEAMGROUP",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "249812"
   },
   {
     "id": "d4f6388481",
     "name": "G.SKILL Ripjaws V 16GB (2x8GB) DDR4 3200MHz CL16 UDIMM",
-    "price": 194.99,
+    "price": 189.99,
     "was": null,
     "brand": "G.SKILL",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "94075"
   },
   {
@@ -134,12 +134,12 @@
   {
     "id": "67414eb9a2",
     "name": "G.SKILL Trident Z RGB 32GB (2x16GB) DDR4 3600MHz CL18 UDIMM",
-    "price": 404.99,
+    "price": 399.99,
     "was": null,
     "brand": "G.SKILL",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "151493"
   },
   {
@@ -156,34 +156,34 @@
   {
     "id": "485961bd9a",
     "name": "CORSAIR VENGEANCE RGB PRO 32GB (2x16GB) DDR4 3200MHz CL16 UDIMM",
-    "price": 379.99,
-    "was": 461.99,
+    "price": 461.99,
+    "was": null,
     "brand": "CORSAIR",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "187732"
   },
   {
     "id": "f0daf3deb7",
     "name": "G.SKILL Ripjaws V 32GB (2x16GB) DDR4 3600MHz CL16 UDIMM",
-    "price": 409.99,
+    "price": 399.99,
     "was": null,
     "brand": "G.SKILL",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "151485"
   },
   {
     "id": "e8ff7fb687",
     "name": "G.SKILL Ripjaws 32GB (2x16GB) DDR4 3200MHz CL22 1.20V SODIMM",
-    "price": 374.99,
+    "price": 359.99,
     "was": null,
     "brand": "G.SKILL",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "212138"
   },
   {
@@ -256,11 +256,11 @@
     "id": "8e9572fdd9",
     "name": "G.SKILL Ripjaws 16GB (1x16GB) DDR4 3200MHz CL22 1.20V SODIMM",
     "price": 179.99,
-    "was": 194.99,
+    "was": null,
     "brand": "G.SKILL",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "212142"
   },
   {
@@ -299,23 +299,23 @@
   {
     "id": "fa9e98c918",
     "name": "CORSAIR VENGEANCE 64GB (2x32GB) DDR5 5600MHz CL48 1.1V SODIMM",
-    "price": 1460.99,
-    "was": null,
+    "price": 1349.99,
+    "was": 1460.99,
     "brand": "CORSAIR",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "272372"
   },
   {
     "id": "a5eca1c726",
     "name": "CORSAIR VENGEANCE 16GB (1x16GB) DDR4 3200MHz CL22 1.20V SODIMM",
-    "price": 169.99,
-    "was": 221.99,
+    "price": 221.99,
+    "was": null,
     "brand": "CORSAIR",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "221688"
   },
   {
@@ -332,12 +332,12 @@
   {
     "id": "f2b6599c05",
     "name": "Kingston FURY Impact 64GB (2x32GB) DDR4 3200MHz CL20 1.2V SODIMM",
-    "price": 1289.99,
-    "was": null,
+    "price": 989.88,
+    "was": 1289.99,
     "brand": "Kingston",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "196257"
   },
   {
@@ -398,12 +398,12 @@
   {
     "id": "054cb09770",
     "name": "CORSAIR VENGEANCE 32GB (2x16GB) DDR5 5600MHz CL48 1.1V SODIMM",
-    "price": 649.99,
+    "price": 699.99,
     "was": 733.99,
     "brand": "CORSAIR",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "272370"
   },
   {
@@ -442,12 +442,12 @@
   {
     "id": "526e235e9d",
     "name": "Kingston FURY Impact 16GB (1x16GB) DDR4 3200MHz CL20 1.2V SODIMM",
-    "price": 329.99,
-    "was": null,
+    "price": 229.88,
+    "was": 329.99,
     "brand": "Kingston",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "196255"
   },
   {
@@ -541,12 +541,12 @@
   {
     "id": "3d6c2da9fe",
     "name": "Kingston FURY Impact 8GB (1x8GB) DDR4 3200MHz CL20 1.2V SODIMM",
-    "price": 149.99,
-    "was": null,
+    "price": 129.88,
+    "was": 149.99,
     "brand": "Kingston",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "212763"
   },
   {
@@ -596,12 +596,12 @@
   {
     "id": "46309f896e",
     "name": "CORSAIR VENGEANCE LPX 16GB (2x8GB) DDR4 3200MHz CL16 UDIMM",
-    "price": 199.99,
+    "price": 209.99,
     "was": 237.99,
     "brand": "CORSAIR",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "195081"
   },
   {
@@ -651,12 +651,12 @@
   {
     "id": "1af6a74f75",
     "name": "Kingston FURY Beast 16GB (2x8GB) DDR5 6000MHz CL30 UDIMM",
-    "price": 524.99,
-    "was": null,
+    "price": 459.88,
+    "was": 524.99,
     "brand": "Kingston",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "254578"
   },
   {
@@ -761,12 +761,12 @@
   {
     "id": "996d3f5c8b",
     "name": "CORSAIR VENGEANCE RGB 32GB (2x16GB) DDR5 6000MHz CL38 UDIMM",
-    "price": 674.99,
+    "price": 714.99,
     "was": 831.99,
     "brand": "CORSAIR",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "295478"
   },
   {
@@ -794,23 +794,23 @@
   {
     "id": "a9635de060",
     "name": "KLEVV - 32GB (1x32GB) DDR4 3200MHz CL22 1.20V SODIMM",
-    "price": 329.99,
-    "was": 339.99,
+    "price": 339.99,
+    "was": null,
     "brand": "KLEVV",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "294038"
   },
   {
     "id": "51a73ac54d",
     "name": "KLEVV - 16GB (1x16GB) DDR4 3200MHz CL22 1.20V SODIMM",
-    "price": 164.99,
-    "was": 174.99,
+    "price": 174.99,
+    "was": null,
     "brand": "KLEVV",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "294037"
   },
   {
@@ -827,23 +827,23 @@
   {
     "id": "e324e0a571",
     "name": "KLEVV CRAS V RGB 32GB (2x16GB) DDR5 6000MHz CL28 UDIMM",
-    "price": 749.99,
-    "was": 779.99,
+    "price": 779.99,
+    "was": null,
     "brand": "KLEVV",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "289602"
   },
   {
     "id": "fe646cfb7b",
     "name": "KLEVV BOLT X 32GB (2x16GB) DDR4 3200MHz CL16 UDIMM",
-    "price": 349.99,
-    "was": 359.99,
+    "price": 359.99,
+    "was": null,
     "brand": "KLEVV",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "289601"
   },
   {
@@ -893,23 +893,23 @@
   {
     "id": "ccdbd2c284",
     "name": "KLEVV FIT V 32GB (2x16GB) DDR5 6000MHz CL30 UDIMM",
-    "price": 679.99,
-    "was": 709.99,
+    "price": 709.99,
+    "was": null,
     "brand": "KLEVV",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "289592"
   },
   {
     "id": "53283c5f38",
     "name": "KLEVV FIT V 32GB (2x16GB) DDR5 6000MHz CL30 UDIMM",
-    "price": 679.99,
-    "was": 709.99,
+    "price": 709.99,
+    "was": null,
     "brand": "KLEVV",
     "kind": "desktop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "289591"
   },
   {
@@ -1036,12 +1036,12 @@
   {
     "id": "76b67b9d73",
     "name": "Kingston ValueRAM 32GB (1x32GB) DDR4 3200MHz CL22 1.20V SODIMM",
-    "price": 640.99,
-    "was": null,
+    "price": 399.88,
+    "was": 640.99,
     "brand": "Kingston",
     "kind": "laptop",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "196297"
   },
   {
@@ -1135,12 +1135,12 @@
   {
     "id": "f274988331",
     "name": "Kingston FURY Impact 64GB (2x32GB) DDR4 3200MHz CL20 1.2V SODIMM(Open Box)",
-    "price": 1031.99,
-    "was": null,
+    "price": 791.9,
+    "was": 1031.99,
     "brand": "Kingston",
     "kind": "laptop",
     "open": true,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "235698"
   },
   {
