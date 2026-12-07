@@ -14,25 +14,25 @@
   {
     "id": "1dba30d81d",
     "name": "ASUS NUC 15 Pro Slim Intel Core 7 240H 16GB RAM 512GB SSD Win11P",
-    "price": 2099.0,
-    "was": null,
+    "price": 1499.0,
+    "was": 2099.0,
     "brand": "ASUS",
     "kind": "business",
     "open": false,
     "ccId": "279048",
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "member": 1399.0
   },
   {
     "id": "69ea8ffa3d",
     "name": "Lenovo Legion T5i Ultra 7 265F RTX 5070 Ti 32GB RAM 1TB SSD Win11H",
-    "price": 3999.0,
+    "price": 3699.0,
     "was": 4599.0,
     "brand": "Lenovo",
     "kind": "gaming",
     "open": false,
     "ccId": "296618",
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "member": 3499.0
   },
   {
@@ -50,13 +50,13 @@
   {
     "id": "49f659f98f",
     "name": "ASUS NUC 15 Pro Slim Intel Ultra 5 225H 16GB RAM 512GB SSD Win11P",
-    "price": 1999.0,
-    "was": null,
+    "price": 1299.0,
+    "was": 1999.0,
     "brand": "ASUS",
     "kind": "business",
     "open": false,
     "ccId": "295504",
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "member": 1199.0
   },
   {
@@ -74,13 +74,13 @@
   {
     "id": "2d691667d4",
     "name": "ASUS NUC 15 Pro+ Ultra 5 225H 16GB RAM 512GB SSD Win11H",
-    "price": 1799.0,
-    "was": null,
+    "price": 1149.0,
+    "was": 1799.0,
     "brand": "ASUS",
     "kind": "consumer",
     "open": false,
     "ccId": "295490",
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "member": 1199.0
   },
   {
@@ -98,13 +98,13 @@
   {
     "id": "28159a882f",
     "name": "Lenovo Legion T5i Ultra 7 265F RTX 5060 Ti 32GB RAM 1TB SSD Win11H",
-    "price": 3299.0,
-    "was": 3999.0,
+    "price": 3999.0,
+    "was": null,
     "brand": "Lenovo",
     "kind": "gaming",
     "open": false,
     "ccId": "289695",
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "member": 2799.0
   },
   {
@@ -121,24 +121,24 @@
   {
     "id": "1d860cb78b",
     "name": "Lenovo ThinkCentre Neo 50q - Intel i5 13420H 16GB RAM 256GB SSD Win11P",
-    "price": 1399.0,
-    "was": null,
+    "price": 999.0,
+    "was": 1399.0,
     "brand": "Lenovo",
     "kind": "business",
     "open": false,
     "ccId": "246167",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "44bed60582",
     "name": "Lenovo ThinkCentre Neo 50q Intel i5-13420H 8GB RAM 256GB SSD Win11P",
-    "price": 815.88,
+    "price": 791.88,
     "was": 1199.0,
     "brand": "Lenovo",
     "kind": "business",
     "open": false,
     "ccId": "248119",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "b3f9c291ed",
@@ -308,13 +308,13 @@
   {
     "id": "3865920c2e",
     "name": "ASUS V500 Ryzen 7 260 16GB RAM 1TB SSD Win11H",
-    "price": 1399.0,
-    "was": 1799.0,
+    "price": 1799.0,
+    "was": null,
     "brand": "ASUS",
     "kind": "consumer",
     "open": false,
     "ccId": "295100",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "4233efe77d",
@@ -374,13 +374,13 @@
   {
     "id": "5cfb590352",
     "name": "ASUS V500 Mini Tower Intel i7 13620H 16GB RAM 512GB SSD Win11H",
-    "price": 999.0,
-    "was": 1399.0,
+    "price": 1399.0,
+    "was": null,
     "brand": "ASUS",
     "kind": "consumer",
     "open": false,
     "ccId": "293928",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "607981023c",
@@ -407,13 +407,13 @@
   {
     "id": "ac04ab659d",
     "name": "MSI Codex R2 Intel i7 14700F RTX 5060 32GB RAM 2TB SSD Win11H",
-    "price": 2499.0,
-    "was": null,
+    "price": 2299.0,
+    "was": 2499.0,
     "brand": "MSI",
     "kind": "gaming",
     "open": false,
     "ccId": "292896",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "ab1d4fcbab",
@@ -473,13 +473,13 @@
   {
     "id": "739cb7a8be",
     "name": "ASUS NUC 15 Pro Slim Intel Ultra 5 225H 16GB RAM 1TB SSD Win11 Pro",
-    "price": 2199.0,
-    "was": null,
+    "price": 1299.0,
+    "was": 2199.0,
     "brand": "ASUS",
     "kind": "business",
     "open": false,
     "ccId": "291417",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "a9a8ea5da9",
@@ -551,12 +551,12 @@
     "id": "b35ccf47ee",
     "name": "Hello Kitty AMD Ryzen 7 5700 GeForce RTX 5060 16GB RAM 1TB SSD W11H",
     "price": 1599.0,
-    "was": 1799.0,
+    "was": 1899.0,
     "brand": "Hello Kitty",
     "kind": "gaming",
     "open": false,
     "ccId": "288201",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "0a02886f0b",
@@ -594,13 +594,13 @@
   {
     "id": "e6629e9cbe",
     "name": "MSI Codex R2 Ultra 7 265 RTX 5060 Ti 32GB RAM 2TB SSD Win11H",
-    "price": 2599.0,
-    "was": 2899.0,
+    "price": 2899.0,
+    "was": null,
     "brand": "MSI",
     "kind": "gaming",
     "open": false,
     "ccId": "284890",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "8f78e4d9c8",
@@ -727,13 +727,13 @@
   {
     "id": "3f6e5102d0",
     "name": "ASUS NUC 15 Pro+ Ultra 7 255H 32GB RAM 1TB SSD Win11H",
-    "price": 2849.0,
-    "was": null,
+    "price": 1999.0,
+    "was": 2849.0,
     "brand": "ASUS",
     "kind": "consumer",
     "open": false,
     "ccId": "295493",
-    "updated": "2026-11-23"
+    "updated": "2026-12-07"
   },
   {
     "id": "5671258a4e",
