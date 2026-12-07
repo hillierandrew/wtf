@@ -14,12 +14,12 @@
   {
     "id": "0d0069fd1e",
     "name": "ASUS M605 ROG FALCHION ACE HFX/HFX/CA/PBT Gaming Keyboard.",
-    "price": 179.99,
-    "was": 289.99,
+    "price": 289.99,
+    "was": null,
     "brand": "ASUS",
     "kind": "keyboard-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "261510"
   },
   {
@@ -36,23 +36,23 @@
   {
     "id": "b4699c6e1b",
     "name": "RAZER Basilisk V3 Wired Gaming Mouse (RZ01-04000100-R3U1)",
-    "price": 47.99,
+    "price": 54.99,
     "was": 99.99,
     "brand": "RAZER",
     "kind": "mouse-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "214824"
   },
   {
     "id": "ff7cefda93",
     "name": "RAZER Huntsman V3 Pro TKL Esports Gaming Keyboard",
-    "price": 199.99,
-    "was": 249.99,
+    "price": 249.99,
+    "was": null,
     "brand": "RAZER",
     "kind": "keyboard-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "260589"
   },
   {
@@ -91,56 +91,56 @@
   {
     "id": "dc33effc4f",
     "name": "Razer Viper V3 Pro - White",
-    "price": 164.99,
+    "price": 179.99,
     "was": 229.99,
     "brand": "Razer",
     "kind": "mouse-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "258084"
   },
   {
     "id": "ed5cd0c7e1",
     "name": "MSI FORGE GK600 TKL W SKY US Gaming Keyboard",
-    "price": 79.99,
-    "was": 139.99,
+    "price": 139.99,
+    "was": null,
     "brand": "MSI",
     "kind": "keyboard-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "269042"
   },
   {
     "id": "e1cfc771de",
     "name": "DAREU EK75-B Wired Rainbow Backlight Mechanical Keyboard with Linear Switches,Black",
-    "price": 31.49,
+    "price": 24.88,
     "was": null,
     "brand": "DAREU",
     "kind": "keyboard-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "246442"
   },
   {
     "id": "2225702f93",
     "name": "CORSAIR K70 CORE RGB Mechanical Gaming Keyboard - Red Switch",
-    "price": 99.99,
-    "was": 154.99,
+    "price": 154.99,
+    "was": null,
     "brand": "CORSAIR",
     "kind": "keyboard-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "246211"
   },
   {
     "id": "07af3d8af9",
     "name": "ASUS ROG Strix Scope II X Full-Size Gaming Keyboard",
-    "price": 129.99,
-    "was": 189.99,
+    "price": 189.99,
+    "was": null,
     "brand": "ASUS",
     "kind": "keyboard-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "277149"
   },
   {
@@ -190,12 +190,12 @@
   {
     "id": "348df02d99",
     "name": "ASUS ROG Azoth 75 Wireless DIY Custom Gaming Keyboard- RGB Black",
-    "price": 369.99,
-    "was": null,
+    "price": 239.99,
+    "was": 369.99,
     "brand": "ASUS",
     "kind": "keyboard-gaming",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "254036"
   },
   {
@@ -344,12 +344,12 @@
   {
     "id": "c4ff207eab",
     "name": "HP 230 Wireless Mouse and Keyboard Combo",
-    "price": 28.99,
-    "was": 32.99,
+    "price": 32.99,
+    "was": null,
     "brand": "HP",
     "kind": "combo-office",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "224253"
   },
   {
@@ -3746,12 +3746,12 @@
   {
     "id": "bd00928553",
     "name": "Keychron K10 Max Full Size Keyboard Linear switches",
-    "price": 159.99,
+    "price": 129.88,
     "was": null,
     "brand": "Keychron",
     "kind": "keyboard-custom",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "261213"
   },
   {
@@ -4941,23 +4941,23 @@
   {
     "id": "14438a095b",
     "name": "YUNZII AL65 White Gasket Mounted Aluminum Mechanical Keyboard",
-    "price": 99.88,
+    "price": 84.88,
     "was": null,
     "brand": "YUNZII",
     "kind": "keyboard-custom",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "282436"
   },
   {
     "id": "8e81445842",
     "name": "YUNZII AL65 Black Gasket Mounted Aluminum Mechanical Keyboard",
-    "price": 99.88,
+    "price": 84.88,
     "was": null,
     "brand": "YUNZII",
     "kind": "keyboard-custom",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "282433"
   },
   {
