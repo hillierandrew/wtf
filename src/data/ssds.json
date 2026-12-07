@@ -2,12 +2,12 @@
   {
     "id": "9d19977b3a",
     "name": "WD Black SN850X 2TB PCIe Gen4 NVMe M.2 SSD",
-    "price": 579.99,
+    "price": 599.99,
     "was": 759.99,
     "brand": "WD",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "226019"
   },
   {
@@ -35,34 +35,34 @@
   {
     "id": "ad2797fcc4",
     "name": "Samsung 990 Pro 2TB M.2 NVMe PCIe 4.0 Solid State Drive",
-    "price": 599.99,
-    "was": 874.99,
+    "price": 874.99,
+    "was": null,
     "brand": "Samsung",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-30",
+    "updated": "2026-12-07",
     "ccId": "233286"
   },
   {
     "id": "5a72971497",
     "name": "Kingston NV3 1TB NVMe PCIe 4x4 SSD",
-    "price": 219.99,
-    "was": 229.99,
+    "price": 229.99,
+    "was": null,
     "brand": "Kingston",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "261114"
   },
   {
     "id": "9411ae4c00",
     "name": "WD Black SN850X 4TB PCIe Gen4 NVMe M.2 SSD",
-    "price": 999.99,
+    "price": 1199.99,
     "was": 1519.99,
     "brand": "WD",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "226020"
   },
   {
@@ -79,34 +79,34 @@
   {
     "id": "bf9728bd12",
     "name": "WD Black SN7100 4TB PCIe Gen 4.0 M.2 2280 SSD",
-    "price": 849.99,
-    "was": 1179.99,
+    "price": 1179.99,
+    "was": null,
     "brand": "WD",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "273504"
   },
   {
     "id": "91d875dbfe",
     "name": "Kingston NV3 2TB NVMe PCIe 4x4 SSD",
-    "price": 399.99,
-    "was": 429.99,
+    "price": 429.99,
+    "was": null,
     "brand": "Kingston",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "261116"
   },
   {
     "id": "c51f26c129",
     "name": "Kingston NV3 500G NVMe PCIe 4x4 SSD",
-    "price": 149.9,
-    "was": 159.99,
+    "price": 159.99,
+    "was": null,
     "brand": "Kingston",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "261113"
   },
   {
@@ -288,12 +288,12 @@
   {
     "id": "23b49a6c74",
     "name": "Lexar NS100 512GB 2.5\u201d SATA III Solid State Drive (SSD)",
-    "price": 117.99,
-    "was": 229.99,
+    "price": 229.99,
+    "was": null,
     "brand": "Lexar",
     "kind": "other",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "139182"
   },
   {
@@ -310,12 +310,12 @@
   {
     "id": "7ee2f5b976",
     "name": "LEXAR NS100 256GB 2.5\u201d SATA III Solid State Drive (SSD)",
-    "price": 72.99,
-    "was": 134.99,
+    "price": 134.99,
+    "was": null,
     "brand": "Lexar",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "139181"
   },
   {
@@ -376,12 +376,12 @@
   {
     "id": "bf6fcaa464",
     "name": "Lexar SL300 1TB Portable Solid-State Drive",
-    "price": 229.99,
-    "was": 289.99,
+    "price": 289.99,
+    "was": null,
     "brand": "Lexar",
     "kind": "other",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "264249"
   },
   {
@@ -398,12 +398,12 @@
   {
     "id": "91cad49117",
     "name": "ADATA LEGEND 860 1TB PCIe Gen4 x4 M.2 2280 (SSD)",
-    "price": 209.99,
-    "was": 239.99,
+    "price": 239.99,
+    "was": null,
     "brand": "ADATA",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "274072"
   },
   {
@@ -497,12 +497,12 @@
   {
     "id": "aef84fb4f7",
     "name": "WD Blue SN5100 2TB NVMe SSD - (WDS200T5B0E )",
-    "price": 399.99,
+    "price": 409.99,
     "was": 569.99,
     "brand": "WD",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "280738"
   },
   {
@@ -531,23 +531,23 @@
   {
     "id": "3fe091a762",
     "name": "Lexar Air Portable SSD AFA Edition 512 GB External SSD",
-    "price": 119.99,
-    "was": 249.99,
+    "price": 249.99,
+    "was": null,
     "brand": "Lexar",
     "kind": "other",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "289819"
   },
   {
     "id": "82c2d36f32",
     "name": "Lexar NM990 2TB M.2 2280 PCIe Gen5x4 NVMe SSD",
-    "price": 599.99,
-    "was": 774.99,
+    "price": 774.99,
+    "was": null,
     "brand": "Lexar",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "284640"
   },
   {
@@ -608,12 +608,12 @@
   {
     "id": "402e1585f9",
     "name": "Lexar NQ780 2TB M.2 2280 PCIe Gen 4x4 NVMe SSD",
-    "price": 339.99,
-    "was": 399.99,
+    "price": 399.99,
+    "was": null,
     "brand": "Lexar",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "271392"
   },
   {
@@ -652,12 +652,12 @@
   {
     "id": "10d29fdf69",
     "name": "KLEVV C910G 1TB PCIe Gen4 M.2 2280 Read:5000MB/s, Write:4800 MB/s SSD",
-    "price": 229.99,
-    "was": null,
+    "price": 209.99,
+    "was": 229.99,
     "brand": "KLEVV",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "296491"
   },
   {
@@ -861,12 +861,12 @@
   {
     "id": "cd02191315",
     "name": "Lexar Air Portable SSD AFA Edition 512 GB External SSD(Open Box)",
-    "price": 107.99,
-    "was": 224.99,
+    "price": 224.99,
+    "was": null,
     "brand": "Lexar",
     "kind": "other",
     "open": true,
-    "updated": "2026-11-23",
+    "updated": "2026-12-07",
     "ccId": "296019"
   }
 ]
