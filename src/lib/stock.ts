@@ -69,6 +69,7 @@ type Row = {
   socket?: string | null;
   form?: string | null;
   ccId?: string;
+  itemCode?: string;
 };
 
 export type ShelfDeal = {
@@ -83,6 +84,7 @@ export type StockItem = {
   name: string;
   brand: string;
   ccId: string | null;
+  itemCode: string | null;
   price: number;
   was: number | null;
   cat: string;
@@ -234,6 +236,7 @@ function take(rows: Row[], group: string, fallback?: string): StockItem[] {
       name,
       brand: row.brand || name.split(" ")[0] || "UNKNOWN",
       ccId: row.ccId ? String(row.ccId) : null,
+      itemCode: row.itemCode ? String(row.itemCode) : null,
       price: missingPrice ? 0 : priced,
       was,
       cat,
@@ -293,7 +296,7 @@ function fillUnits(items: StockItem[]) {
       item.unitAmount = item.price / item.watts;
       item.unitLabel = "per watt, not a quality score";
     }
-    item.blob = [item.brand, item.name, item.title, item.kind, item.ccId ?? "", item.ddr, item.gen, item.res, item.watts ? `${item.watts}W` : "", item.rpm ? `${item.rpm}RPM` : "", item.gb ? `${item.gb}GB` : ""].filter(Boolean).join(" ").toLowerCase();
+    item.blob = [item.brand, item.name, item.title, item.kind, item.ccId ?? "", item.itemCode ?? "", item.ddr, item.gen, item.res, item.watts ? `${item.watts}W` : "", item.rpm ? `${item.rpm}RPM` : "", item.gb ? `${item.gb}GB` : ""].filter(Boolean).join(" ").toLowerCase();
   }
 }
 
@@ -540,7 +543,7 @@ export function stockFacts(item: StockItem): { label: string; value: string }[] 
     { label: "Condition", value: item.open ? "Open box" : "New, as listed" },
     { label: "Price record", value: item.updated ? `${item.updated}. ${item.dateNote}` : "Unknown" },
   ];
-  if (item.ccId) rows.push({ label: "Item code", value: item.ccId });
+  if (item.itemCode) rows.push({ label: "Item code", value: item.itemCode });
   if (item.was) rows.push({ label: "Earlier price on the sheet", value: money(item.was) });
   if (item.gb && (item.cat === "hdd" || item.cat === "ssd" || item.cat === "memory")) rows.push({ label: "Capacity", value: item.gb >= 1000 ? `${item.gb / 1000} TB` : `${item.gb} GB` });
   else if (item.cat === "hdd" || item.cat === "ssd" || item.cat === "memory") rows.push({ label: "Capacity", value: "UNKNOWN" });

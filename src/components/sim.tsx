@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Search, X } from "lucide-react";
 import raw from "@/data/sim.json";
@@ -260,7 +262,7 @@ export function Sim({ onLeave, look = "paper" }: { onLeave?: () => void; look?: 
       if (!openBox && item.open) return false;
       if (!fitsLevel(item, level)) return false;
       if (brand !== "all" && item.brand !== brand) return false;
-      if (q && !`${item.brand} ${item.name}`.toLowerCase().includes(q)) return false;
+      if (q && !`${item.brand} ${item.name} ${codeBlob(item.name)}`.toLowerCase().includes(q)) return false;
       return true;
     }).sort((a, b) => {
       if (sort === "high") return b.price - a.price;
@@ -466,6 +468,7 @@ export function Sim({ onLeave, look = "paper" }: { onLeave?: () => void; look?: 
                               {selected ? <Check className="size-4 text-accent" /> : null}
                             </span>
                             <span className="mt-1 block text-base font-medium leading-snug">{item.name}</span>
+                            <ItemCode name={item.name} />
                             {item.also.length ? <span className="mt-1 block text-sm text-muted">Includes {item.also.join(", ")}</span> : null}
                             <span className="mt-1 block text-sm text-muted">{levelName(item)}</span>
                           </span>

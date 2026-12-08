@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { CAT_LABEL, PARTS, money, type Category } from "@/lib/catalog";
@@ -42,7 +44,7 @@ export function Colour({ onLeave, start = "white" }: { onLeave: () => void; star
       const colour = colourOf(part.name);
       if (!colour) return false;
       if (filter !== "all" && colour !== filter) return false;
-      if (q && !`${part.brand} ${part.name}`.toLowerCase().includes(q)) return false;
+      if (q && !`${part.brand} ${part.name} ${codeBlob(part.name)}`.toLowerCase().includes(q)) return false;
       return true;
     }).sort((a, b) => a.cat.localeCompare(b.cat) || a.price - b.price);
   }, [filter, query]);
@@ -91,6 +93,7 @@ export function Colour({ onLeave, start = "white" }: { onLeave: () => void; star
                     <span className="min-w-0">
                       <span className="block text-sm text-muted">{CAT_LABEL[item.cat]} · {item.brand}</span>
                       <span className="mt-1 block text-base font-medium leading-snug">{item.name}</span>
+                      <ItemCode name={item.name} />
                     </span>
                     <span className="shrink-0 text-right">
                       <span className="tabular block text-base font-medium">{money(item.price)}</span>

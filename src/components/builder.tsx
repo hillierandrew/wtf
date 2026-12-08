@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Check, Search, X } from "lucide-react";
 import {
@@ -146,7 +148,7 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
         if (rule && !rule.test(part)) return false;
       }
       if (!q) return true;
-      return `${part.brand} ${part.name}`.toLowerCase().includes(q);
+      return `${part.brand} ${part.name} ${codeBlob(part.name)}`.toLowerCase().includes(q);
     });
     list.sort((a, b) => compareShelf(a, b, sortBy));
     const chosen = build[cat];
@@ -575,6 +577,7 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
                             {selected ? <Check className="size-4 text-accent" strokeWidth={2} /> : null}
                           </span>
                           <span className="mt-1 line-clamp-2 block text-base font-medium leading-snug">{shortName(part)}</span>
+                          <ItemCode name={part.name} />
                           {reason ? <span className="mt-1 block text-sm text-danger">{reason}</span> : null}
                           {!reason && part.cat === "gpu" && buildSpeed({ gpu: part }) ? (
                             <span className="mt-1 block text-sm text-muted">Roughly {buildSpeed({ gpu: part })}% of an RX 9070</span>

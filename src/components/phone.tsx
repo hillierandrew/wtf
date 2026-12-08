@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, Cpu, Gamepad2, Heart, LayoutGrid, Lock, Search, Zap } from "lucide-react";
 import { CAT_LABEL, CATS, PARTS, byId, dealFrom, fitWhy, isJunk, laptopBits, machineScore, money, reconcile, shortName, spendOf, suggest, type Build, type Category, type Part } from "@/lib/catalog";
@@ -175,7 +177,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
     if (kind !== "all" && group) list = list.filter((item) => item.kind === kind);
     if (hideOpen) list = list.filter((item) => !item.open);
     if (q && (tab === "search" || group || tab === "deals" || tab === "saved")) {
-      list = list.filter((item) => (item.group === "laptops" ? laptopBlob(item) : `${item.brand} ${item.name} ${item.kind} ${item.ccId ?? ""}`).toLowerCase().includes(q));
+      list = list.filter((item) => (item.group === "laptops" ? laptopBlob(item) : `${item.brand} ${item.name} ${item.kind} ${item.ccId ?? ""} ${item.itemCode ?? ""}`).toLowerCase().includes(q));
     }
     return sortItems(list, sort);
   }, [tab, group, query, kind, sort, hideOpen, saved]);
@@ -251,7 +253,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                 <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium shadow-sm">{open.kind}</span>
                 {open.open ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Open box</span> : null}
                 <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">{groupMeta(open.group)?.title}</span>
-                {open.ccId ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Item code: {open.ccId}</span> : null}
+                {open.itemCode ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Item code: {open.itemCode}</span> : null}
               </div>
               {open.group === "laptops" || open.group === "desktops" ? <PhoneMarks item={open} /> : null}
               <button
@@ -403,7 +405,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                           {item.kind}
                           {item.open ? " · Open box" : ""}
                         </span>
-                        {item.ccId ? <span className="mt-0.5 block text-[12px] text-[#8e8e93]">Item code: {item.ccId}</span> : null}
+                        {item.itemCode ? <span className="mt-0.5 block text-[12px] text-[#8e8e93]">Item code: {item.itemCode}</span> : null}
                         <span className="mt-1 flex flex-wrap gap-1">
                           {(item.group === "laptops" ? laptopFace(item.name, "", item.kind) : []).slice(0, 6).map((tag) => {
                             const paint = tagPaint(tag);
@@ -503,7 +505,7 @@ function PhoneBuild({ build, onChange }: { build: Build; onChange: (next: Build)
     return PARTS.filter((part) => {
       if (part.cat !== slot || isJunk(part, false) || fitWhy(part, others)) return false;
       if (brand !== "all" && part.brand !== brand) return false;
-      if (q && !`${part.brand} ${part.name}`.toLowerCase().includes(q)) return false;
+      if (q && !`${part.brand} ${part.name} ${codeBlob(part.name)}`.toLowerCase().includes(q)) return false;
       return true;
     }).sort((a, b) => a.price - b.price);
   }, [build, slot, query, brand]);
@@ -582,6 +584,7 @@ function PhoneBuild({ build, onChange }: { build: Build; onChange: (next: Build)
                 <span className="min-w-0">
                   <span className="block text-[12px] uppercase tracking-wide text-[#8e8e93]">{part.brand}</span>
                   <span className="mt-0.5 block text-[16px] leading-snug">{shortName(part)}</span>
+                  <ItemCode name={part.name} className="mt-0.5 block text-[13px] text-[#8e8e93]" />
                 </span>
                 <span className="shrink-0 font-semibold">{money(part.price)}</span>
               </button>

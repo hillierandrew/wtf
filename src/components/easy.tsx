@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useMemo, useState } from "react";
 import { CopyList, buildNames } from "@/components/copy-list";
 import { CAT_LABEL, PARTS, isJunk, money, psuForGpu, shortName, spendOf, type Build, type Part } from "@/lib/catalog";
@@ -228,7 +230,7 @@ function Result({
         <ul>
           {boxes.map((part) => (
             <li key={part.id} className={`flex items-start justify-between gap-3 border-t py-3 text-base ${phone ? "border-[#e5e5ea]" : "border-line"}`}>
-              <span className="min-w-0 leading-snug">{part.name}</span>
+              <span className="min-w-0 leading-snug">{part.name}<ItemCode name={part.name} className="mt-0.5 block text-sm opacity-60" /></span>
               <span className="shrink-0 font-semibold">{money(part.price)}</span>
             </li>
           ))}
@@ -264,17 +266,19 @@ export function GpuPower({ look }: { look: LookMode }) {
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
     const best = new Map<string, Part>();
+    const codes = new Map<string, string>();
     for (const part of PARTS) {
       if (part.cat !== "gpu" || isJunk(part, false) || part.price < 80) continue;
       const model = modelOf(part.name);
       if (!model) continue;
+      codes.set(model, `${codes.get(model) ?? ""} ${codeBlob(part.name)}`);
       const have = best.get(model);
       if (!have || part.price < have.price) best.set(model, part);
     }
     return [...best.entries()]
       .map(([model, part]) => ({ model, part, power: psuForGpu(part) }))
       .filter((row) => (band === "all" ? true : bandOf(row.power.card) === band))
-      .filter((row) => !q || `${row.model} ${row.part.name}`.toLowerCase().includes(q))
+      .filter((row) => !q || `${row.model} ${row.part.name} ${codes.get(row.model) ?? ""}`.toLowerCase().includes(q))
       .sort((a, b) => a.power.card - b.power.card || a.part.price - b.part.price);
   }, [query, band]);
 

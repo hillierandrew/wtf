@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Search, X } from "lucide-react";
 import { PARTS, careerPicks, dealFrom, explainBuild, explainPart, machineScore, money, spendOf, tagsOf, aiScore, type AiPick, type Part, type ShelfSort } from "@/lib/catalog";
@@ -69,7 +71,7 @@ export function Desktops({ onLeave, onUse }: { onLeave: () => void; onUse?: (pic
         if (!fits(part, filter)) return false;
         if (!openBox && /open\s?box/i.test(part.name)) return false;
         if (brand !== "all" && part.brand !== brand) return false;
-        if (q && !`${part.brand} ${part.name}`.toLowerCase().includes(q)) return false;
+        if (q && !`${part.brand} ${part.name} ${codeBlob(part.name)}`.toLowerCase().includes(q)) return false;
         return true;
       })
       .sort((a, b) => {
@@ -186,6 +188,7 @@ export function Desktops({ onLeave, onUse }: { onLeave: () => void; onUse?: (pic
                       {selected ? <Check className="size-4 text-accent" /> : null}
                     </span>
                     <span className="mt-1 block text-base font-medium leading-snug">{part.name.replace(/\(Open Box\)/i, "").trim()}</span>
+                    <ItemCode name={part.name} />
                     <span className="mt-1 block text-sm text-muted">{tagsOf(part).join(" · ")}</span>
                   </button>
                   <span className="shrink-0 text-right">

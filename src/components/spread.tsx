@@ -427,7 +427,7 @@ function KeyScript({ onAll }: { onAll: () => void }) {
           {job.item ? (
             <>
               <p className="mt-2 text-sm leading-snug text-[#333]">{job.item.name}</p>
-              {job.item.ccId ? <p className="mt-1 text-xs text-[#333]">Item code: {job.item.ccId}</p> : null}
+              {job.item.itemCode ? <p className="mt-1 text-xs text-[#333]">Item code: {job.item.itemCode}</p> : null}
               <p className="mt-1 text-sm font-semibold">{FEEL_LABEL[job.item.feel]}{job.item.estimated ? ` · about ${job.item.estimated} dB` : ""} · {money(job.item.price)}</p>
               <AddButton line={keyBag(job.item, `6666 keyboard. ${job.title}. ${job.item.feel}. ${job.item.estimated ? `${job.item.estimated} dB.` : ""}`)} className="mt-3 h-12 w-full rounded-full bg-[#161616] text-base font-semibold text-white" />
             </>
@@ -444,7 +444,7 @@ function KeyScript({ onAll }: { onAll: () => void }) {
             <li key={item.id} className="flex items-start justify-between gap-3 border-t border-[#eee] pt-2">
               <div className="min-w-0">
                 <p className="text-sm font-medium leading-snug">{item.name}</p>
-                {item.ccId ? <p className="text-xs text-[#333]">Item code: {item.ccId}</p> : null}
+                {item.itemCode ? <p className="text-xs text-[#333]">Item code: {item.itemCode}</p> : null}
                 <p className="text-xs text-[#333]">{FEEL_LABEL[item.feel]}{item.estimated ? ` · about ${item.estimated} dB` : ""}</p>
                 <AddButton line={keyBag(item, `6666 switch. ${item.feel}. ${item.estimated ? `${item.estimated} dB.` : ""}`)} className="mt-2 h-10 rounded-full border border-[#161616] px-3 text-sm" />
               </div>

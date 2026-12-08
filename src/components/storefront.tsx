@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { Lock, Search, Sparkles, X } from "lucide-react";
 import laptopsRaw from "@/data/laptops.json";
@@ -43,6 +45,7 @@ type Card = {
   open: boolean;
   shelf: string;
   where: "desktops" | "laptops" | "parts";
+  codes: string;
 };
 
 const PART_CATS: Category[] = ["cpu", "motherboard", "memory", "gpu", "storage", "case", "cooler", "psu", "monitor", "mount", "bundle"];
@@ -91,6 +94,7 @@ function fromPart(part: Part): Card {
     open: /open\s?box/i.test(part.name),
     shelf: part.cat === "prebuilt" ? "Desktop" : CAT_LABEL[part.cat],
     where: part.cat === "prebuilt" ? "desktops" : "parts",
+    codes: codeBlob(part.name),
   };
 }
 
@@ -108,6 +112,7 @@ function fromLaptop(item: Laptop): Card {
     open: item.open,
     shelf: "Laptop",
     where: "laptops",
+    codes: "",
   };
 }
 
@@ -293,7 +298,7 @@ function StoreBody({ onLock }: { onLock: () => void }) {
           const lap = LAPTOPS.find((row) => row.id === item.id);
           return lap ? laptopBlob(lap).includes(q) : `${item.brand} ${item.name}`.toLowerCase().includes(q);
         }
-        return `${item.brand} ${item.name} ${item.shelf} ${item.tags.join(" ")}`.toLowerCase().includes(q);
+        return `${item.brand} ${item.name} ${item.shelf} ${item.tags.join(" ")} ${item.codes}`.toLowerCase().includes(q);
       });
     }
     return sortCards(list, sort);
@@ -456,6 +461,7 @@ function StoreBody({ onLock }: { onLock: () => void }) {
                         <div className="min-w-0">
                           <p className="text-xs font-medium uppercase tracking-wider text-neutral-400">{item.brand} · {item.shelf}</p>
                           <h3 className="mt-1 text-base font-semibold leading-snug">{item.name}</h3>
+                          <ItemCode name={item.name} className="mt-1 block text-xs text-neutral-500" />
                         </div>
                         <button type="button" onClick={() => setScoreId(item.id)} className="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: rank.bg, color: rank.fg }} aria-label={`${rank.name} score ${Math.round(item.score)}. See how it was scored.`}>
                           {rank.name}

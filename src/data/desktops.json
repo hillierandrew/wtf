@@ -9,7 +9,8 @@
     "open": false,
     "ccId": "265151",
     "updated": "2026-11-23",
-    "member": 1099.0
+    "member": 1099.0,
+    "itemCode": "DTLEN01375"
   },
   {
     "id": "1dba30d81d",
@@ -21,7 +22,8 @@
     "open": false,
     "ccId": "279048",
     "updated": "2026-12-07",
-    "member": 1399.0
+    "member": 1399.0,
+    "itemCode": "DTASU00414"
   },
   {
     "id": "69ea8ffa3d",
@@ -33,7 +35,8 @@
     "open": false,
     "ccId": "296618",
     "updated": "2026-12-07",
-    "member": 3499.0
+    "member": 3499.0,
+    "itemCode": "DTLEN01566"
   },
   {
     "id": "23faedeb7e",
@@ -45,7 +48,8 @@
     "open": false,
     "ccId": "295740",
     "updated": "2026-11-23",
-    "member": 1099.0
+    "member": 1099.0,
+    "itemCode": "APLEN00014"
   },
   {
     "id": "49f659f98f",
@@ -57,7 +61,8 @@
     "open": false,
     "ccId": "295504",
     "updated": "2026-12-07",
-    "member": 1199.0
+    "member": 1199.0,
+    "itemCode": "DTASU00461"
   },
   {
     "id": "8f74cd3667",
@@ -69,7 +74,8 @@
     "open": false,
     "ccId": "295503",
     "updated": "2026-11-23",
-    "member": 1799.0
+    "member": 1799.0,
+    "itemCode": "DTASU00460"
   },
   {
     "id": "2d691667d4",
@@ -81,7 +87,8 @@
     "open": false,
     "ccId": "295490",
     "updated": "2026-12-07",
-    "member": 1199.0
+    "member": 1199.0,
+    "itemCode": "DTASU00456"
   },
   {
     "id": "2f16ea4911",
@@ -93,7 +100,8 @@
     "open": false,
     "ccId": "290899",
     "updated": "2026-11-23",
-    "member": 1099.0
+    "member": 1099.0,
+    "itemCode": "APLEN00013"
   },
   {
     "id": "28159a882f",
@@ -105,7 +113,8 @@
     "open": false,
     "ccId": "289695",
     "updated": "2026-12-07",
-    "member": 2799.0
+    "member": 2799.0,
+    "itemCode": "DTLEN01534"
   },
   {
     "id": "68a1ba44db",
@@ -116,7 +125,8 @@
     "kind": "business",
     "open": false,
     "ccId": "265560",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00159"
   },
   {
     "id": "1d860cb78b",
@@ -127,7 +137,8 @@
     "kind": "business",
     "open": false,
     "ccId": "246167",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTLEN01163"
   },
   {
     "id": "44bed60582",
@@ -149,7 +160,8 @@
     "kind": "barebone",
     "open": false,
     "ccId": "273674",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTGIG00125"
   },
   {
     "id": "73921c2781",
@@ -160,7 +172,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "261000",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01250"
   },
   {
     "id": "1451e1ffe1",
@@ -171,7 +184,8 @@
     "kind": "business",
     "open": false,
     "ccId": "265164",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01381"
   },
   {
     "id": "75da5f39a5",
@@ -182,7 +196,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "281484",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01495"
   },
   {
     "id": "c93d95d624",
@@ -193,7 +208,8 @@
     "kind": "business",
     "open": false,
     "ccId": "275458",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTMNF00012"
   },
   {
     "id": "5ef2f129be",
@@ -204,7 +220,8 @@
     "kind": "business",
     "open": false,
     "ccId": "279133",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTMSI00419"
   },
   {
     "id": "8098f70c05",
@@ -215,7 +232,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "275435",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTISM00005"
   },
   {
     "id": "d9ac595e03",
@@ -226,7 +244,8 @@
     "kind": "business",
     "open": false,
     "ccId": "263651",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01365"
   },
   {
     "id": "71789575b6",
@@ -237,7 +256,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "296667",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTGIG00155"
   },
   {
     "id": "3535ee78ae",
@@ -248,7 +268,8 @@
     "kind": "business",
     "open": false,
     "ccId": "296077",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00468"
   },
   {
     "id": "3e3047fa55",
@@ -259,7 +280,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "295843",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTGIG00152"
   },
   {
     "id": "2f32dfb7b6",
@@ -270,7 +292,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "295667",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTACE00472"
   },
   {
     "id": "eb3bef3357",
@@ -281,7 +304,8 @@
     "kind": "business",
     "open": false,
     "ccId": "295489",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00455"
   },
   {
     "id": "0d5c72d6a2",
@@ -292,7 +316,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "295488",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00454"
   },
   {
     "id": "f53f673bb9",
@@ -303,7 +328,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "295266",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00453"
   },
   {
     "id": "3865920c2e",
@@ -314,7 +340,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "295100",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTASU00452"
   },
   {
     "id": "4233efe77d",
@@ -325,7 +352,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "294934",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01565"
   },
   {
     "id": "dfa3abd356",
@@ -336,7 +364,8 @@
     "kind": "business",
     "open": false,
     "ccId": "294525",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTHEW01337"
   },
   {
     "id": "b13c00d21c",
@@ -347,7 +376,8 @@
     "kind": "business",
     "open": false,
     "ccId": "294229",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01555"
   },
   {
     "id": "a82a647a46",
@@ -358,7 +388,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "293932",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01554"
   },
   {
     "id": "dbcc39bb94",
@@ -369,7 +400,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "293929",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00447"
   },
   {
     "id": "5cfb590352",
@@ -380,7 +412,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "293928",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTASU00446"
   },
   {
     "id": "607981023c",
@@ -391,7 +424,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "293538",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTHEW01323"
   },
   {
     "id": "4acc002e27",
@@ -402,7 +436,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "293058",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01551"
   },
   {
     "id": "ac04ab659d",
@@ -413,7 +448,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "292896",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTMSI00469"
   },
   {
     "id": "ab1d4fcbab",
@@ -424,7 +460,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "292840",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00415"
   },
   {
     "id": "a4d3c30f71",
@@ -435,7 +472,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "292839",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00414"
   },
   {
     "id": "ceed958d2b",
@@ -446,7 +484,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "292746",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01546"
   },
   {
     "id": "af5d926129",
@@ -457,7 +496,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "292742",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTDEL00932"
   },
   {
     "id": "822cd64ef3",
@@ -468,7 +508,8 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "292694",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTHEW01321"
   },
   {
     "id": "739cb7a8be",
@@ -479,7 +520,8 @@
     "kind": "business",
     "open": false,
     "ccId": "291417",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTASU00439"
   },
   {
     "id": "a9a8ea5da9",
@@ -490,7 +532,8 @@
     "kind": "business",
     "open": false,
     "ccId": "291413",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00436"
   },
   {
     "id": "74837c5864",
@@ -501,7 +544,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "290499",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00409"
   },
   {
     "id": "67e2b44dcf",

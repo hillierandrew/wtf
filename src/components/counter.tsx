@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import QRCode from "qrcode";
@@ -109,7 +111,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
     const fitting = PARTS.filter((part) => {
       if (part.cat !== cat || isJunk(part, false) || keptOut(part, others)) return false;
       if (!q) return true;
-      return `${part.brand} ${part.name}`.toLowerCase().includes(q);
+      return `${part.brand} ${part.name} ${codeBlob(part.name)}`.toLowerCase().includes(q);
     });
     const priced = fitting.filter((part) => part.price <= room);
     const over = fitting.filter((part) => part.price > room);
@@ -337,6 +339,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
                         <button type="button" onClick={() => take(part)} className="flex w-full items-start justify-between gap-3 px-3 py-3 text-left">
                           <span className="min-w-0">
                             <span className="block text-base font-medium leading-snug">{part.name}</span>
+                            <ItemCode name={part.name} />
                             <span className="mt-1 block text-sm text-[#333]">{bits.map((piece) => piece.name).join(" + ")}</span>
                             {save > 1 ? <span className="mt-1 block text-sm font-semibold text-[#145214]">Save {money(save)} versus the pieces apart</span> : null}
                           </span>
@@ -371,6 +374,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
                 <span className="min-w-0">
                   <span className="block text-[11px] uppercase tracking-wide text-[#555]">{part.brand}</span>
                   <span className="mt-0.5 block text-base leading-snug">{part.name}</span>
+                  <ItemCode name={part.name} />
                   <span className="mt-1 flex flex-wrap gap-1">
                     {tagsOf(part).slice(0, 4).map((tag) => (
                       <span key={tag} className="rounded-full bg-[#efeae2] px-2 py-0.5 text-[11px] text-[#161616]">{tag}</span>

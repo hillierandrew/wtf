@@ -256,7 +256,7 @@ export function Prices({ onClose }: { onClose: () => void }) {
                         {item.name}
                       </button>
                       {item.stale ? <span className="ml-2 text-xs text-red-700">Stale</span> : null}
-                      {item.ccId ? <span className="block text-xs text-muted">Item code: {item.ccId}</span> : null}
+                      {item.itemCode ? <span className="block text-xs text-muted">Item code: {item.itemCode}</span> : null}
                     </td>
                     <td className="px-3 py-2">{item.title}</td>
                     <td className="px-3 py-2 tabular-nums">{moneyLabelSafe(item)}</td>
@@ -276,7 +276,7 @@ export function Prices({ onClose }: { onClose: () => void }) {
                 <button type="button" onClick={() => setOpenId(item.id)} className="w-full rounded-2xl border border-line bg-elevated px-4 py-3 text-left">
                   <span className="text-xs text-muted">{item.title}{item.open ? " · Open box" : ""}{item.stale ? " · Stale price" : ""}</span>
                   <span className="mt-1 block text-lg font-medium leading-snug">{item.name}</span>
-                  {item.ccId ? <span className="mt-1 block text-xs text-muted">Item code: {item.ccId}</span> : null}
+                  {item.itemCode ? <span className="mt-1 block text-xs text-muted">Item code: {item.itemCode}</span> : null}
                   <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
                     <span className="font-semibold">{moneyLabelSafe(item)}</span>
                     {item.unitAmount != null ? <span>{moneyLabel(item.unitAmount)} {item.unitLabel}</span> : null}

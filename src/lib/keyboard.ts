@@ -17,6 +17,7 @@ type Row = {
   kind?: string;
   open?: boolean;
   ccId?: string;
+  itemCode?: string;
 };
 
 export type KeyItem = {
@@ -40,6 +41,7 @@ export type KeyItem = {
   estimated: number | null;
   sound: string;
   ccId: string | null;
+  itemCode: string | null;
 };
 
 const FEEL_DB: Record<string, [number, number]> = {
@@ -226,6 +228,7 @@ function mapRow(row: Row): KeyItem {
     estimated: sound.estimated,
     sound: sound.sound,
     ccId: row.ccId ? String(row.ccId) : null,
+    itemCode: row.itemCode ? String(row.itemCode) : null,
   };
 }
 

@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { ItemCode } from "@/components/item-code";
 import { useMemo, useState } from "react";
 import { PARTS, CAT_LABEL, compareShelf, explainPart, fitWhy, isJunk, money, partRank, shortName, spendOf, unitCost, type Category, type Part, type ShelfSort } from "@/lib/catalog";
 import { extrasFromIds, partsFrom, useBench } from "@/lib/store";
@@ -45,7 +47,7 @@ export function Value({ onLeave, onBuild }: { onLeave: () => void; onBuild: () =
       if (isJunk(part, false)) return false;
       if (fitWhy(part, build)) return false;
       if (step.scored && !unitCost(part)) return false;
-      if (q && !`${part.brand} ${part.name}`.toLowerCase().includes(q)) return false;
+      if (q && !`${part.brand} ${part.name} ${codeBlob(part.name)}`.toLowerCase().includes(q)) return false;
       return true;
     })
       .sort((a, b) => compareShelf(a, b, sort))
@@ -166,6 +168,7 @@ export function Value({ onLeave, onBuild }: { onLeave: () => void; onBuild: () =
                       </span>
                     </span>
                     <span className="mt-3 block text-lg leading-snug">{part.brand} {shortName(part)}</span>
+                    <ItemCode name={part.name} className="mt-1 block text-base text-muted" />
                     <span className="mt-1 block text-base text-muted">{deal ? `${money(part.price)} total` : "No speed score. Sorted by price."}</span>
                   </button>
                   <div className="px-4 pb-4">

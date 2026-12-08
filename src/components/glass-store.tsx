@@ -1,3 +1,5 @@
+import { ItemCode } from "@/components/item-code";
+import { codeBlob } from "@/lib/codes";
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import laptopsRaw from "@/data/laptops.json";
@@ -156,9 +158,9 @@ function GlassBody({ onLock }: { onLock: () => void }) {
         if (!q) return true;
         if (shelf === "laptop") {
           const lap = LAPS.find((row) => row.id === item.id);
-          return lap ? laptopBlob(lap).includes(q) : `${item.brand} ${item.name}`.toLowerCase().includes(q);
+          return lap ? laptopBlob(lap).includes(q) : `${item.brand} ${item.name} ${codeBlob(item.name)}`.toLowerCase().includes(q);
         }
-        return `${item.brand} ${item.name}`.toLowerCase().includes(q);
+        return `${item.brand} ${item.name} ${codeBlob(item.name)}`.toLowerCase().includes(q);
       })
       .sort((a, b) => {
         if (sort === "high") return b.price - a.price;
@@ -357,6 +359,7 @@ function GlassBody({ onLock }: { onLock: () => void }) {
                           <span className="min-w-0">
                             <span className="block text-[12px] font-medium uppercase tracking-wide text-[#8e8e93]">{item.brand}</span>
                             <span className="mt-0.5 block text-[17px] leading-snug">{item.name}</span>
+                            <ItemCode name={item.name} className="mt-0.5 block text-[13px] text-[#8e8e93]" />
                             <span className="mt-1 flex flex-wrap gap-1">
                               {tags.map((tag) => {
                                 const paint = tagPaint(tag);
