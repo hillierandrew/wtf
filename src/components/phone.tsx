@@ -388,7 +388,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
               </div>
               {tab === "search" && query.trim() ? (
                 <ThreeSearch
-                  rows={listed.filter((item) => item.group === "laptops" || item.group === "desktops").map((item) => ({ id: item.id, name: item.name, brand: item.brand, price: item.price, score: phoneScore(item) }))}
+                  rows={listed.filter((item) => item.group === "laptops" || item.group === "desktops").map((item) => ({ id: item.id, name: item.name, brand: item.brand, price: item.price, score: phoneScore(item), itemCode: item.itemCode }))}
                   who={query.trim()}
                   lineFor={(item, how) => (listed.find((row) => row.id === item.id)?.group === "laptops" ? lapBag(item, how) : partBag(item, how))}
                 />

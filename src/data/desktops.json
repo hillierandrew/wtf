@@ -567,7 +567,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "289643",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00406"
   },
   {
     "id": "8e1db52b44",
@@ -578,7 +579,8 @@
     "kind": "business",
     "open": false,
     "ccId": "289463",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00431"
   },
   {
     "id": "d3603971dd",
@@ -589,7 +591,8 @@
     "kind": "business",
     "open": false,
     "ccId": "288832",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTASU00427"
   },
   {
     "id": "b35ccf47ee",
@@ -600,7 +603,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "288201",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "RTARU00401"
   },
   {
     "id": "0a02886f0b",
@@ -611,7 +615,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "288199",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00400"
   },
   {
     "id": "29c785678c",
@@ -633,7 +638,8 @@
     "kind": "business",
     "open": false,
     "ccId": "285247",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTMSI00447"
   },
   {
     "id": "e6629e9cbe",
@@ -644,7 +650,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "284890",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTMSI00445"
   },
   {
     "id": "8f78e4d9c8",
@@ -655,7 +662,8 @@
     "kind": "business",
     "open": false,
     "ccId": "284549",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTARU00109"
   },
   {
     "id": "b648f54db0",
@@ -666,7 +674,8 @@
     "kind": "business",
     "open": false,
     "ccId": "276993",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTISM00009"
   },
   {
     "id": "47114f5729",
@@ -677,7 +686,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "275437",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTISM00006"
   },
   {
     "id": "919c569dd8",
@@ -688,7 +698,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "275284",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00314"
   },
   {
     "id": "b0386cff1d",

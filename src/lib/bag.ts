@@ -81,7 +81,7 @@ export function simBag(part: { id: string; name: string; brand?: string; price: 
   return { id: `sim:${part.id}`, name: partLine(part), price: part.price, rule };
 }
 
-export type Scored = { id: string; name: string; price: number; score: number; brand?: string };
+export type Scored = { id: string; name: string; price: number; score: number; brand?: string; itemCode?: string | null };
 
 export function threeOf<T extends Scored>(rows: T[]) {
   const list = rows.filter((row) => row.price > 0);
