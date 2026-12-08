@@ -28,6 +28,7 @@ export type PhoneItem = {
   group: string;
   kind: string;
   open: boolean;
+  ccId: string | null;
 };
 
 type Shelf = {
@@ -40,6 +41,7 @@ type Shelf = {
   kind?: string;
   slot?: string;
   open?: boolean;
+  ccId?: string;
 };
 
 const KIND: Record<string, string> = {
@@ -128,6 +130,7 @@ function take(rows: Shelf[], group: string, prefix = ""): PhoneItem[] {
     group,
     kind: prefix ? `${prefix}${label(row.kind || row.slot || "other")}` : label(row.kind || row.slot || "other"),
     open: Boolean(row.open) || /\(open box\)/i.test(row.name),
+    ccId: row.ccId ? String(row.ccId) : null,
   }));
 }
 
@@ -141,6 +144,7 @@ const boards: PhoneItem[] = PARTS.filter((part) => part.cat === "motherboard").m
   group: "board",
   kind: part.socket ? part.socket.toUpperCase() : "Board",
   open: /open box/i.test(part.name),
+  ccId: null,
 }));
 
 const bundles: PhoneItem[] = PARTS.filter((part) => part.cat === "bundle").map((part) => ({
@@ -153,6 +157,7 @@ const bundles: PhoneItem[] = PARTS.filter((part) => part.cat === "bundle").map((
   group: "bundle",
   kind: "Bundle",
   open: /open box/i.test(part.name),
+  ccId: null,
 }));
 
 const deals: PhoneItem[] = DEALS.map((deal) => ({
@@ -165,6 +170,7 @@ const deals: PhoneItem[] = DEALS.map((deal) => ({
   group: "bundle",
   kind: deal.kind,
   open: false,
+  ccId: null,
 }));
 
 export const PHONE_ITEMS: PhoneItem[] = [

@@ -175,7 +175,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
     if (kind !== "all" && group) list = list.filter((item) => item.kind === kind);
     if (hideOpen) list = list.filter((item) => !item.open);
     if (q && (tab === "search" || group || tab === "deals" || tab === "saved")) {
-      list = list.filter((item) => (item.group === "laptops" ? laptopBlob(item) : `${item.brand} ${item.name} ${item.kind}`).toLowerCase().includes(q));
+      list = list.filter((item) => (item.group === "laptops" ? laptopBlob(item) : `${item.brand} ${item.name} ${item.kind} ${item.ccId ?? ""}`).toLowerCase().includes(q));
     }
     return sortItems(list, sort);
   }, [tab, group, query, kind, sort, hideOpen, saved]);
@@ -251,6 +251,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                 <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium shadow-sm">{open.kind}</span>
                 {open.open ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Open box</span> : null}
                 <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">{groupMeta(open.group)?.title}</span>
+                {open.ccId ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Item code: {open.ccId}</span> : null}
               </div>
               {open.group === "laptops" || open.group === "desktops" ? <PhoneMarks item={open} /> : null}
               <button
@@ -402,6 +403,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                           {item.kind}
                           {item.open ? " · Open box" : ""}
                         </span>
+                        {item.ccId ? <span className="mt-0.5 block text-[12px] text-[#8e8e93]">Item code: {item.ccId}</span> : null}
                         <span className="mt-1 flex flex-wrap gap-1">
                           {(item.group === "laptops" ? laptopFace(item.name, "", item.kind) : []).slice(0, 6).map((tag) => {
                             const paint = tagPaint(tag);

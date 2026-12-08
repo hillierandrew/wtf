@@ -297,7 +297,7 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
       if (fn !== "any" && item.fn !== fn) return false;
       if (light !== "any" && item.light !== light) return false;
       if (feel !== "any" && item.feel !== feel) return false;
-      if (q && !`${item.brand} ${item.name}`.toLowerCase().includes(q)) return false;
+      if (q && !`${item.brand} ${item.name} ${item.ccId ?? ""}`.toLowerCase().includes(q)) return false;
       return true;
     });
     return bySound(rows, sort);
@@ -456,6 +456,7 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
                     <span key={tag.label} className={`text-[13px] font-semibold ${tag.className}`}>{tag.label}</span>
                   ))}
                 </span>
+                {item.ccId ? <span className="mt-1 block text-[12px] text-[#555]">Item code: {item.ccId}</span> : null}
                 <span className="mt-2 block text-[14px] leading-snug text-[#333]">{open ? story(item) : "More detail"}</span>
                 {open ? <span className="mt-2 block text-[14px] leading-snug text-[#161616]">{item.sound || "That is the whole note on this one."}</span> : null}
               </button>
