@@ -721,7 +721,8 @@
     "kind": "business",
     "open": false,
     "ccId": "274270",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00302"
   },
   {
     "id": "951c01701d",
@@ -732,7 +733,8 @@
     "kind": "business",
     "open": false,
     "ccId": "298077",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "NE00000166"
   },
   {
     "id": "7be45416dd",
@@ -743,7 +745,8 @@
     "kind": "business",
     "open": false,
     "ccId": "298073",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "NE00000165"
   },
   {
     "id": "e3119ee97d",
@@ -765,7 +768,8 @@
     "kind": "business",
     "open": false,
     "ccId": "296722",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTMNF00027"
   },
   {
     "id": "42b65349eb",
@@ -777,7 +781,8 @@
     "open": false,
     "ccId": "296485",
     "updated": "2026-11-23",
-    "available": false
+    "available": false,
+    "itemCode": "DTMSI00473"
   },
   {
     "id": "3f6e5102d0",
@@ -788,7 +793,8 @@
     "kind": "consumer",
     "open": false,
     "ccId": "295493",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTASU00457"
   },
   {
     "id": "5671258a4e",
@@ -799,7 +805,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "293915",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTACE00470"
   },
   {
     "id": "138fac6642",
@@ -810,7 +817,8 @@
     "kind": "business",
     "open": false,
     "ccId": "292871",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTMSI00464"
   },
   {
     "id": "b29896fe16",
@@ -832,7 +840,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "267853",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00162"
   },
   {
     "id": "85330c08eb",
@@ -843,7 +852,8 @@
     "kind": "barebone",
     "open": true,
     "ccId": "281896",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTGIG00125OB"
   },
   {
     "id": "9a9da836fd",
@@ -854,7 +864,8 @@
     "kind": "refurbished",
     "open": true,
     "ccId": "265176",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTLEN01250OB"
   },
   {
     "id": "8abd94dedf",
@@ -865,6 +876,7 @@
     "kind": "consumer",
     "open": true,
     "ccId": "295689",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTDEL00930OB"
   }
 ]
