@@ -3,6 +3,7 @@ import accessories from "@/data/case-accessories.json";
 import cases from "@/data/cases.json";
 import controllers from "@/data/controllers.json";
 import cooling from "@/data/cooling.json";
+import boardRows from "@/data/motherboards.json";
 import cpus from "@/data/cpus.json";
 import desktops from "@/data/desktops.json";
 import drives from "@/data/hard-drives.json";
@@ -137,18 +138,19 @@ function take(rows: Shelf[], group: string, prefix = ""): PhoneItem[] {
   }));
 }
 
-const boards: PhoneItem[] = PARTS.filter((part) => part.cat === "motherboard").map((part) => ({
-  id: `board:${part.id}`,
-  name: part.name,
-  price: part.price,
-  was: part.was && part.was > part.price ? part.was : null,
+type BoardRow = Shelf & { socket?: string | null };
+const boards: PhoneItem[] = (boardRows as BoardRow[]).map((row) => ({
+  id: `board:${row.id}`,
+  name: row.name,
+  price: row.price,
+  was: row.was && row.was > row.price ? row.was : null,
   member: null,
-  brand: part.brand,
+  brand: row.brand || row.name.split(" ")[0] || "Other",
   group: "board",
-  kind: part.socket ? part.socket.toUpperCase() : "Board",
-  open: /open box/i.test(part.name),
-  ccId: null,
-  itemCode: null,
+  kind: row.socket ? row.socket.toUpperCase() : "Board",
+  open: Boolean(row.open) || /open box/i.test(row.name),
+  ccId: row.ccId ? String(row.ccId) : null,
+  itemCode: row.itemCode ? String(row.itemCode) : null,
 }));
 
 const bundles: PhoneItem[] = PARTS.filter((part) => part.cat === "bundle").map((part) => ({

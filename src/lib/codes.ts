@@ -8,8 +8,14 @@ import memory from "@/data/memory.json";
 import monitors from "@/data/monitors.json";
 import mounts from "@/data/mounts.json";
 import ssds from "@/data/ssds.json";
+import boards from "@/data/motherboards.json";
+import cooling from "@/data/cooling.json";
+import psus from "@/data/psus.json";
+import accessories from "@/data/case-accessories.json";
+import controllers from "@/data/controllers.json";
+import sound from "@/data/sound.json";
 
-// Canada Computers ids and item codes, looked up by product name. The older parts list has no ccId,
+// Store product ids and item codes, looked up by product name. The older parts list has no ccId,
 // so shelves built from it find their codes here. Codes come from the price data (itemCode field).
 type Row = { name: string; ccId?: string; itemCode?: string };
 type Codes = { ccIds: string[]; itemCodes: string[] };
@@ -20,7 +26,7 @@ function key(name: string): string {
   return name.replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-for (const list of [cpus, gpus, memory, ssds, drives, monitors, mounts, cases, desktops, keys] as Row[][]) {
+for (const list of [cpus, gpus, memory, ssds, drives, monitors, mounts, cases, desktops, keys, boards, cooling, psus, accessories, controllers, sound] as Row[][]) {
   for (const row of list) {
     if (!row.ccId && !row.itemCode) continue;
     const k = key(row.name);

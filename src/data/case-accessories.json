@@ -7,7 +7,9 @@
     "brand": "CORSAIR",
     "kind": "lighting",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "214386",
+    "itemCode": "CSCOI00110"
   },
   {
     "id": "5cf579509f",
@@ -47,7 +49,9 @@
     "brand": "DeepCool",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "268424",
+    "itemCode": "LLDCL00001"
   },
   {
     "id": "466e2051b5",
@@ -67,7 +71,9 @@
     "brand": "HYTE",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "266283",
+    "itemCode": "DFHYT00001"
   },
   {
     "id": "f45a8826c1",
@@ -77,7 +83,9 @@
     "brand": "HYTE",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "266288",
+    "itemCode": "DFHYT00003"
   },
   {
     "id": "07066e90c3",
@@ -87,7 +95,9 @@
     "brand": "DeepCool",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "268393",
+    "itemCode": "CSDCL00233"
   },
   {
     "id": "43442472bb",
@@ -97,7 +107,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "262864",
+    "itemCode": "LSCOI00002"
   },
   {
     "id": "50aac0fd0f",
@@ -107,7 +119,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "262863",
+    "itemCode": "LSCOI00001"
   },
   {
     "id": "760d1037e0",
@@ -117,7 +131,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "262865",
+    "itemCode": "LSCOI00003"
   },
   {
     "id": "cb8cea59f9",
@@ -127,7 +143,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "232211",
+    "itemCode": "CSCOI00130"
   },
   {
     "id": "58383de018",
@@ -137,7 +155,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "225684",
+    "itemCode": "CSCOI00121"
   },
   {
     "id": "cd69eb7e80",
@@ -147,7 +167,9 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "261479",
+    "itemCode": "GBLNL00001"
   },
   {
     "id": "d1e9d73086",
@@ -157,7 +179,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "262866",
+    "itemCode": "LSCOI00004"
   },
   {
     "id": "393f938700",
@@ -167,7 +191,9 @@
     "brand": "Phanteks",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "164604",
+    "itemCode": "CSPHE00130"
   },
   {
     "id": "39c0bc6081",
@@ -177,7 +203,9 @@
     "brand": "ASUS",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "286633",
+    "itemCode": "GBASU00108"
   },
   {
     "id": "8d0421be30",
@@ -187,7 +215,9 @@
     "brand": "HYTE",
     "kind": "hub",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "283799",
+    "itemCode": "IHHYT00002"
   },
   {
     "id": "258dda53cf",
@@ -197,7 +227,9 @@
     "brand": "ASUS",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "282395",
+    "itemCode": "GBASU00106"
   },
   {
     "id": "2a74f3b191",
@@ -207,7 +239,9 @@
     "brand": "CORSAIR",
     "kind": "lighting",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "214387",
+    "itemCode": "CSCOI00111"
   },
   {
     "id": "31e5cc29db",
@@ -217,7 +251,9 @@
     "brand": "HYTE",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "266284",
+    "itemCode": "DFHYT00002"
   },
   {
     "id": "a69d7406b0",
@@ -227,7 +263,9 @@
     "brand": "LIAN LI",
     "kind": "hub",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "257008",
+    "itemCode": "IHLNL00001"
   },
   {
     "id": "294c3f6149",
@@ -237,7 +275,9 @@
     "brand": "LIAN LI",
     "kind": "hub",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "257009",
+    "itemCode": "IHLNL00002"
   },
   {
     "id": "ef94ec5747",
@@ -247,7 +287,9 @@
     "brand": "Phanteks",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "259869",
+    "itemCode": "CSPHE00176"
   },
   {
     "id": "fdd05b011c",
@@ -257,7 +299,9 @@
     "brand": "LIAN LI",
     "kind": "io",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "219452",
+    "itemCode": "CSLNL00071"
   },
   {
     "id": "2e1f64a105",
@@ -267,7 +311,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "232210",
+    "itemCode": "CSCOI00129"
   },
   {
     "id": "84a0eeed7f",
@@ -277,7 +323,9 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "245001",
+    "itemCode": "CSLNL00121"
   },
   {
     "id": "045e4125e7",
@@ -287,7 +335,9 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "261480",
+    "itemCode": "GBLNL00002"
   },
   {
     "id": "08b822142a",
@@ -307,7 +357,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "237780",
+    "itemCode": "CSCOI00139"
   },
   {
     "id": "712571fa6a",
@@ -317,7 +369,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "100218",
+    "itemCode": "CSCOI00009"
   },
   {
     "id": "75f11e6df6",
@@ -327,7 +381,9 @@
     "brand": "HYTE",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "266290",
+    "itemCode": "DFHYT00005"
   },
   {
     "id": "7ff1bc6201",
@@ -337,7 +393,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "232208",
+    "itemCode": "CSCOI00128"
   },
   {
     "id": "672c6fa2ce",
@@ -347,7 +405,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "237781",
+    "itemCode": "CSCOI00140"
   },
   {
     "id": "aa598a1aa1",
@@ -357,7 +417,9 @@
     "brand": "LIAN LI",
     "kind": "io",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "216655",
+    "itemCode": "CSLNL00067"
   },
   {
     "id": "eb71267612",
@@ -367,7 +429,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "237782",
+    "itemCode": "CSCOI00141"
   },
   {
     "id": "18a09c5eb7",
@@ -377,7 +441,9 @@
     "brand": "LIAN LI",
     "kind": "io",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "219454",
+    "itemCode": "CSLNL00073"
   },
   {
     "id": "d8a2954194",
@@ -387,7 +453,9 @@
     "brand": "LIAN LI",
     "kind": "io",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "219455",
+    "itemCode": "CSLNL00074"
   },
   {
     "id": "f411791c2b",
@@ -397,7 +465,9 @@
     "brand": "Phanteks",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "164605",
+    "itemCode": "CSPHE00131"
   },
   {
     "id": "1db63bb2c0",
@@ -407,7 +477,9 @@
     "brand": "LIAN LI",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "233905",
+    "itemCode": "CSLNL00095"
   },
   {
     "id": "2b68e1caa5",
@@ -417,7 +489,9 @@
     "brand": "LIAN LI",
     "kind": "io",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "200294",
+    "itemCode": "CSLNL00041"
   },
   {
     "id": "7fbdae0fee",
@@ -427,7 +501,9 @@
     "brand": "LIAN LI",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "192801",
+    "itemCode": "CSLNL00033"
   },
   {
     "id": "bfac6be349",
@@ -437,7 +513,9 @@
     "brand": "LIAN LI",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "192785",
+    "itemCode": "CSLNL00032"
   },
   {
     "id": "b9e1553003",
@@ -457,7 +535,9 @@
     "brand": "ASUS",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "286631",
+    "itemCode": "GBASU00107"
   },
   {
     "id": "599657f172",
@@ -467,7 +547,9 @@
     "brand": "LIAN LI",
     "kind": "led",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "208530",
+    "itemCode": "PSLNL00002OB"
   },
   {
     "id": "1092eb0e85",
@@ -487,7 +569,9 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "268746",
+    "itemCode": "GBLNL00001OB"
   },
   {
     "id": "2c287e66e0",
@@ -497,7 +581,9 @@
     "brand": "LIAN LI",
     "kind": "hub",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "258212",
+    "itemCode": "IHLNL00001OB"
   },
   {
     "id": "f0bf954419",
@@ -507,7 +593,9 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "264910",
+    "itemCode": "CSLNL00121OB"
   },
   {
     "id": "c42763e000",
@@ -517,7 +605,9 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "263607",
+    "itemCode": "GBLNL00002OB"
   },
   {
     "id": "9de9fcbc65",
@@ -527,8 +617,10 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "219935",
+    "itemCode": "CSLNL00076"
   },
   {
     "id": "44496bbd0f",
@@ -538,7 +630,9 @@
     "brand": "CORSAIR",
     "kind": "lighting",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "219818",
+    "itemCode": "CSCOI00111OB"
   },
   {
     "id": "2798bcde28",
@@ -548,7 +642,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "203248",
+    "itemCode": "CSCOI00009OB"
   },
   {
     "id": "7caeea7e28",
@@ -558,7 +654,9 @@
     "brand": "HYTE",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "278696",
+    "itemCode": "DFHYT00001OB"
   },
   {
     "id": "ec5cf22800",
@@ -568,7 +666,9 @@
     "brand": "LIAN LI",
     "kind": "io",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "265486",
+    "itemCode": "CSLNL00067OB"
   },
   {
     "id": "4f3e5da77e",
@@ -578,7 +678,9 @@
     "brand": "CORSAIR",
     "kind": "lighting",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "219817",
+    "itemCode": "CSCOI00110OB"
   },
   {
     "id": "712734226b",
@@ -598,7 +700,9 @@
     "brand": "LIAN LI",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "233307",
+    "itemCode": "CSLNL00076OB"
   },
   {
     "id": "db6a041224",
@@ -608,7 +712,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "254262",
+    "itemCode": "CSCOI00140OB"
   },
   {
     "id": "38b1b9a2f6",
@@ -618,7 +724,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "242703",
+    "itemCode": "CSCOI00129OB"
   },
   {
     "id": "bdaa593715",
@@ -638,7 +746,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "271231",
+    "itemCode": "CSCOI00121OB"
   },
   {
     "id": "07d5f5606e",
@@ -648,7 +758,9 @@
     "brand": "Phanteks",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "237798",
+    "itemCode": "CSPHE00131OB"
   },
   {
     "id": "433f1cba07",
@@ -658,7 +770,9 @@
     "brand": "LIAN LI",
     "kind": "io",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "274482",
+    "itemCode": "CSLNL00074OB"
   },
   {
     "id": "d1188f8a1b",
@@ -668,7 +782,9 @@
     "brand": "HYTE",
     "kind": "led",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "269177",
+    "itemCode": "CSHYT00021OB"
   },
   {
     "id": "46b11ff741",
@@ -678,7 +794,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "266699",
+    "itemCode": "LSCOI00001OB"
   },
   {
     "id": "7bebad1273",
@@ -688,7 +806,9 @@
     "brand": "CORSAIR",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "250575",
+    "itemCode": "CSCOI00130OB"
   },
   {
     "id": "b906af5700",
@@ -698,7 +818,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "268157",
+    "itemCode": "LSCOI00002OB"
   },
   {
     "id": "6bf7bd0f3c",
@@ -708,7 +830,9 @@
     "brand": "LIAN LI",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "214022",
+    "itemCode": "CSLNL00032OB"
   },
   {
     "id": "196e8ffb5a",
@@ -718,7 +842,9 @@
     "brand": "LIAN LI",
     "kind": "panel",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "230398",
+    "itemCode": "CSLNL00033OB"
   },
   {
     "id": "6e59773512",
@@ -728,7 +854,9 @@
     "brand": "ASUS",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "293235",
+    "itemCode": "GBASU00108OB"
   },
   {
     "id": "053fd38ac4",
@@ -738,7 +866,9 @@
     "brand": "HYTE",
     "kind": "hub",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "291143",
+    "itemCode": "IHHYT00002OB"
   },
   {
     "id": "0f31f2156f",
@@ -748,7 +878,9 @@
     "brand": "ASUS",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "288866",
+    "itemCode": "GBASU00106OB"
   },
   {
     "id": "8a6be1e701",
@@ -758,7 +890,9 @@
     "brand": "CORSAIR",
     "kind": "led",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "268907",
+    "itemCode": "LSCOI00004OB"
   },
   {
     "id": "7d143285d5",
@@ -779,8 +913,10 @@
     "brand": "NZXT",
     "kind": "hub",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "196894",
+    "itemCode": "CSNZX00067"
   },
   {
     "id": "606cd9ec05",
@@ -801,8 +937,10 @@
     "brand": "THERMALTAKE",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "252909",
+    "itemCode": "CSTHL00150"
   },
   {
     "id": "919b362005",
@@ -812,8 +950,10 @@
     "brand": "THERMALTAKE",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "252886",
+    "itemCode": "CSTHL00146"
   },
   {
     "id": "26097f66ac",
@@ -823,8 +963,10 @@
     "brand": "THERMALTAKE",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "252879",
+    "itemCode": "CSTHL00145"
   },
   {
     "id": "2a0297208b",
@@ -856,8 +998,10 @@
     "brand": "DeepCool",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "264795",
+    "itemCode": "CSDCL00224"
   },
   {
     "id": "9c21646242",
@@ -867,8 +1011,10 @@
     "brand": "LIAN LI",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "151204",
+    "itemCode": "PSLNL00002"
   },
   {
     "id": "2bc9af4f60",
@@ -878,8 +1024,10 @@
     "brand": "HYTE",
     "kind": "led",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "255634",
+    "itemCode": "CSHYT00021"
   },
   {
     "id": "aae4d1699b",
@@ -889,7 +1037,129 @@
     "brand": "DeepCool",
     "kind": "panel",
     "open": false,
-    "updated": "2026-11-23",
-    "available": false
+    "updated": "2026-12-10",
+    "available": false,
+    "ccId": "264794",
+    "itemCode": "CSDCL00223"
+  },
+  {
+    "id": "4fd888b1d5",
+    "name": "iCAN Metal GPU Holder Black",
+    "price": 9.99,
+    "was": null,
+    "brand": "iCAN",
+    "kind": "bracket",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "267725",
+    "itemCode": "GBARU00001"
+  },
+  {
+    "id": "5364780398",
+    "name": "iCAN GPU Holder Silver",
+    "price": 9.99,
+    "was": null,
+    "brand": "iCAN",
+    "kind": "bracket",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "267726",
+    "itemCode": "GBARU00002"
+  },
+  {
+    "id": "855add4656",
+    "name": "ASUS ROG Herculx Graphics Card Anti-Sag Holde",
+    "price": 59.99,
+    "was": null,
+    "brand": "ASUS",
+    "kind": "other",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "242076",
+    "itemCode": "VCASU00408"
+  },
+  {
+    "id": "8732865ef5",
+    "name": "FRACTAL DESIGN USB-C 10Gbps Cable Front I/O Add-on - Model E (Compatible for Meshify 2 Lite or Meshify 2 Compact Lite)",
+    "price": 19.99,
+    "was": null,
+    "brand": "FRACTAL",
+    "kind": "io",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "247785",
+    "itemCode": "IKFRT00001"
+  },
+  {
+    "id": "190209eee1",
+    "name": "InWin Mag Ear Red Headphone & Earphone Holder (Mag Ear Blue)",
+    "price": 14.98,
+    "was": null,
+    "brand": "InWin",
+    "kind": "bracket",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "159698",
+    "itemCode": "CSINI00042"
+  },
+  {
+    "id": "e93efac99b",
+    "name": "iCAN GPU Holder Silver(Open Box)",
+    "price": 8.99,
+    "was": null,
+    "brand": "iCAN",
+    "kind": "bracket",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "278055",
+    "itemCode": "GBARU00002OB"
+  },
+  {
+    "id": "5c0015ca43",
+    "name": "DeepCool EA160 ARGB strip, Diffused lighting, Flexible, 1600mm strip, Transparent Mounting Clips, 3M adhesive strips(Open Box)",
+    "price": 40.49,
+    "was": null,
+    "brand": "DeepCool",
+    "kind": "led",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "273408",
+    "itemCode": "CSDCL00233OB"
+  },
+  {
+    "id": "63fa600c50",
+    "name": "ASUS ROG Herculx Graphics Card Anti-Sag Holde(Open Box)",
+    "price": 53.99,
+    "was": null,
+    "brand": "ASUS",
+    "kind": "other",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "242974",
+    "itemCode": "VCASU00408OB"
+  },
+  {
+    "id": "06fc722e78",
+    "name": "DeepCool EA080 ARGB strips, Diffused lighting, Flexible, Two 400mm strips, Transparent Mounting Clips, 3M adhesive strips",
+    "price": 29.99,
+    "was": null,
+    "brand": "DeepCool",
+    "kind": "led",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "268392",
+    "itemCode": "CSDCL00232"
+  },
+  {
+    "id": "a68e6ae72d",
+    "name": "NZXT Vertical GPU Mounting Kit - Black Bracket & 175 mm PCIe 4.0x16 Riser Cable",
+    "price": 99.99,
+    "was": null,
+    "brand": "NZXT",
+    "kind": "bracket",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "226553",
+    "itemCode": "CSNZX00088"
   }
 ]

@@ -236,7 +236,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
           </p>
         </div>
         <h1 className="font-display mt-2 text-4xl font-medium leading-none">PC builder</h1>
-        <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with shelf prices and Canada Computers item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part.</p>
+        <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with shelf prices and item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part.</p>
         <div className="mt-3 flex gap-1 overflow-x-auto" role="tablist">
           {(["easy", "ai", "build", "products"] as const).map((id) => (
             <button
@@ -267,8 +267,8 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
           <Prices
             onClose={() => setTab("build")}
             title="Item codes"
-            blurb="Every product with its Canada Computers item code. Search by name, item code (part of one works) or ccId."
-            placeholder="Item code like RTARU00314, a ccId, or a name"
+            blurb="Every product with its item code. Search by name, item code (part of one works) or product ID."
+            placeholder="Item code like RTARU00314, a product ID, or a name"
           />
         </div>
       ) : (
@@ -647,7 +647,7 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
               setQuery(e.target.value);
               setLimit(PAGE);
             }}
-            placeholder="Search name, item code or ccId"
+            placeholder="Search name, item code or product ID"
             className="mt-3 h-12 w-full rounded-2xl border border-line bg-elevated px-3 text-base outline-none"
             data-testid="picker-search"
             aria-label="Search"

@@ -12,12 +12,14 @@
   {
     "id": "e143e70668",
     "name": "Creative Sound Blaster PLAY! 3",
-    "price": 21.99,
-    "was": 29.99,
+    "price": 29.99,
+    "was": null,
     "brand": "Creative",
     "kind": "external",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "121319",
+    "itemCode": "SCCRE00007"
   },
   {
     "id": "e1b6f2bc86",
@@ -27,17 +29,21 @@
     "brand": "Creative",
     "kind": "external",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "253292",
+    "itemCode": "SCCRE00026"
   },
   {
     "id": "d938acf4f2",
     "name": "Creative Sound Blaster Audigy Fx Pro Hi-res 7.1 PCI-e Sound Card",
-    "price": 79.99,
-    "was": 89.99,
+    "price": 89.99,
+    "was": null,
     "brand": "Creative",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "292542",
+    "itemCode": "SCCRE00134"
   },
   {
     "id": "a8fa623921",
@@ -52,12 +58,14 @@
   {
     "id": "36686058aa",
     "name": "Creative Sound BlasterX G6 USB-C 7.1 HD External Console Gaming DAC",
-    "price": 179.99,
-    "was": 229.99,
+    "price": 229.99,
+    "was": null,
     "brand": "Creative",
     "kind": "external",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "292540",
+    "itemCode": "SCCRE00132"
   },
   {
     "id": "d7df2bdbcf",
@@ -67,17 +75,21 @@
     "brand": "Creative",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "182773",
+    "itemCode": "SCCRE00014"
   },
   {
     "id": "d41f5398a1",
     "name": "Creative Sound Blaster G8 Hi-Res Gaming Dual USB DAC and Amp",
-    "price": 199.99,
-    "was": 219.99,
+    "price": 219.99,
+    "was": null,
     "brand": "Creative",
     "kind": "external",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "264994",
+    "itemCode": "SCCRE00128"
   },
   {
     "id": "9098743755",
@@ -87,7 +99,9 @@
     "brand": "Creative",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "231915",
+    "itemCode": "SCCRE00020"
   },
   {
     "id": "52b22be188",
@@ -127,17 +141,21 @@
     "brand": "Creative",
     "kind": "internal",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "234202",
+    "itemCode": "SCCRE00020OB"
   },
   {
     "id": "ca1acd2271",
     "name": "Creative Sound Blaster GC7 Game Streaming USB DAC and Amp (Open Box)",
-    "price": 161.99,
-    "was": 202.49,
+    "price": 202.49,
+    "was": null,
     "brand": "Creative",
     "kind": "external",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "225430",
+    "itemCode": "SCCRE00016OB"
   },
   {
     "id": "471dd53979",
@@ -148,5 +166,281 @@
     "kind": "external",
     "open": true,
     "updated": "2026-11-23"
+  },
+  {
+    "id": "05ee1bfc86",
+    "name": "Creative Sound Blaster AE-X Hi-res PCIe DAC with Discrete HeadphoneAmp",
+    "price": 249.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "internal",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "292541",
+    "itemCode": "SCCRE00133"
+  },
+  {
+    "id": "179ec30861",
+    "name": "Creative Sound Blaster Z SE PCIe High-Performance Gaming and Entertainment Soundcard | Sound Core3D 116dB Signal-to-Noise Ratio",
+    "price": 129.99,
+    "was": 159.99,
+    "brand": "Creative",
+    "kind": "internal",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "194953",
+    "itemCode": "SCCRE00015"
+  },
+  {
+    "id": "81680c268d",
+    "name": "Sound Blaster AE-9 PCIe with Audio Control Module - Metallic Grey",
+    "price": 489.99,
+    "was": null,
+    "brand": "Sound",
+    "kind": "internal",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "139496",
+    "itemCode": "SCCRE00010"
+  },
+  {
+    "id": "d7c648413d",
+    "name": "Sound Blaster AE-9 PCIe with Audio Control Module - Metallic Grey(Open Box)",
+    "price": 440.99,
+    "was": null,
+    "brand": "Sound",
+    "kind": "internal",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "248921",
+    "itemCode": "SCCRE00010OB"
+  },
+  {
+    "id": "84938b02cb",
+    "name": "Creative Sound BlasterX AE-5 Plus PCIe Sound Card(Open Box)",
+    "price": 161.99,
+    "was": 197.99,
+    "brand": "Creative",
+    "kind": "internal",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "231608",
+    "itemCode": "SCCRE00014OB"
+  },
+  {
+    "id": "55a84eb510",
+    "name": "Creative Sound Blaster Z SE PCIe High-Performance Gaming and Entertainment Soundcard | Sound Core3D 116dB Signal-to-Noise Ra...",
+    "price": 116.99,
+    "was": 143.99,
+    "brand": "Creative",
+    "kind": "internal",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "217992",
+    "itemCode": "SCCRE00015OB"
+  },
+  {
+    "id": "99c3d49aa1",
+    "name": "Sound Blaster AE-7 PCIe with Audio Control Module - Metallic Grey",
+    "price": 299.99,
+    "was": null,
+    "brand": "Sound",
+    "kind": "internal",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "139497",
+    "itemCode": "SCCRE00011"
+  },
+  {
+    "id": "2a5e3205b3",
+    "name": "Creative Sound Blaster X4 USB Hi-res 7.1 USB DAC & Amp Sound Card",
+    "price": 209.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "243346",
+    "itemCode": "SCCRE00024"
+  },
+  {
+    "id": "207ddbd02d",
+    "name": "Creative Sound BlasterX G6, 7.1 HD External Console Gaming DAC Amp",
+    "price": 159.99,
+    "was": 184.99,
+    "brand": "Creative",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "133447",
+    "itemCode": "SCCRE00008"
+  },
+  {
+    "id": "2c4c0ef5cb",
+    "name": "Vantec USB External 7.1 Channel Audio Adapter (NBA-200U)",
+    "price": 44.99,
+    "was": null,
+    "brand": "Vantec",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "34485",
+    "itemCode": "SCVT000010"
+  },
+  {
+    "id": "f989b75775",
+    "name": "Creative BT-W5 USB Smart BT 5.3 Audio Transmitter with aptX Adaptive",
+    "price": 69.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "281505",
+    "itemCode": "SCCRE00130"
+  },
+  {
+    "id": "5a5870fca3",
+    "name": "Creative Sound BlasterX G1, 93 dB, Upto 24-bit / 96 kHz",
+    "price": 39.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "102722",
+    "itemCode": "SCCRE00002"
+  },
+  {
+    "id": "25824e6e66",
+    "name": "Creative Sound Blaster PLAY! 4",
+    "price": 29.99,
+    "was": 32.99,
+    "brand": "Creative",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "196150",
+    "itemCode": "SCCRE00018"
+  },
+  {
+    "id": "8584986ef0",
+    "name": "Creative Sound Blaster GC7, Game Streaming USB DAC and Amp",
+    "price": 224.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "196146",
+    "itemCode": "SCCRE00016"
+  },
+  {
+    "id": "136f34813b",
+    "name": "Creative Sound Blaster X5, 32bit/384kHz PCM, 130 dB DNR Playback",
+    "price": 389.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "253280",
+    "itemCode": "SCCRE00025"
+  },
+  {
+    "id": "c941d8cd58",
+    "name": "Creative BT-W5 USB Smart BT 5.3 Audio Transmitter with aptX Adaptive(Open Box)",
+    "price": 62.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "284850",
+    "itemCode": "SCCRE00130OB"
+  },
+  {
+    "id": "b0ec73a13b",
+    "name": "Creative Sound Blaster G8 Hi-Res Gaming DUAL USB DAC and Amp(Open Box)",
+    "price": 197.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "269343",
+    "itemCode": "SCCRE00128OB"
+  },
+  {
+    "id": "91874f103f",
+    "name": "Creative Sound Blaster X4 USB Hi-res 7.1 USB DAC & Amp Sound Card(Open Box)",
+    "price": 188.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "247416",
+    "itemCode": "SCCRE00024OB"
+  },
+  {
+    "id": "be94924c94",
+    "name": "Vantec USB External 7.1 Channel Audio Adapter (NBA-200U)(Open Box)",
+    "price": 40.49,
+    "was": null,
+    "brand": "Vantec",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "237279",
+    "itemCode": "SCVT000010OB"
+  },
+  {
+    "id": "837ae52ed6",
+    "name": "Creative Sound BlasterX G1, 93 dB, Upto 24-bit / 96 kHz(Open Box)",
+    "price": 35.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "214079",
+    "itemCode": "SCCRE00002OB"
+  },
+  {
+    "id": "4c3731c681",
+    "name": "Creative Sound BlasterX G6, 7.1 HD External Console Gaming DAC Amp(Open Box)",
+    "price": 143.99,
+    "was": 166.49,
+    "brand": "Creative",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "207368",
+    "itemCode": "SCCRE00008OB"
+  },
+  {
+    "id": "e1be6861e6",
+    "name": "Creative Sound Blaster PLAY! 3(Open Box)",
+    "price": 26.99,
+    "was": null,
+    "brand": "Creative",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "205137",
+    "itemCode": "SCCRE00007OB"
+  },
+  {
+    "id": "bfa78bf051",
+    "name": "Creative Sound Blaster PLAY! 4(Open Box)",
+    "price": 26.99,
+    "was": 29.69,
+    "brand": "Creative",
+    "kind": "external",
+    "open": true,
+    "updated": "2026-12-10",
+    "ccId": "201664",
+    "itemCode": "SCCRE00018OB"
   }
 ]

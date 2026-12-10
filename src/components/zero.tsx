@@ -182,7 +182,7 @@ export function Zero({ onLock }: { onLock: () => void }) {
 
   async function copyName() {
     if (!pick || !job) return;
-    const text = [headline(job, pick), pick.name, money(pick.price), "Canada Computers", "Already built. Do not buy parts."].join("\n");
+    const text = [headline(job, pick), pick.name, money(pick.price), "Already built. Do not buy parts."].join("\n");
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -194,7 +194,7 @@ export function Zero({ onLock }: { onLock: () => void }) {
   if (searching) {
     return (
       <div className="h-dvh bg-bg text-fg">
-        <Prices onClose={() => setSearching(false)} title="Search" blurb="Search any product by name, item code or ccId." placeholder="Name, item code or ccId" />
+        <Prices onClose={() => setSearching(false)} title="Search" blurb="Search any product by name, item code or product ID." placeholder="Name, item code or product ID" />
       </div>
     );
   }

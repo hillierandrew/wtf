@@ -8,7 +8,7 @@
     "kind": "business",
     "open": false,
     "ccId": "265151",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "member": 1099.0,
     "itemCode": "DTLEN01375"
   },
@@ -21,7 +21,7 @@
     "kind": "business",
     "open": false,
     "ccId": "279048",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "member": 1399.0,
     "itemCode": "DTASU00414"
   },
@@ -34,7 +34,7 @@
     "kind": "gaming",
     "open": false,
     "ccId": "296618",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "member": 3499.0,
     "itemCode": "DTLEN01566"
   },
@@ -47,7 +47,7 @@
     "kind": "aio",
     "open": false,
     "ccId": "295740",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "member": 1099.0,
     "itemCode": "APLEN00014"
   },
@@ -60,7 +60,7 @@
     "kind": "business",
     "open": false,
     "ccId": "295504",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "member": 1199.0,
     "itemCode": "DTASU00461"
   },
@@ -73,7 +73,7 @@
     "kind": "business",
     "open": false,
     "ccId": "295503",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "member": 1799.0,
     "itemCode": "DTASU00460"
   },
@@ -86,7 +86,7 @@
     "kind": "consumer",
     "open": false,
     "ccId": "295490",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "member": 1199.0,
     "itemCode": "DTASU00456"
   },
@@ -99,7 +99,7 @@
     "kind": "aio",
     "open": false,
     "ccId": "290899",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "member": 1099.0,
     "itemCode": "APLEN00013"
   },
@@ -112,7 +112,7 @@
     "kind": "gaming",
     "open": false,
     "ccId": "289695",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "member": 2799.0,
     "itemCode": "DTLEN01534"
   },
@@ -125,7 +125,7 @@
     "kind": "business",
     "open": false,
     "ccId": "265560",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00159"
   },
   {
@@ -137,7 +137,7 @@
     "kind": "business",
     "open": false,
     "ccId": "246167",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01163"
   },
   {
@@ -149,7 +149,7 @@
     "kind": "business",
     "open": false,
     "ccId": "248119",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01172"
   },
   {
@@ -161,43 +161,43 @@
     "kind": "barebone",
     "open": false,
     "ccId": "273674",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTGIG00125"
   },
   {
     "id": "73921c2781",
     "name": "Lenovo TC M70q Tiny i5-10500T 16GB RAM 512GB SSD Win11P (Renewed)",
-    "price": 529.99,
+    "price": 499.99,
     "was": 579.99,
     "brand": "Lenovo",
     "kind": "refurbished",
     "open": false,
     "ccId": "261000",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01250"
   },
   {
     "id": "1451e1ffe1",
     "name": "Lenovo M70q Intel Core i7-14700T, 32GB, 1TB SSD, Windows 11 Pro",
-    "price": 1599.0,
-    "was": 2499.0,
+    "price": 2499.0,
+    "was": null,
     "brand": "Lenovo",
     "kind": "business",
     "open": false,
     "ccId": "265164",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01381"
   },
   {
     "id": "75da5f39a5",
     "name": "Lenovo TC M720S SFF i5-9400 16GB DDR4 512GB SSD Win11P (Renewed)",
-    "price": 529.99,
-    "was": null,
+    "price": 449.99,
+    "was": 529.99,
     "brand": "Lenovo",
     "kind": "refurbished",
     "open": false,
     "ccId": "281484",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01495"
   },
   {
@@ -209,7 +209,7 @@
     "kind": "business",
     "open": false,
     "ccId": "275458",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTMNF00012"
   },
   {
@@ -221,7 +221,7 @@
     "kind": "business",
     "open": false,
     "ccId": "279133",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTMSI00419"
   },
   {
@@ -233,19 +233,19 @@
     "kind": "consumer",
     "open": false,
     "ccId": "275435",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTISM00005"
   },
   {
     "id": "d9ac595e03",
     "name": "Lenovo ThinkCentre Neo 50q - Intel i5-13420H 16GB RAM 256GB SSD W11P",
-    "price": 899.0,
-    "was": 1399.0,
+    "price": 1399.0,
+    "was": null,
     "brand": "Lenovo",
     "kind": "business",
     "open": false,
     "ccId": "263651",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01365"
   },
   {
@@ -257,7 +257,7 @@
     "kind": "gaming",
     "open": false,
     "ccId": "296667",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTGIG00155"
   },
   {
@@ -269,7 +269,7 @@
     "kind": "business",
     "open": false,
     "ccId": "296077",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00468"
   },
   {
@@ -281,19 +281,19 @@
     "kind": "gaming",
     "open": false,
     "ccId": "295843",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTGIG00152"
   },
   {
     "id": "2f32dfb7b6",
     "name": "ACER Aspire XC Ryzen 5 7430U 16GB RAM 512GB SSD Win11H",
-    "price": 899.0,
-    "was": 999.0,
+    "price": 999.0,
+    "was": null,
     "brand": "ACER",
     "kind": "consumer",
     "open": false,
     "ccId": "295667",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTACE00472"
   },
   {
@@ -305,31 +305,31 @@
     "kind": "business",
     "open": false,
     "ccId": "295489",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00455"
   },
   {
     "id": "0d5c72d6a2",
     "name": "ASUS NUC 14 Pro Intel Core Ultra 7 258V 32GB RAM 1TB SSD Win11H",
-    "price": 2399.0,
-    "was": null,
+    "price": 1599.0,
+    "was": 2399.0,
     "brand": "ASUS",
     "kind": "consumer",
     "open": false,
     "ccId": "295488",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00454"
   },
   {
     "id": "f53f673bb9",
     "name": "ASUS G700 Intel Ultra 7 265KF RTX 5070 32GB RAM 1TB SSD Win11H",
-    "price": 2999.0,
-    "was": 3499.0,
+    "price": 3499.0,
+    "was": null,
     "brand": "ASUS",
     "kind": "gaming",
     "open": false,
     "ccId": "295266",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00453"
   },
   {
@@ -341,7 +341,7 @@
     "kind": "consumer",
     "open": false,
     "ccId": "295100",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00452"
   },
   {
@@ -353,7 +353,7 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "294934",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01565"
   },
   {
@@ -371,25 +371,25 @@
   {
     "id": "b13c00d21c",
     "name": "Lenovo ThinkCentre Neo 50q - Intel i5 13420H 8GB RAM 256GB SSD W11P",
-    "price": 799.0,
+    "price": 699.0,
     "was": 1199.0,
     "brand": "Lenovo",
     "kind": "business",
     "open": false,
     "ccId": "294229",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01555"
   },
   {
     "id": "a82a647a46",
     "name": "Lenovo TC M80q Intel i5-10500T 16GB RAM 256GB SSD Win11Pro (Renewed)",
-    "price": 429.99,
-    "was": 529.99,
+    "price": 529.99,
+    "was": null,
     "brand": "Lenovo",
     "kind": "refurbished",
     "open": false,
     "ccId": "293932",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01554"
   },
   {
@@ -401,7 +401,7 @@
     "kind": "consumer",
     "open": false,
     "ccId": "293929",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00447"
   },
   {
@@ -413,7 +413,7 @@
     "kind": "consumer",
     "open": false,
     "ccId": "293928",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00446"
   },
   {
@@ -425,19 +425,19 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "293538",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTHEW01323"
   },
   {
     "id": "4acc002e27",
     "name": "Lenovo TC M75q AMD Ryzen 5 PRO 5650GE 16GB 256GB Win11P (Renewed)",
-    "price": 429.99,
+    "price": 399.99,
     "was": 579.99,
     "brand": "Lenovo",
     "kind": "refurbished",
     "open": false,
     "ccId": "293058",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01551"
   },
   {
@@ -449,55 +449,55 @@
     "kind": "gaming",
     "open": false,
     "ccId": "292896",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTMSI00469"
   },
   {
     "id": "ab1d4fcbab",
     "name": "Hello Kitty AMD Ryzen 7 9700F GeForce RTX 5070 32GB RAM 2TB SSD",
-    "price": 2899.0,
-    "was": 2999.0,
+    "price": 2999.0,
+    "was": null,
     "brand": "Hello Kitty",
     "kind": "gaming",
     "open": false,
     "ccId": "292840",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00415"
   },
   {
     "id": "a4d3c30f71",
     "name": "Hello Kitty AMD Ryzen 7 9700F GeForce RTX 5070 32GB RAM 2TB SSD",
-    "price": 2899.0,
-    "was": 2999.0,
+    "price": 2999.0,
+    "was": null,
     "brand": "Hello Kitty",
     "kind": "gaming",
     "open": false,
     "ccId": "292839",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00414"
   },
   {
     "id": "ceed958d2b",
     "name": "Lenovo TC M75q AMD Ryzen 5 PRO 4650GE 16GB 512GB Win11P (Renewed)",
-    "price": 469.99,
-    "was": 549.99,
+    "price": 549.99,
+    "was": null,
     "brand": "Lenovo",
     "kind": "refurbished",
     "open": false,
     "ccId": "292746",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01546"
   },
   {
     "id": "af5d926129",
     "name": "Dell OptiPlex Micro 7010 Intel i5-13500T 16GB 256GB Win11P (Renewed)",
-    "price": 629.99,
-    "was": null,
+    "price": 569.99,
+    "was": 629.99,
     "brand": "Dell",
     "kind": "refurbished",
     "open": false,
     "ccId": "292742",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTDEL00932"
   },
   {
@@ -509,7 +509,7 @@
     "kind": "refurbished",
     "open": false,
     "ccId": "292694",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTHEW01321"
   },
   {
@@ -521,7 +521,7 @@
     "kind": "business",
     "open": false,
     "ccId": "291417",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00439"
   },
   {
@@ -533,7 +533,7 @@
     "kind": "business",
     "open": false,
     "ccId": "291413",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00436"
   },
   {
@@ -545,31 +545,31 @@
     "kind": "gaming",
     "open": false,
     "ccId": "290499",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00409"
   },
   {
     "id": "67e2b44dcf",
     "name": "Acer Nitro 60 AMD R7 8700F RTX 5070 32GB RAM 2TB SSD Win11H",
-    "price": 2999.0,
-    "was": 3299.0,
+    "price": 3299.0,
+    "was": null,
     "brand": "Acer",
     "kind": "gaming",
     "open": false,
     "ccId": "289829",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTACE00468"
   },
   {
     "id": "17ab6cfeff",
     "name": "Hello Kitty AMD Ryzen 7 9850X3D GeForce RTX 5080 64GB RAM 2TB SSD W11P",
-    "price": 5999.0,
+    "price": 6499.0,
     "was": null,
     "brand": "Hello Kitty",
     "kind": "gaming",
     "open": false,
     "ccId": "289643",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00406"
   },
   {
@@ -581,7 +581,7 @@
     "kind": "business",
     "open": false,
     "ccId": "289463",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00431"
   },
   {
@@ -593,7 +593,7 @@
     "kind": "business",
     "open": false,
     "ccId": "288832",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00427"
   },
   {
@@ -605,43 +605,43 @@
     "kind": "gaming",
     "open": false,
     "ccId": "288201",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00401"
   },
   {
     "id": "0a02886f0b",
     "name": "Hello Kitty AMD Ryzen 7 5700 GeForce RTX 3050 16GB RAM 1TB SSD W11H",
     "price": 1199.0,
-    "was": 1399.0,
+    "was": 1499.0,
     "brand": "Hello Kitty",
     "kind": "gaming",
     "open": false,
     "ccId": "288199",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00400"
   },
   {
     "id": "29c785678c",
     "name": "Hello Kitty AMD Ryzen 7 8700F GeForce RTX 5060 Ti 16GB RAM 1TB SSD W11H",
-    "price": 1799.0,
-    "was": 2049.0,
+    "price": 2049.0,
+    "was": null,
     "brand": "Hello Kitty",
     "kind": "gaming",
     "open": false,
     "ccId": "286244",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00397"
   },
   {
     "id": "15cd245046",
     "name": "MSI Pro DP80 Intel Ultra 7 265 16GB RAM 1TB SSD Win11Pro",
-    "price": 1499.0,
-    "was": 1699.0,
+    "price": 1699.0,
+    "was": null,
     "brand": "MSI",
     "kind": "business",
     "open": false,
     "ccId": "285247",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTMSI00447"
   },
   {
@@ -653,7 +653,7 @@
     "kind": "gaming",
     "open": false,
     "ccId": "284890",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTMSI00445"
   },
   {
@@ -665,7 +665,7 @@
     "kind": "business",
     "open": false,
     "ccId": "284549",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTARU00109"
   },
   {
@@ -677,7 +677,7 @@
     "kind": "business",
     "open": false,
     "ccId": "276993",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTISM00009"
   },
   {
@@ -689,43 +689,43 @@
     "kind": "consumer",
     "open": false,
     "ccId": "275437",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTISM00006"
   },
   {
     "id": "919c569dd8",
     "name": "Hello Kitty Ryzen 7 9800X3D RTX 5080 64GB RAM 4TB SSD W11H",
-    "price": 5999.0,
-    "was": 6299.0,
+    "price": 6299.0,
+    "was": null,
     "brand": "Hello Kitty",
     "kind": "gaming",
     "open": false,
     "ccId": "275284",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00314"
   },
   {
     "id": "b0386cff1d",
     "name": "Hello Kitty Intel Ultra 7 265 Intel Graphics 16GB RAM 1TB SSD W11P",
-    "price": 1199.0,
+    "price": 1199.88,
     "was": 1799.0,
     "brand": "Hello Kitty",
     "kind": "business",
     "open": false,
     "ccId": "274271",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00303"
   },
   {
     "id": "55849464a4",
     "name": "Hello Kitty Intel Ultra 5 225 Intel Graphics 16GB RAM 1TB SSD W11P",
-    "price": 999.0,
+    "price": 999.88,
     "was": 1199.0,
     "brand": "Hello Kitty",
     "kind": "business",
     "open": false,
     "ccId": "274270",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00302"
   },
   {
@@ -737,7 +737,7 @@
     "kind": "business",
     "open": false,
     "ccId": "298077",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "NE00000166"
   },
   {
@@ -749,7 +749,7 @@
     "kind": "business",
     "open": false,
     "ccId": "298073",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "NE00000165"
   },
   {
@@ -772,7 +772,7 @@
     "kind": "business",
     "open": false,
     "ccId": "296722",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTMNF00027"
   },
   {
@@ -784,7 +784,7 @@
     "kind": "gaming",
     "open": false,
     "ccId": "296485",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "available": false,
     "itemCode": "DTMSI00473"
   },
@@ -797,31 +797,31 @@
     "kind": "consumer",
     "open": false,
     "ccId": "295493",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "itemCode": "DTASU00457"
   },
   {
     "id": "5671258a4e",
     "name": "Acer PO6 Intel Ultra 7 265KF RTX 5080 32GB RAM 1TB SSD Win11H",
-    "price": 4999.0,
-    "was": null,
+    "price": 4799.0,
+    "was": 4999.0,
     "brand": "Acer",
     "kind": "gaming",
     "open": false,
     "ccId": "293915",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTACE00470"
   },
   {
     "id": "138fac6642",
     "name": "MSI Cubi NUC AI+ Intel Ultra 5 226V 16GB 500GB Win11P Custom Upgraded",
-    "price": 1299.0,
-    "was": null,
+    "price": 899.0,
+    "was": 1299.0,
     "brand": "MSI",
     "kind": "business",
     "open": false,
     "ccId": "292871",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTMSI00464"
   },
   {
@@ -844,7 +844,7 @@
     "kind": "gaming",
     "open": false,
     "ccId": "267853",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "RTARU00162"
   },
   {
@@ -856,19 +856,19 @@
     "kind": "barebone",
     "open": true,
     "ccId": "281896",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTGIG00125OB"
   },
   {
     "id": "9a9da836fd",
     "name": "Lenovo TC M70q Tiny i5-10500T 16GB RAM 512GB SSD Win11P (Renewed)(Open Box)",
-    "price": 476.99,
+    "price": 449.99,
     "was": 521.99,
     "brand": "Lenovo",
     "kind": "refurbished",
     "open": true,
     "ccId": "265176",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTLEN01250OB"
   },
   {
@@ -880,7 +880,7 @@
     "kind": "consumer",
     "open": true,
     "ccId": "295689",
-    "updated": "2026-11-23",
+    "updated": "2026-12-10",
     "itemCode": "DTDEL00930OB"
   }
 ]

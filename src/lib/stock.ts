@@ -12,6 +12,7 @@ import laptops from "@/data/laptops.json";
 import updated from "@/data/last-updated.json";
 import memory from "@/data/memory.json";
 import monitors from "@/data/monitors.json";
+import boardRows from "@/data/motherboards.json";
 import mounts from "@/data/mounts.json";
 import psus from "@/data/psus.json";
 import sim from "@/data/sim.json";
@@ -366,16 +367,8 @@ function attachDeals(items: StockItem[]) {
   }
 }
 
-const boards: Row[] = PARTS.filter((part) => part.cat === "motherboard").map((part) => ({
-  id: part.id,
-  name: part.name,
-  price: part.price,
-  was: part.was,
-  brand: part.brand,
-  kind: part.socket || "Board",
-  socket: part.socket,
-  form: part.form,
-}));
+// Motherboards come from the board list (src/data/motherboards.json): current shelf prices with item codes.
+const boards: Row[] = (boardRows as Row[]).map((row) => ({ ...row, kind: row.socket || "Board" }));
 
 const partBundles: Row[] = PARTS.filter((part) => part.cat === "bundle").map((part) => ({
   id: part.id,
@@ -402,7 +395,7 @@ function buildStock() {
     ...take(memory as Row[], "memory"),
     ...take(ssds as Row[], "storage"),
     ...take(drives as Row[], "storage"),
-    ...take(boards, "board", updated.lastUpdated),
+    ...take(boards, "board"),
     ...take(psus as Row[], "psu"),
     ...take(cooling as Row[], "cooling"),
     ...take(cases as Row[], "case"),

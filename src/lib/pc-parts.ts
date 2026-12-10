@@ -1,6 +1,7 @@
 import cooling from "@/data/cooling.json";
 import keys from "@/data/keyboards-mice.json";
 import psus from "@/data/psus.json";
+import boardRows from "@/data/motherboards.json";
 import { PARTS, byId as partById, gpuTier, machineScore, psuForGpu, type Part } from "@/lib/catalog";
 import { STOCK, type StockItem } from "@/lib/stock";
 import {
@@ -42,6 +43,10 @@ for (const part of PARTS) {
   if (have === undefined) CPU_SOCKET.set(k, socket);
   else if (have !== socket) CPU_SOCKET.set(k, null);
 }
+
+/** Board facts kept in the board list (socket, memory type, size), for boards that are not in the older parts list. */
+type BoardFacts = { id: string; socket: string | null; ram: string | null; form: string | null };
+const BOARD_BY_ID = new Map<string, BoardFacts>((boardRows as BoardFacts[]).map((row) => [row.id, row]));
 
 function rawId(item: StockItem): string {
   return item.id.slice(item.id.indexOf(":") + 1);
@@ -95,7 +100,7 @@ function toItem(item: StockItem): BItem | null {
     socket = attr(socketFromText(name), "name") ?? attr(CPU_SOCKET.get(nameKey(name)) ?? null, "parts list");
   }
   if (slot === "motherboard") {
-    const part = partById.get(rawId(item));
+    const part = partById.get(rawId(item)) ?? BOARD_BY_ID.get(rawId(item));
     // Name first. Where a board's name and its parts-list field both give a value they agree (checked in pc-build.test.ts).
     socket = attr(socketFromText(name), "name") ?? attr(normSocket(part?.socket), "parts list");
     ram = attr(ddrFromText(name, true), "name") ?? attr(part?.ram === "DDR4" || part?.ram === "DDR5" ? part.ram : null, "parts list");

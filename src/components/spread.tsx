@@ -203,7 +203,7 @@ function Floor({ onLock }: { onLock: () => void }) {
         </button>
         {shelfOpen ? (
           <>
-        <input value={seek} onChange={(event) => { setSeek(event.target.value); setMore(12); }} placeholder={shelf === "laptop" ? "OLED, 16 inch, 32GB, school, 2025" : "Search this shelf by name, item code or ccId"} className="mt-3 h-12 w-full rounded-2xl border border-[#161616] bg-white px-3 text-base outline-none" />
+        <input value={seek} onChange={(event) => { setSeek(event.target.value); setMore(12); }} placeholder={shelf === "laptop" ? "OLED, 16 inch, 32GB, school, 2025" : "Search this shelf by name, item code or product ID"} className="mt-3 h-12 w-full rounded-2xl border border-[#161616] bg-white px-3 text-base outline-none" />
         <label className="mt-3 flex h-12 items-center gap-3 rounded-2xl border border-[#161616] bg-white px-3">
           <span className="shrink-0 text-sm font-semibold">Sort</span>
           <select value={order} onChange={(event) => { setOrder(event.target.value as Order); setMore(12); }} className="h-full w-full bg-white text-base outline-none">

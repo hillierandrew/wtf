@@ -302,7 +302,7 @@ export function Fit({ onLock }: { onLock: () => void }) {
   if (searching) {
     return (
       <div className="h-dvh bg-bg text-fg">
-        <Prices onClose={() => setSearching(false)} title="Search" blurb="Search any product by name, item code or ccId." placeholder="Name, item code or ccId" />
+        <Prices onClose={() => setSearching(false)} title="Search" blurb="Search any product by name, item code or product ID." placeholder="Name, item code or product ID" />
       </div>
     );
   }
