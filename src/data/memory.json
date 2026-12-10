@@ -8,7 +8,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246328"
+    "ccId": "246328",
+    "itemCode": "METGI00133"
   },
   {
     "id": "ae86bde1a2",
@@ -19,7 +20,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "183957"
+    "ccId": "183957",
+    "itemCode": "MECOI00366"
   },
   {
     "id": "b7c1e5621e",
@@ -30,7 +32,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "255811"
+    "ccId": "255811",
+    "itemCode": "MECOI00661"
   },
   {
     "id": "e335970f0e",
@@ -41,7 +44,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "231617"
+    "ccId": "231617",
+    "itemCode": "MEGSK01046"
   },
   {
     "id": "11487dbdba",
@@ -52,7 +56,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "227127"
+    "ccId": "227127",
+    "itemCode": "MEGSK01035"
   },
   {
     "id": "56d75188a9",
@@ -63,7 +68,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "99478"
+    "ccId": "99478",
+    "itemCode": "MEGSK00241"
   },
   {
     "id": "922dc16857",
@@ -74,7 +80,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272126"
+    "ccId": "272126",
+    "itemCode": "MECOI00797"
   },
   {
     "id": "5aea3092cd",
@@ -85,7 +92,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "246174"
+    "ccId": "246174",
+    "itemCode": "METGI00131"
   },
   {
     "id": "82443bcb61",
@@ -96,7 +104,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "249812"
+    "ccId": "249812",
+    "itemCode": "METGI00141"
   },
   {
     "id": "d4f6388481",
@@ -107,7 +116,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "94075"
+    "ccId": "94075",
+    "itemCode": "RAMS004499"
   },
   {
     "id": "d717768810",
@@ -118,7 +128,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "263635"
+    "ccId": "263635",
+    "itemCode": "MEGSK01224"
   },
   {
     "id": "dbfdad14ed",
@@ -129,7 +140,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267931"
+    "ccId": "267931",
+    "itemCode": "MECOI00780"
   },
   {
     "id": "67414eb9a2",
@@ -140,7 +152,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "151493"
+    "ccId": "151493",
+    "itemCode": "MEGSK00821"
   },
   {
     "id": "9656779336",
@@ -151,7 +164,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254588"
+    "ccId": "254588",
+    "itemCode": "MEKIT01055"
   },
   {
     "id": "485961bd9a",
@@ -162,7 +176,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "187732"
+    "ccId": "187732",
+    "itemCode": "MECOI00378"
   },
   {
     "id": "f0daf3deb7",
@@ -184,7 +199,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "212138"
+    "ccId": "212138",
+    "itemCode": "MEGSK00931"
   },
   {
     "id": "5867278778",
@@ -195,7 +211,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273075"
+    "ccId": "273075",
+    "itemCode": "MEKIT01296"
   },
   {
     "id": "64f28cfc75",
@@ -206,7 +223,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "236751"
+    "ccId": "236751",
+    "itemCode": "MEKIT00868"
   },
   {
     "id": "99ea271124",
@@ -217,7 +235,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "236749"
+    "ccId": "236749",
+    "itemCode": "MEKIT00866"
   },
   {
     "id": "2733400816",
@@ -228,7 +247,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "247463"
+    "ccId": "247463",
+    "itemCode": "MEKIT00949"
   },
   {
     "id": "d34daa3ec4",
@@ -239,7 +259,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246395"
+    "ccId": "246395",
+    "itemCode": "MECOI00630"
   },
   {
     "id": "36a8d8150d",
@@ -250,7 +271,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254590"
+    "ccId": "254590",
+    "itemCode": "MEKIT01056"
   },
   {
     "id": "8e9572fdd9",
@@ -261,7 +283,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "212142"
+    "ccId": "212142",
+    "itemCode": "MEGSK00933"
   },
   {
     "id": "6fdd631951",
@@ -272,7 +295,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271821"
+    "ccId": "271821",
+    "itemCode": "MEGSK01305"
   },
   {
     "id": "85dcf42743",
@@ -283,7 +307,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254662"
+    "ccId": "254662",
+    "itemCode": "MEKIT01070"
   },
   {
     "id": "cd865f6c2e",
@@ -294,7 +319,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "216490"
+    "ccId": "216490",
+    "itemCode": "MEKIT00773"
   },
   {
     "id": "fa9e98c918",
@@ -305,7 +331,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "272372"
+    "ccId": "272372",
+    "itemCode": "MECOI00803"
   },
   {
     "id": "a5eca1c726",
@@ -316,7 +343,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "221688"
+    "ccId": "221688",
+    "itemCode": "MECOI00472"
   },
   {
     "id": "9e17530932",
@@ -327,7 +355,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269667"
+    "ccId": "269667",
+    "itemCode": "MEGSK01292"
   },
   {
     "id": "f2b6599c05",
@@ -338,7 +367,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "196257"
+    "ccId": "196257",
+    "itemCode": "MEKIT00704"
   },
   {
     "id": "9f2096b2fa",
@@ -349,7 +379,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254651"
+    "ccId": "254651",
+    "itemCode": "MEKIT01059"
   },
   {
     "id": "bd1de51db1",
@@ -360,7 +391,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "236033"
+    "ccId": "236033",
+    "itemCode": "MECOI00539"
   },
   {
     "id": "e8025868df",
@@ -371,7 +403,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "224415"
+    "ccId": "224415",
+    "itemCode": "MEKIT00827"
   },
   {
     "id": "8fb392f6c6",
@@ -382,7 +415,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "236750"
+    "ccId": "236750",
+    "itemCode": "MEKIT00867"
   },
   {
     "id": "52ccfabd9e",
@@ -393,7 +427,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "236748"
+    "ccId": "236748",
+    "itemCode": "MEKIT00865"
   },
   {
     "id": "054cb09770",
@@ -404,7 +439,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "272370"
+    "ccId": "272370",
+    "itemCode": "MECOI00802"
   },
   {
     "id": "0cb729d6e1",
@@ -415,7 +451,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "248742"
+    "ccId": "248742",
+    "itemCode": "MECOI00650"
   },
   {
     "id": "dd3ff49915",
@@ -426,7 +463,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "43120"
+    "ccId": "43120",
+    "itemCode": "RAMS001367"
   },
   {
     "id": "30cdd209f7",
@@ -437,7 +475,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270788"
+    "ccId": "270788",
+    "itemCode": "METGI00272"
   },
   {
     "id": "526e235e9d",
@@ -448,7 +487,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "196255"
+    "ccId": "196255",
+    "itemCode": "MEKIT00702"
   },
   {
     "id": "0be09d8bd4",
@@ -459,7 +499,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "228085"
+    "ccId": "228085",
+    "itemCode": "METGI00111"
   },
   {
     "id": "975da8dfdb",
@@ -470,7 +511,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "239732"
+    "ccId": "239732",
+    "itemCode": "MECOI00571"
   },
   {
     "id": "8cb07ffea2",
@@ -481,7 +523,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "281065"
+    "ccId": "281065",
+    "itemCode": "MECOI00816"
   },
   {
     "id": "11004c692d",
@@ -492,7 +535,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "237611"
+    "ccId": "237611",
+    "itemCode": "MECOI00568"
   },
   {
     "id": "02b6a59413",
@@ -503,7 +547,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "138936"
+    "ccId": "138936",
+    "itemCode": "METGI00061"
   },
   {
     "id": "4b890a23e5",
@@ -514,7 +559,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272369"
+    "ccId": "272369",
+    "itemCode": "MECOI00801"
   },
   {
     "id": "2a674e2665",
@@ -525,7 +571,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254650"
+    "ccId": "254650",
+    "itemCode": "MEKIT01058"
   },
   {
     "id": "a263453a43",
@@ -536,7 +583,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268630"
+    "ccId": "268630",
+    "itemCode": "MELEX00112"
   },
   {
     "id": "3d6c2da9fe",
@@ -547,7 +595,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "212763"
+    "ccId": "212763",
+    "itemCode": "MEKIT00759"
   },
   {
     "id": "075c622027",
@@ -558,7 +607,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "138937"
+    "ccId": "138937",
+    "itemCode": "METGI00062"
   },
   {
     "id": "4217ea38d3",
@@ -569,7 +619,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "74828"
+    "ccId": "74828",
+    "itemCode": "RAMS002703"
   },
   {
     "id": "7d3099cb50",
@@ -580,7 +631,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "63710"
+    "ccId": "63710",
+    "itemCode": "RAMS002382"
   },
   {
     "id": "434714de9c",
@@ -591,7 +643,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "275084"
+    "ccId": "275084",
+    "itemCode": "MEGSK01333"
   },
   {
     "id": "46309f896e",
@@ -602,7 +655,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "195081"
+    "ccId": "195081",
+    "itemCode": "MECOI00406"
   },
   {
     "id": "8953e985ef",
@@ -613,7 +667,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "151483"
+    "ccId": "151483",
+    "itemCode": "MEGSK00811"
   },
   {
     "id": "2e893a981d",
@@ -624,7 +679,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "188155"
+    "ccId": "188155",
+    "itemCode": "MECOI00381"
   },
   {
     "id": "d05463bf15",
@@ -635,7 +691,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "188585"
+    "ccId": "188585",
+    "itemCode": "METEG00030"
   },
   {
     "id": "d4118953aa",
@@ -646,7 +703,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "188154"
+    "ccId": "188154",
+    "itemCode": "MECOI00380"
   },
   {
     "id": "1af6a74f75",
@@ -657,7 +715,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "254578"
+    "ccId": "254578",
+    "itemCode": "MEKIT01053"
   },
   {
     "id": "fb73c4b4e6",
@@ -668,7 +727,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "216603"
+    "ccId": "216603",
+    "itemCode": "MEKIT00778"
   },
   {
     "id": "8588cd9dd6",
@@ -679,7 +739,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "249131"
+    "ccId": "249131",
+    "itemCode": "METGI00138"
   },
   {
     "id": "6ec8f0469c",
@@ -690,7 +751,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271792"
+    "ccId": "271792",
+    "itemCode": "MEKIT01288"
   },
   {
     "id": "97ca8968e9",
@@ -701,7 +763,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271795"
+    "ccId": "271795",
+    "itemCode": "MEKIT01290"
   },
   {
     "id": "250db173e0",
@@ -712,7 +775,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271796"
+    "ccId": "271796",
+    "itemCode": "MEKIT01291"
   },
   {
     "id": "246949faa8",
@@ -723,7 +787,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "251531"
+    "ccId": "251531",
+    "itemCode": "MEGSK01091"
   },
   {
     "id": "d92e3f8d86",
@@ -734,7 +799,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "251529"
+    "ccId": "251529",
+    "itemCode": "MEGSK01090"
   },
   {
     "id": "9a4abe5075",
@@ -745,7 +811,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267708"
+    "ccId": "267708",
+    "itemCode": "MEGSK01261"
   },
   {
     "id": "1acb01c404",
@@ -756,7 +823,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "295506"
+    "ccId": "295506",
+    "itemCode": "MELEX00131"
   },
   {
     "id": "996d3f5c8b",
@@ -767,7 +835,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "295478"
+    "ccId": "295478",
+    "itemCode": "MECOI00838"
   },
   {
     "id": "73e0dac841",
@@ -778,7 +847,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "295477"
+    "ccId": "295477",
+    "itemCode": "MECOI00837"
   },
   {
     "id": "7b03b485dd",
@@ -789,7 +859,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "295175"
+    "ccId": "295175",
+    "itemCode": "MELEX00130"
   },
   {
     "id": "a9635de060",
@@ -800,7 +871,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "294038"
+    "ccId": "294038",
+    "itemCode": "MEKLV00019"
   },
   {
     "id": "51a73ac54d",
@@ -811,7 +883,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "294037"
+    "ccId": "294037",
+    "itemCode": "MEKLV00018"
   },
   {
     "id": "cc45bf0f6c",
@@ -822,7 +895,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "294036"
+    "ccId": "294036",
+    "itemCode": "MEKLV00017"
   },
   {
     "id": "e324e0a571",
@@ -833,7 +907,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "289602"
+    "ccId": "289602",
+    "itemCode": "MEKLV00009"
   },
   {
     "id": "fe646cfb7b",
@@ -844,7 +919,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "289601"
+    "ccId": "289601",
+    "itemCode": "MEKLV00008"
   },
   {
     "id": "b130c36c2e",
@@ -855,7 +931,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289600"
+    "ccId": "289600",
+    "itemCode": "MEKLV00007"
   },
   {
     "id": "e2385fd897",
@@ -866,7 +943,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289599"
+    "ccId": "289599",
+    "itemCode": "MEKLV00006"
   },
   {
     "id": "80a23d8c60",
@@ -877,7 +955,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289598"
+    "ccId": "289598",
+    "itemCode": "MEKLV00005"
   },
   {
     "id": "1f8c3ba04b",
@@ -888,7 +967,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289593"
+    "ccId": "289593",
+    "itemCode": "MEKLV00003"
   },
   {
     "id": "ccdbd2c284",
@@ -899,7 +979,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "289592"
+    "ccId": "289592",
+    "itemCode": "MEKLV00002"
   },
   {
     "id": "53283c5f38",
@@ -910,7 +991,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "289591"
+    "ccId": "289591",
+    "itemCode": "MEKLV00001"
   },
   {
     "id": "b879484572",
@@ -921,7 +1003,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287971"
+    "ccId": "287971",
+    "itemCode": "MECOI00836"
   },
   {
     "id": "89fb1e8d55",
@@ -932,7 +1015,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285408"
+    "ccId": "285408",
+    "itemCode": "MECOI00834"
   },
   {
     "id": "f3cb24e853",
@@ -943,7 +1027,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285401"
+    "ccId": "285401",
+    "itemCode": "MECOI00832"
   },
   {
     "id": "f6b6bab8d6",
@@ -954,7 +1039,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283842"
+    "ccId": "283842",
+    "itemCode": "MEGSK01351"
   },
   {
     "id": "425dff8c6e",
@@ -965,7 +1051,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283837"
+    "ccId": "283837",
+    "itemCode": "MECOI00828"
   },
   {
     "id": "59e8d48157",
@@ -976,7 +1063,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283669"
+    "ccId": "283669",
+    "itemCode": "MEGSK01347"
   },
   {
     "id": "73a489b868",
@@ -987,7 +1075,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283668"
+    "ccId": "283668",
+    "itemCode": "MEGSK01346"
   },
   {
     "id": "216f06aae7",
@@ -998,7 +1087,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283555"
+    "ccId": "283555",
+    "itemCode": "MEKIT01316"
   },
   {
     "id": "0ce2df3e20",
@@ -1009,7 +1099,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279792"
+    "ccId": "279792",
+    "itemCode": "MECOI00811"
   },
   {
     "id": "d0f74d2bae",
@@ -1020,7 +1111,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279791"
+    "ccId": "279791",
+    "itemCode": "MECOI00810"
   },
   {
     "id": "fa4c32dc48",
@@ -1031,7 +1123,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "221706"
+    "ccId": "221706",
+    "itemCode": "MECOI00473"
   },
   {
     "id": "76b67b9d73",
@@ -1042,7 +1135,8 @@
     "kind": "laptop",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "196297"
+    "ccId": "196297",
+    "itemCode": "MEKIT00729"
   },
   {
     "id": "9d76c84d92",
@@ -1053,7 +1147,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254663"
+    "ccId": "254663",
+    "itemCode": "MEKIT01071"
   },
   {
     "id": "85330593aa",
@@ -1064,7 +1159,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267651"
+    "ccId": "267651",
+    "itemCode": "MEGSK01250"
   },
   {
     "id": "2d42e18f48",
@@ -1097,7 +1193,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "243364"
+    "ccId": "243364",
+    "itemCode": "MEGSK01070"
   },
   {
     "id": "1e0dc91495",
@@ -1108,7 +1205,8 @@
     "kind": "desktop",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271793"
+    "ccId": "271793",
+    "itemCode": "MEKIT01289"
   },
   {
     "id": "08c69a2dfd",
@@ -1119,7 +1217,8 @@
     "kind": "desktop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "253335"
+    "ccId": "253335",
+    "itemCode": "MEGSK01046OB"
   },
   {
     "id": "d015c788ce",
@@ -1130,7 +1229,8 @@
     "kind": "desktop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "270790"
+    "ccId": "270790",
+    "itemCode": "MECOI00780OB"
   },
   {
     "id": "f274988331",
@@ -1141,7 +1241,8 @@
     "kind": "laptop",
     "open": true,
     "updated": "2026-12-07",
-    "ccId": "235698"
+    "ccId": "235698",
+    "itemCode": "MEKIT00704OB"
   },
   {
     "id": "f907631ee0",
@@ -1152,7 +1253,8 @@
     "kind": "desktop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "241432"
+    "ccId": "241432",
+    "itemCode": "MEGSK01038OB"
   },
   {
     "id": "c036d90bd5",
@@ -1163,7 +1265,8 @@
     "kind": "desktop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "207345"
+    "ccId": "207345",
+    "itemCode": "RAMS002382OB"
   },
   {
     "id": "531e27c242",
@@ -1174,7 +1277,8 @@
     "kind": "laptop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "277102"
+    "ccId": "277102",
+    "itemCode": "MEGSK01336OB"
   },
   {
     "id": "7db3a59283",
@@ -1185,7 +1289,8 @@
     "kind": "desktop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "266782"
+    "ccId": "266782",
+    "itemCode": "MEGSK01118OB"
   },
   {
     "id": "7fdfb7b93d",
@@ -1196,7 +1301,8 @@
     "kind": "desktop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "289122"
+    "ccId": "289122",
+    "itemCode": "MECOI00832OB"
   },
   {
     "id": "3df8e372e5",
@@ -1207,7 +1313,8 @@
     "kind": "desktop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282982"
+    "ccId": "282982",
+    "itemCode": "MECOI00816OB"
   },
   {
     "id": "bb43210c83",
@@ -1218,6 +1325,7 @@
     "kind": "laptop",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "223311"
+    "ccId": "223311",
+    "itemCode": "MECOI00473OB"
   }
 ]

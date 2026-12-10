@@ -149,7 +149,8 @@
     "kind": "business",
     "open": false,
     "ccId": "248119",
-    "updated": "2026-12-07"
+    "updated": "2026-12-07",
+    "itemCode": "DTLEN01172"
   },
   {
     "id": "b3f9c291ed",
@@ -556,7 +557,8 @@
     "kind": "gaming",
     "open": false,
     "ccId": "289829",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTACE00468"
   },
   {
     "id": "17ab6cfeff",
@@ -710,7 +712,8 @@
     "kind": "business",
     "open": false,
     "ccId": "274271",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00303"
   },
   {
     "id": "55849464a4",

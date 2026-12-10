@@ -428,7 +428,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "292584",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "CP00000766"
   },
   {
     "id": "97110298ef",
@@ -440,7 +441,8 @@
     "open": false,
     "updated": "2026-12-07",
     "ccId": "292562",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "CP00000765"
   },
   {
     "id": "abd8eb1b5f",
@@ -452,7 +454,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "292160",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "CP00000757"
   },
   {
     "id": "c971fc4cb9",
@@ -464,7 +467,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "288250",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "CP00000730"
   },
   {
     "id": "a20b6878da",
@@ -476,7 +480,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "286594",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "CP00000705"
   },
   {
     "id": "f4e18d3ad0",
@@ -488,7 +493,8 @@
     "open": false,
     "updated": "2026-12-07",
     "ccId": "286158",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "CP00000691"
   },
   {
     "id": "891be4d0be",
@@ -500,7 +506,8 @@
     "open": false,
     "updated": "2026-12-07",
     "ccId": "283326",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "CP00000656"
   },
   {
     "id": "1101963780",
@@ -534,7 +541,8 @@
     "kind": "amd",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "221480"
+    "ccId": "221480",
+    "itemCode": "CPAMD00138OB"
   },
   {
     "id": "847e5a139e",
@@ -545,7 +553,8 @@
     "kind": "intel",
     "open": true,
     "updated": "2026-12-07",
-    "ccId": "265770"
+    "ccId": "265770",
+    "itemCode": "CPINT00378OB"
   },
   {
     "id": "b93f850b3b",
@@ -556,6 +565,7 @@
     "kind": "intel",
     "open": true,
     "updated": "2026-12-07",
-    "ccId": "271779"
+    "ccId": "271779",
+    "itemCode": "CPINT00262OB"
   }
 ]

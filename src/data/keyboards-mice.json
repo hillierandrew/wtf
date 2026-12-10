@@ -9,7 +9,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "159936",
-    "member": 79.99
+    "member": 79.99,
+    "itemCode": "KMSTS00025"
   },
   {
     "id": "0d0069fd1e",
@@ -20,7 +21,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "261510"
+    "ccId": "261510",
+    "itemCode": "KMASU00295"
   },
   {
     "id": "1261162e58",
@@ -31,7 +33,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "122240"
+    "ccId": "122240",
+    "itemCode": "KMLOT00081"
   },
   {
     "id": "b4699c6e1b",
@@ -42,7 +45,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "214824"
+    "ccId": "214824",
+    "itemCode": "KMRAZ00113"
   },
   {
     "id": "ff7cefda93",
@@ -53,7 +57,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "260589"
+    "ccId": "260589",
+    "itemCode": "KMRAZ00156"
   },
   {
     "id": "6f3360b2cd",
@@ -64,7 +69,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262317"
+    "ccId": "262317",
+    "itemCode": "DYARU00001"
   },
   {
     "id": "ca543bf507",
@@ -75,7 +81,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261207"
+    "ccId": "261207",
+    "itemCode": "KMKEY00100"
   },
   {
     "id": "4278c409e5",
@@ -86,7 +93,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "173294"
+    "ccId": "173294",
+    "itemCode": "KMLOT00205"
   },
   {
     "id": "dc33effc4f",
@@ -97,7 +105,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "258084"
+    "ccId": "258084",
+    "itemCode": "KMRAZ00154"
   },
   {
     "id": "ed5cd0c7e1",
@@ -108,7 +117,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "269042"
+    "ccId": "269042",
+    "itemCode": "KMMSI00147"
   },
   {
     "id": "e1cfc771de",
@@ -119,7 +129,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "246442"
+    "ccId": "246442",
+    "itemCode": "KMDAU00003"
   },
   {
     "id": "2225702f93",
@@ -130,7 +141,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "246211"
+    "ccId": "246211",
+    "itemCode": "KMCOI00141"
   },
   {
     "id": "07af3d8af9",
@@ -141,7 +153,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "277149"
+    "ccId": "277149",
+    "itemCode": "KMASU00323"
   },
   {
     "id": "f3f378acce",
@@ -152,7 +165,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "239039"
+    "ccId": "239039",
+    "itemCode": "KMRAZ00134"
   },
   {
     "id": "6800d2c92d",
@@ -163,7 +177,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "258080"
+    "ccId": "258080",
+    "itemCode": "KMRAZ00153"
   },
   {
     "id": "c03bb67c09",
@@ -174,7 +189,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273416"
+    "ccId": "273416",
+    "itemCode": "KMYUZ00108"
   },
   {
     "id": "40cdc11805",
@@ -185,7 +201,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262331"
+    "ccId": "262331",
+    "itemCode": "DYARU00002"
   },
   {
     "id": "348df02d99",
@@ -196,7 +213,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "254036"
+    "ccId": "254036",
+    "itemCode": "KMASU00184"
   },
   {
     "id": "afddc19763",
@@ -207,7 +225,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "122241"
+    "ccId": "122241",
+    "itemCode": "KMLOT00082"
   },
   {
     "id": "3836b9e9e8",
@@ -218,7 +237,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "251896"
+    "ccId": "251896",
+    "itemCode": "KMDAU00017"
   },
   {
     "id": "c90bbe15fa",
@@ -229,7 +249,8 @@
     "kind": "combo-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "258167"
+    "ccId": "258167",
+    "itemCode": "KMMSI00042"
   },
   {
     "id": "f755856909",
@@ -240,7 +261,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "80674"
+    "ccId": "80674",
+    "itemCode": "PELO005075"
   },
   {
     "id": "88ef092789",
@@ -251,7 +273,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "275399"
+    "ccId": "275399",
+    "itemCode": "KMMSI00154"
   },
   {
     "id": "b9fdce2f11",
@@ -262,7 +285,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268807"
+    "ccId": "268807",
+    "itemCode": "KMDAU00127"
   },
   {
     "id": "1ab3a3096a",
@@ -273,7 +297,8 @@
     "kind": "combo-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "197161"
+    "ccId": "197161",
+    "itemCode": "KMMSI00028"
   },
   {
     "id": "5b058b7184",
@@ -284,7 +309,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "243686"
+    "ccId": "243686",
+    "itemCode": "KMRAZ00139"
   },
   {
     "id": "60fab4773a",
@@ -295,7 +321,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "240660"
+    "ccId": "240660",
+    "itemCode": "KMLOT00424"
   },
   {
     "id": "90e910b006",
@@ -306,7 +333,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "227704"
+    "ccId": "227704",
+    "itemCode": "KMRAZ00129"
   },
   {
     "id": "2c6d0adb4c",
@@ -317,7 +345,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279718"
+    "ccId": "279718",
+    "itemCode": "KMCOI00269"
   },
   {
     "id": "be665b8864",
@@ -328,7 +357,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "148922"
+    "ccId": "148922",
+    "itemCode": "KMLOT00137"
   },
   {
     "id": "cf5384e100",
@@ -339,7 +369,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "210386"
+    "ccId": "210386",
+    "itemCode": "KMDUC00127"
   },
   {
     "id": "c4ff207eab",
@@ -350,7 +381,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "224253"
+    "ccId": "224253",
+    "itemCode": "KMHEW00124"
   },
   {
     "id": "0fa45cc4d5",
@@ -361,7 +393,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273909"
+    "ccId": "273909",
+    "itemCode": "KMASU00320"
   },
   {
     "id": "2817019094",
@@ -372,7 +405,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269403"
+    "ccId": "269403",
+    "itemCode": "DYKEY00008"
   },
   {
     "id": "9c85e27329",
@@ -383,7 +417,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "263963"
+    "ccId": "263963",
+    "itemCode": "KMONM00102"
   },
   {
     "id": "872b145a9c",
@@ -394,7 +429,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "253782"
+    "ccId": "253782",
+    "itemCode": "KMRAZ00151"
   },
   {
     "id": "48ca21377e",
@@ -405,7 +441,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262332"
+    "ccId": "262332",
+    "itemCode": "DYARU00003"
   },
   {
     "id": "3357d295d8",
@@ -416,7 +453,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "180924"
+    "ccId": "180924",
+    "itemCode": "KMLEN00063"
   },
   {
     "id": "8650155900",
@@ -427,7 +465,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "253330"
+    "ccId": "253330",
+    "itemCode": "KMCOI00158"
   },
   {
     "id": "17d0c674cc",
@@ -438,7 +477,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274925"
+    "ccId": "274925",
+    "itemCode": "KMMSI00148"
   },
   {
     "id": "833a021d66",
@@ -449,7 +489,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "209742"
+    "ccId": "209742",
+    "itemCode": "KMCOI00112"
   },
   {
     "id": "c10a18f569",
@@ -460,7 +501,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268861"
+    "ccId": "268861",
+    "itemCode": "KMYUZ00104"
   },
   {
     "id": "4a5fb094a7",
@@ -471,7 +513,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "213670"
+    "ccId": "213670",
+    "itemCode": "KMLOT00321"
   },
   {
     "id": "0899f3056e",
@@ -482,7 +525,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "227706"
+    "ccId": "227706",
+    "itemCode": "KMRAZ00131"
   },
   {
     "id": "be8907fd9f",
@@ -493,7 +537,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "238737"
+    "ccId": "238737",
+    "itemCode": "KMHEW00129"
   },
   {
     "id": "44bfc50381",
@@ -504,7 +549,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "224243"
+    "ccId": "224243",
+    "itemCode": "KMHEW00114"
   },
   {
     "id": "00c8045eda",
@@ -515,7 +561,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "186117"
+    "ccId": "186117",
+    "itemCode": "KMRAZ00087"
   },
   {
     "id": "b0e5023d9a",
@@ -526,7 +573,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "219389"
+    "ccId": "219389",
+    "itemCode": "KMLOT00350"
   },
   {
     "id": "cc262f20c5",
@@ -537,7 +585,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "186115"
+    "ccId": "186115",
+    "itemCode": "KMRAZ00085"
   },
   {
     "id": "7a5dd2f937",
@@ -548,7 +597,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "31809"
+    "ccId": "31809",
+    "itemCode": "PELO002856"
   },
   {
     "id": "2cc768ba69",
@@ -559,7 +609,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "138974"
+    "ccId": "138974",
+    "itemCode": "KMMSI00013"
   },
   {
     "id": "1750d5022b",
@@ -570,7 +621,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "210387"
+    "ccId": "210387",
+    "itemCode": "KMDUC00128"
   },
   {
     "id": "58bc8642f3",
@@ -581,7 +633,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "224242"
+    "ccId": "224242",
+    "itemCode": "KMHEW00113"
   },
   {
     "id": "9a4f7d9a5d",
@@ -592,7 +645,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "253752"
+    "ccId": "253752",
+    "itemCode": "MNONM00001"
   },
   {
     "id": "a85c13076d",
@@ -603,7 +657,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "186116"
+    "ccId": "186116",
+    "itemCode": "KMRAZ00086"
   },
   {
     "id": "709f3287dc",
@@ -614,7 +669,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "186119"
+    "ccId": "186119",
+    "itemCode": "KMRAZ00088"
   },
   {
     "id": "f34ae448d7",
@@ -625,7 +681,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "226283"
+    "ccId": "226283",
+    "itemCode": "KMLOT00380"
   },
   {
     "id": "e32b9b8a71",
@@ -636,7 +693,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "277134"
+    "ccId": "277134",
+    "itemCode": "MNASU00111"
   },
   {
     "id": "b9a1ecc862",
@@ -647,7 +705,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "162642"
+    "ccId": "162642",
+    "itemCode": "KMLEN00038"
   },
   {
     "id": "4496c6f500",
@@ -658,7 +717,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "277480"
+    "ccId": "277480",
+    "itemCode": "KMASU00324"
   },
   {
     "id": "c3b45acdd3",
@@ -669,7 +729,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "224246"
+    "ccId": "224246",
+    "itemCode": "KMHEW00117"
   },
   {
     "id": "210d87fdef",
@@ -680,7 +741,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "213626"
+    "ccId": "213626",
+    "itemCode": "KMASU00124"
   },
   {
     "id": "f52b1e3639",
@@ -691,7 +753,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "260088"
+    "ccId": "260088",
+    "itemCode": "KMHEW00142"
   },
   {
     "id": "967bbbb670",
@@ -702,7 +765,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "180445"
+    "ccId": "180445",
+    "itemCode": "KMLEN00062"
   },
   {
     "id": "6655227481",
@@ -713,7 +777,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "259737"
+    "ccId": "259737",
+    "itemCode": "KMHEW00140"
   },
   {
     "id": "ea964ff2bb",
@@ -724,7 +789,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "250672"
+    "ccId": "250672",
+    "itemCode": "KMRAP00002"
   },
   {
     "id": "64856dab73",
@@ -735,7 +801,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262757"
+    "ccId": "262757",
+    "itemCode": "KMHEW00246"
   },
   {
     "id": "99123694b5",
@@ -746,7 +813,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "214248"
+    "ccId": "214248",
+    "itemCode": "KMHYE00023"
   },
   {
     "id": "af0beb3d0a",
@@ -757,7 +825,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "189108"
+    "ccId": "189108",
+    "itemCode": "KMLOT00248"
   },
   {
     "id": "7bcefb8057",
@@ -768,7 +837,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "224256"
+    "ccId": "224256",
+    "itemCode": "KMHEW00125"
   },
   {
     "id": "c7ea4668dd",
@@ -779,7 +849,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "237366"
+    "ccId": "237366",
+    "itemCode": "KMONO00011"
   },
   {
     "id": "7e831b7d4a",
@@ -790,7 +861,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "133418"
+    "ccId": "133418",
+    "itemCode": "KMCOI00050"
   },
   {
     "id": "e93a041067",
@@ -801,7 +873,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "220611"
+    "ccId": "220611",
+    "itemCode": "KMSTS00048"
   },
   {
     "id": "a433abf5f2",
@@ -812,7 +885,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261921"
+    "ccId": "261921",
+    "itemCode": "KMLOT00600"
   },
   {
     "id": "c9036ef24b",
@@ -823,7 +897,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "260092"
+    "ccId": "260092",
+    "itemCode": "KEHYT00001"
   },
   {
     "id": "c770baaeab",
@@ -834,7 +909,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "221161"
+    "ccId": "221161",
+    "itemCode": "KMONO00004"
   },
   {
     "id": "7820457cf8",
@@ -845,7 +921,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "200253"
+    "ccId": "200253",
+    "itemCode": "KMGLO00034"
   },
   {
     "id": "7946281955",
@@ -856,7 +933,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262610"
+    "ccId": "262610",
+    "itemCode": "DYAKO00003"
   },
   {
     "id": "46ebc13ab9",
@@ -867,7 +945,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "176021"
+    "ccId": "176021",
+    "itemCode": "KMLEN00060"
   },
   {
     "id": "6ce486f66d",
@@ -878,7 +957,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "107621"
+    "ccId": "107621",
+    "itemCode": "KMLOT00019"
   },
   {
     "id": "d305ee09aa",
@@ -889,7 +969,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "243107"
+    "ccId": "243107",
+    "itemCode": "KMONO00015"
   },
   {
     "id": "9c4fc9ed3a",
@@ -900,7 +981,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "221163"
+    "ccId": "221163",
+    "itemCode": "KMONO00006"
   },
   {
     "id": "434e13437a",
@@ -911,7 +993,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "232577"
+    "ccId": "232577",
+    "itemCode": "KMJLA00005"
   },
   {
     "id": "89cc3bf781",
@@ -922,7 +1005,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279713"
+    "ccId": "279713",
+    "itemCode": "KMCOI00268"
   },
   {
     "id": "2b65dbec56",
@@ -933,7 +1017,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261219"
+    "ccId": "261219",
+    "itemCode": "KWKEY00005"
   },
   {
     "id": "ba334afac0",
@@ -944,7 +1029,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271229"
+    "ccId": "271229",
+    "itemCode": "KMHEW00254"
   },
   {
     "id": "bb1060a32a",
@@ -955,7 +1041,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "170377"
+    "ccId": "170377",
+    "itemCode": "KMASU00072"
   },
   {
     "id": "cdfa7ebb02",
@@ -966,7 +1053,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "236900"
+    "ccId": "236900",
+    "itemCode": "KMSTS00053"
   },
   {
     "id": "610bf9a659",
@@ -977,7 +1065,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "199152"
+    "ccId": "199152",
+    "itemCode": "KMASU00107"
   },
   {
     "id": "5c99246737",
@@ -988,7 +1077,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "187924"
+    "ccId": "187924",
+    "itemCode": "KMCOI00090"
   },
   {
     "id": "c56e5fb94f",
@@ -999,7 +1089,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "243106"
+    "ccId": "243106",
+    "itemCode": "KMONO00014"
   },
   {
     "id": "32c890b807",
@@ -1010,7 +1101,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "242811"
+    "ccId": "242811",
+    "itemCode": "KMLEN00093"
   },
   {
     "id": "ef16782dc4",
@@ -1021,7 +1113,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "245081"
+    "ccId": "245081",
+    "itemCode": "KMGLO00104"
   },
   {
     "id": "39f95c802a",
@@ -1032,7 +1125,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "32980"
+    "ccId": "32980",
+    "itemCode": "PELO002963"
   },
   {
     "id": "595bbf834b",
@@ -1043,7 +1137,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "264886"
+    "ccId": "264886",
+    "itemCode": "KMLOT00616"
   },
   {
     "id": "371a068f28",
@@ -1054,7 +1149,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "224082"
+    "ccId": "224082",
+    "itemCode": "KMHEW00111"
   },
   {
     "id": "78fcd4f280",
@@ -1065,7 +1161,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "264770"
+    "ccId": "264770",
+    "itemCode": "KMLOT00615"
   },
   {
     "id": "32f0e3393f",
@@ -1076,7 +1173,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "238143"
+    "ccId": "238143",
+    "itemCode": "KMASU00164"
   },
   {
     "id": "c7e83db593",
@@ -1087,7 +1185,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "260410"
+    "ccId": "260410",
+    "itemCode": "KEHYT00002"
   },
   {
     "id": "82191e68b9",
@@ -1098,7 +1197,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262639"
+    "ccId": "262639",
+    "itemCode": "KEAKO00005"
   },
   {
     "id": "df3579dd59",
@@ -1109,7 +1209,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269409"
+    "ccId": "269409",
+    "itemCode": "KEKEY00004"
   },
   {
     "id": "190979b654",
@@ -1120,7 +1221,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "34671"
+    "ccId": "34671",
+    "itemCode": "PELO001379"
   },
   {
     "id": "29fe69a1df",
@@ -1131,7 +1233,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246948"
+    "ccId": "246948",
+    "itemCode": "KMONO00020"
   },
   {
     "id": "889d53fb08",
@@ -1142,7 +1245,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "238654"
+    "ccId": "238654",
+    "itemCode": "KMHYE00062"
   },
   {
     "id": "6f8304b16f",
@@ -1153,7 +1257,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "237368"
+    "ccId": "237368",
+    "itemCode": "KMONO00013"
   },
   {
     "id": "0587cbc5bf",
@@ -1164,7 +1269,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269341"
+    "ccId": "269341",
+    "itemCode": "KWKEY00106"
   },
   {
     "id": "645b59ed78",
@@ -1175,7 +1281,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279721"
+    "ccId": "279721",
+    "itemCode": "KMCOI00272"
   },
   {
     "id": "36c2b23a68",
@@ -1186,7 +1293,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262617"
+    "ccId": "262617",
+    "itemCode": "KWAKO00003"
   },
   {
     "id": "69b945e40a",
@@ -1197,7 +1305,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261217"
+    "ccId": "261217",
+    "itemCode": "KWKEY00003"
   },
   {
     "id": "7b0a02f532",
@@ -1208,7 +1317,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "243108"
+    "ccId": "243108",
+    "itemCode": "KMONO00016"
   },
   {
     "id": "9746b05eb3",
@@ -1219,7 +1329,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "251979"
+    "ccId": "251979",
+    "itemCode": "MNONO00002"
   },
   {
     "id": "10e656d94d",
@@ -1230,7 +1341,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261216"
+    "ccId": "261216",
+    "itemCode": "KWKEY00002"
   },
   {
     "id": "9cc77cd4e2",
@@ -1241,7 +1353,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254070"
+    "ccId": "254070",
+    "itemCode": "KMASU00186"
   },
   {
     "id": "f23ab2f917",
@@ -1252,7 +1365,8 @@
     "kind": "wrist",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "101539"
+    "ccId": "101539",
+    "itemCode": "KMICA00017"
   },
   {
     "id": "7395fd2076",
@@ -1263,7 +1377,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246941"
+    "ccId": "246941",
+    "itemCode": "KMONO00017"
   },
   {
     "id": "c72a63cdf2",
@@ -1274,7 +1389,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "275138"
+    "ccId": "275138",
+    "itemCode": "KMRAZ00273"
   },
   {
     "id": "04ba2b53b2",
@@ -1285,7 +1401,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "276277"
+    "ccId": "276277",
+    "itemCode": "KMLOT00647"
   },
   {
     "id": "c5345d044e",
@@ -1296,7 +1413,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261218"
+    "ccId": "261218",
+    "itemCode": "KWKEY00004"
   },
   {
     "id": "bc1fdc3acb",
@@ -1307,7 +1425,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "200303"
+    "ccId": "200303",
+    "itemCode": "KMGLO00046"
   },
   {
     "id": "48ebbf404c",
@@ -1318,7 +1437,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262612"
+    "ccId": "262612",
+    "itemCode": "KEAKO00002"
   },
   {
     "id": "7534d67ece",
@@ -1329,7 +1449,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "187670"
+    "ccId": "187670",
+    "itemCode": "KMSTS00031"
   },
   {
     "id": "2b407a287b",
@@ -1340,7 +1461,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "252517"
+    "ccId": "252517",
+    "itemCode": "KEHYE00002"
   },
   {
     "id": "a4c203d7b8",
@@ -1351,7 +1473,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "276275"
+    "ccId": "276275",
+    "itemCode": "KMLOT00645"
   },
   {
     "id": "2db2f99ac6",
@@ -1362,7 +1485,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "276274"
+    "ccId": "276274",
+    "itemCode": "KMLOT00644"
   },
   {
     "id": "a32670262a",
@@ -1373,7 +1497,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269474"
+    "ccId": "269474",
+    "itemCode": "KWKEY00107"
   },
   {
     "id": "bb8661f2e0",
@@ -1384,7 +1509,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269410"
+    "ccId": "269410",
+    "itemCode": "KEKEY00005"
   },
   {
     "id": "a97bd08252",
@@ -1395,7 +1521,8 @@
     "kind": "french",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "52209"
+    "ccId": "52209",
+    "itemCode": "PELO003540"
   },
   {
     "id": "745edb6061",
@@ -1406,7 +1533,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269339"
+    "ccId": "269339",
+    "itemCode": "KWGTN00002"
   },
   {
     "id": "e46eafba14",
@@ -1417,7 +1545,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254174"
+    "ccId": "254174",
+    "itemCode": "MNASU00001"
   },
   {
     "id": "dd1a112eed",
@@ -1428,7 +1557,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269340"
+    "ccId": "269340",
+    "itemCode": "KWGTN00003"
   },
   {
     "id": "9d63d05375",
@@ -1439,7 +1569,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "252514"
+    "ccId": "252514",
+    "itemCode": "KEHEW00001"
   },
   {
     "id": "17b3090018",
@@ -1450,7 +1581,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246947"
+    "ccId": "246947",
+    "itemCode": "KMONO00019"
   },
   {
     "id": "46b45efb67",
@@ -1461,7 +1593,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "264363"
+    "ccId": "264363",
+    "itemCode": "MNONO00110"
   },
   {
     "id": "47d3b2b9e0",
@@ -1472,7 +1605,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "277985"
+    "ccId": "277985",
+    "itemCode": "KEGLO00004"
   },
   {
     "id": "d098e17d46",
@@ -1483,7 +1617,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "241636"
+    "ccId": "241636",
+    "itemCode": "KMLOT00427"
   },
   {
     "id": "acb6000309",
@@ -1494,7 +1629,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "251982"
+    "ccId": "251982",
+    "itemCode": "MNONO00003"
   },
   {
     "id": "861a27fee4",
@@ -1505,7 +1641,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "200255"
+    "ccId": "200255",
+    "itemCode": "KMGLO00036"
   },
   {
     "id": "d9158c38a7",
@@ -1516,7 +1653,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "276276"
+    "ccId": "276276",
+    "itemCode": "KMLOT00646"
   },
   {
     "id": "095d12197a",
@@ -1527,7 +1665,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "252515"
+    "ccId": "252515",
+    "itemCode": "KEHYE00001"
   },
   {
     "id": "49401ddc20",
@@ -1538,7 +1677,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "264362"
+    "ccId": "264362",
+    "itemCode": "MNONO00109"
   },
   {
     "id": "b89a315355",
@@ -1549,7 +1689,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "210137"
+    "ccId": "210137",
+    "itemCode": "KMLOT00298"
   },
   {
     "id": "a847e6c62c",
@@ -1560,7 +1701,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "238261"
+    "ccId": "238261",
+    "itemCode": "KMLOT00420"
   },
   {
     "id": "4e3d5a8664",
@@ -1571,7 +1713,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "200256"
+    "ccId": "200256",
+    "itemCode": "KMGLO00037"
   },
   {
     "id": "fe6ee26ea4",
@@ -1582,7 +1725,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "277967"
+    "ccId": "277967",
+    "itemCode": "KWGLO00003"
   },
   {
     "id": "193cab96f9",
@@ -1593,7 +1737,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "200254"
+    "ccId": "200254",
+    "itemCode": "KMGLO00035"
   },
   {
     "id": "c1165511c5",
@@ -1604,7 +1749,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279789"
+    "ccId": "279789",
+    "itemCode": "KMCHE00011"
   },
   {
     "id": "30d671b91a",
@@ -1615,7 +1761,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269407"
+    "ccId": "269407",
+    "itemCode": "KEKEY00002"
   },
   {
     "id": "84cd31924b",
@@ -1626,7 +1773,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "266145"
+    "ccId": "266145",
+    "itemCode": "KMASU00300"
   },
   {
     "id": "a2dbc13d86",
@@ -1638,7 +1786,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "270965",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00275"
   },
   {
     "id": "4844518d71",
@@ -1649,7 +1798,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "275682"
+    "ccId": "275682",
+    "itemCode": "DYGLO00015"
   },
   {
     "id": "ff0bd39e9a",
@@ -1660,7 +1810,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "242822"
+    "ccId": "242822",
+    "itemCode": "KMLEN00100"
   },
   {
     "id": "7849f4b3ad",
@@ -1671,7 +1822,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "222738"
+    "ccId": "222738",
+    "itemCode": "KMGLO00070"
   },
   {
     "id": "e40436e7d1",
@@ -1682,7 +1834,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "125245"
+    "ccId": "125245",
+    "itemCode": "KMLOT00096"
   },
   {
     "id": "0e34eb5147",
@@ -1693,7 +1846,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "264733"
+    "ccId": "264733",
+    "itemCode": "KMRAZ00263"
   },
   {
     "id": "a8c4909438",
@@ -1704,7 +1858,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "239042"
+    "ccId": "239042",
+    "itemCode": "KMRAZ00137"
   },
   {
     "id": "93aac90fd4",
@@ -1715,7 +1870,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274123"
+    "ccId": "274123",
+    "itemCode": "KMLOT00635"
   },
   {
     "id": "02149c0726",
@@ -1726,7 +1882,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "206522"
+    "ccId": "206522",
+    "itemCode": "KMLEN00085"
   },
   {
     "id": "7d31b06dd1",
@@ -1737,7 +1894,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "276937"
+    "ccId": "276937",
+    "itemCode": "KMONM00118"
   },
   {
     "id": "bc3f252ffa",
@@ -1748,7 +1906,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280659"
+    "ccId": "280659",
+    "itemCode": "DYKEY00021"
   },
   {
     "id": "bf6829f1c4",
@@ -1759,7 +1918,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "281085"
+    "ccId": "281085",
+    "itemCode": "KEKEY00006"
   },
   {
     "id": "7cdbd0a539",
@@ -1770,7 +1930,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280059"
+    "ccId": "280059",
+    "itemCode": "KMLOT00666"
   },
   {
     "id": "89b454f358",
@@ -1781,7 +1942,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280646"
+    "ccId": "280646",
+    "itemCode": "DYKEY00016"
   },
   {
     "id": "6ab3436117",
@@ -1792,7 +1954,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280642"
+    "ccId": "280642",
+    "itemCode": "DYKEY00015"
   },
   {
     "id": "f3eb0bcd43",
@@ -1803,7 +1966,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "111649"
+    "ccId": "111649",
+    "itemCode": "KMLEN00003"
   },
   {
     "id": "89eaac16c3",
@@ -1814,7 +1978,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "281091"
+    "ccId": "281091",
+    "itemCode": "KEKEY00008"
   },
   {
     "id": "56b0a73b69",
@@ -1825,7 +1990,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "281092"
+    "ccId": "281092",
+    "itemCode": "KEKEY00009"
   },
   {
     "id": "7821fddf8d",
@@ -1836,7 +2002,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274274"
+    "ccId": "274274",
+    "itemCode": "KMLOF00002"
   },
   {
     "id": "b7350b005e",
@@ -1847,7 +2014,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "281086"
+    "ccId": "281086",
+    "itemCode": "KEKEY00007"
   },
   {
     "id": "2106193abe",
@@ -1858,7 +2026,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280652"
+    "ccId": "280652",
+    "itemCode": "DYKEY00018"
   },
   {
     "id": "7027b5e5fd",
@@ -1869,7 +2038,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "254912"
+    "ccId": "254912",
+    "itemCode": "KMLEN00111"
   },
   {
     "id": "1675a029c5",
@@ -1880,7 +2050,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "275685"
+    "ccId": "275685",
+    "itemCode": "DYGLO00016"
   },
   {
     "id": "f914dafd8d",
@@ -1891,7 +2062,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280753"
+    "ccId": "280753",
+    "itemCode": "DYKEY00035"
   },
   {
     "id": "bbd35644a4",
@@ -1902,7 +2074,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280751"
+    "ccId": "280751",
+    "itemCode": "DYKEY00034"
   },
   {
     "id": "fb7ed89900",
@@ -1913,7 +2086,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282140"
+    "ccId": "282140",
+    "itemCode": "MNHYE00001"
   },
   {
     "id": "104e8d3f56",
@@ -1924,7 +2098,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280658"
+    "ccId": "280658",
+    "itemCode": "DYKEY00020"
   },
   {
     "id": "50757774ab",
@@ -1935,7 +2110,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282019"
+    "ccId": "282019",
+    "itemCode": "KMHEW00267"
   },
   {
     "id": "d6ecaf6d51",
@@ -1946,7 +2122,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280653"
+    "ccId": "280653",
+    "itemCode": "DYKEY00019"
   },
   {
     "id": "10f44b4e96",
@@ -1957,7 +2134,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279801"
+    "ccId": "279801",
+    "itemCode": "KMCHE00014"
   },
   {
     "id": "99de57c6e8",
@@ -1968,7 +2146,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "277446"
+    "ccId": "277446",
+    "itemCode": "KMDAU00139"
   },
   {
     "id": "6da02bf948",
@@ -1979,7 +2158,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282016"
+    "ccId": "282016",
+    "itemCode": "KMHEW00266"
   },
   {
     "id": "36c2d056be",
@@ -1990,7 +2170,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282015"
+    "ccId": "282015",
+    "itemCode": "KMHEW00265"
   },
   {
     "id": "e0ef3586e5",
@@ -2001,7 +2182,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268769"
+    "ccId": "268769",
+    "itemCode": "KEARU00007"
   },
   {
     "id": "d7aec69642",
@@ -2012,7 +2194,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268767"
+    "ccId": "268767",
+    "itemCode": "KEARU00006"
   },
   {
     "id": "b466d757c3",
@@ -2023,7 +2206,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267215"
+    "ccId": "267215",
+    "itemCode": "KEARU00004"
   },
   {
     "id": "b757b3a5eb",
@@ -2034,7 +2218,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267212"
+    "ccId": "267212",
+    "itemCode": "KEARU00001"
   },
   {
     "id": "ae0b0bfb80",
@@ -2045,7 +2230,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268766"
+    "ccId": "268766",
+    "itemCode": "KEARU00005"
   },
   {
     "id": "7447356c19",
@@ -2056,7 +2242,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "278279"
+    "ccId": "278279",
+    "itemCode": "KMDAU00140"
   },
   {
     "id": "f80f3c1482",
@@ -2067,7 +2254,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267213"
+    "ccId": "267213",
+    "itemCode": "KEARU00002"
   },
   {
     "id": "8224f3ad31",
@@ -2078,7 +2266,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267214"
+    "ccId": "267214",
+    "itemCode": "KEARU00003"
   },
   {
     "id": "7ebba2818a",
@@ -2089,7 +2278,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "297114"
+    "ccId": "297114",
+    "itemCode": "KMRAZ00299"
   },
   {
     "id": "bc17876702",
@@ -2100,7 +2290,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "297113"
+    "ccId": "297113",
+    "itemCode": "KMRAZ00298"
   },
   {
     "id": "baf501c717",
@@ -2111,7 +2302,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296242"
+    "ccId": "296242",
+    "itemCode": "KMCOI00280"
   },
   {
     "id": "3cc135eaf2",
@@ -2122,7 +2314,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296233"
+    "ccId": "296233",
+    "itemCode": "MNCOI00007"
   },
   {
     "id": "f60e499e84",
@@ -2133,7 +2326,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296232"
+    "ccId": "296232",
+    "itemCode": "KMCOI00278"
   },
   {
     "id": "98fcd97468",
@@ -2144,7 +2338,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296219"
+    "ccId": "296219",
+    "itemCode": "MNCOI00006"
   },
   {
     "id": "492cc35e5a",
@@ -2155,7 +2350,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296218"
+    "ccId": "296218",
+    "itemCode": "MNCOI00005"
   },
   {
     "id": "747ee0a261",
@@ -2166,7 +2362,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296216"
+    "ccId": "296216",
+    "itemCode": "MNCOI00004"
   },
   {
     "id": "24543370a2",
@@ -2177,7 +2374,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296157"
+    "ccId": "296157",
+    "itemCode": "MNONO00128"
   },
   {
     "id": "54b30d421c",
@@ -2188,7 +2386,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296156"
+    "ccId": "296156",
+    "itemCode": "MNONO00127"
   },
   {
     "id": "270d9443c3",
@@ -2199,7 +2398,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296155"
+    "ccId": "296155",
+    "itemCode": "MNONO00126"
   },
   {
     "id": "5db4fca525",
@@ -2210,7 +2410,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "294541"
+    "ccId": "294541",
+    "itemCode": "MNASU00116"
   },
   {
     "id": "5aa206042a",
@@ -2221,7 +2422,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "294473"
+    "ccId": "294473",
+    "itemCode": "KMRAZ00296"
   },
   {
     "id": "60db15e9f8",
@@ -2232,7 +2434,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "294472"
+    "ccId": "294472",
+    "itemCode": "KMRAZ00295"
   },
   {
     "id": "a257e49261",
@@ -2243,7 +2446,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "294469"
+    "ccId": "294469",
+    "itemCode": "KMRAZ00293"
   },
   {
     "id": "c21bc4c275",
@@ -2254,7 +2458,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "294466"
+    "ccId": "294466",
+    "itemCode": "KMRAZ00291"
   },
   {
     "id": "b312eb9f5e",
@@ -2265,7 +2470,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293578"
+    "ccId": "293578",
+    "itemCode": "KMMSI00166"
   },
   {
     "id": "b0f66d3ee3",
@@ -2276,7 +2482,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293572"
+    "ccId": "293572",
+    "itemCode": "KMMSI00165"
   },
   {
     "id": "b1bb387802",
@@ -2287,7 +2494,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293571"
+    "ccId": "293571",
+    "itemCode": "KMMSI00164"
   },
   {
     "id": "3465207507",
@@ -2298,7 +2506,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293569"
+    "ccId": "293569",
+    "itemCode": "KMMSI00163"
   },
   {
     "id": "5bd2edb32b",
@@ -2309,7 +2518,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293200"
+    "ccId": "293200",
+    "itemCode": "KMKEY00226"
   },
   {
     "id": "c67420e16e",
@@ -2320,7 +2530,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293199"
+    "ccId": "293199",
+    "itemCode": "KMKEY00225"
   },
   {
     "id": "a18a4c9200",
@@ -2331,7 +2542,8 @@
     "kind": "french",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293196"
+    "ccId": "293196",
+    "itemCode": "DYDYKEY028"
   },
   {
     "id": "1830560733",
@@ -2342,7 +2554,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293195"
+    "ccId": "293195",
+    "itemCode": "KMKEY00222"
   },
   {
     "id": "301dd8d7a2",
@@ -2353,7 +2566,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "293194"
+    "ccId": "293194",
+    "itemCode": "KMKEY00221"
   },
   {
     "id": "b2a07af1a4",
@@ -2364,7 +2578,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291526"
+    "ccId": "291526",
+    "itemCode": "KMLOT00713"
   },
   {
     "id": "8741746614",
@@ -2375,7 +2590,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291391"
+    "ccId": "291391",
+    "itemCode": "DYDYKEY026"
   },
   {
     "id": "29fbe924f7",
@@ -2386,7 +2602,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291379"
+    "ccId": "291379",
+    "itemCode": "DYDYKEY025"
   },
   {
     "id": "bffc0dc861",
@@ -2397,7 +2614,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291056"
+    "ccId": "291056",
+    "itemCode": "KMMSI00162"
   },
   {
     "id": "1bec5ee249",
@@ -2408,7 +2626,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291044"
+    "ccId": "291044",
+    "itemCode": "KMRAP00106"
   },
   {
     "id": "9f9c9e22e3",
@@ -2419,7 +2638,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291041"
+    "ccId": "291041",
+    "itemCode": "KMRAP00105"
   },
   {
     "id": "a0f97907a9",
@@ -2430,7 +2650,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291040"
+    "ccId": "291040",
+    "itemCode": "KMRAP00104"
   },
   {
     "id": "e5969ac599",
@@ -2441,7 +2662,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291039"
+    "ccId": "291039",
+    "itemCode": "KMRAP00103"
   },
   {
     "id": "ac537eca12",
@@ -2452,7 +2674,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "290976"
+    "ccId": "290976",
+    "itemCode": "DYKEASU001"
   },
   {
     "id": "ce8f788832",
@@ -2463,7 +2686,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "290563"
+    "ccId": "290563",
+    "itemCode": "KMASU00346"
   },
   {
     "id": "01816b2ef7",
@@ -2474,7 +2698,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "290521"
+    "ccId": "290521",
+    "itemCode": "KMGRV00001"
   },
   {
     "id": "1fc45bddfb",
@@ -2485,7 +2710,8 @@
     "kind": "combo-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "290385"
+    "ccId": "290385",
+    "itemCode": "KMMSI00161"
   },
   {
     "id": "55c666a0d6",
@@ -2496,7 +2722,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289871"
+    "ccId": "289871",
+    "itemCode": "KMLEN00256"
   },
   {
     "id": "a565d4d4a8",
@@ -2507,7 +2734,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289868"
+    "ccId": "289868",
+    "itemCode": "KMLEN00255"
   },
   {
     "id": "f8e430b918",
@@ -2518,7 +2746,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289867"
+    "ccId": "289867",
+    "itemCode": "KMLEN00254"
   },
   {
     "id": "bd12c9f100",
@@ -2529,7 +2758,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289866"
+    "ccId": "289866",
+    "itemCode": "KMLEN00253"
   },
   {
     "id": "e7d7a0deec",
@@ -2540,7 +2770,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289863"
+    "ccId": "289863",
+    "itemCode": "KMLEN00251"
   },
   {
     "id": "36efa30e5e",
@@ -2551,7 +2782,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289862"
+    "ccId": "289862",
+    "itemCode": "KMLEN00250"
   },
   {
     "id": "2254f15dd2",
@@ -2562,7 +2794,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289860"
+    "ccId": "289860",
+    "itemCode": "KMLEN00248"
   },
   {
     "id": "bbec8c9f4a",
@@ -2573,7 +2806,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289859"
+    "ccId": "289859",
+    "itemCode": "KMLEN00247"
   },
   {
     "id": "aac9af6f0f",
@@ -2584,7 +2818,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289857"
+    "ccId": "289857",
+    "itemCode": "KMLEN00245"
   },
   {
     "id": "456d35658d",
@@ -2595,7 +2830,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289854"
+    "ccId": "289854",
+    "itemCode": "MNLEN00001"
   },
   {
     "id": "b07cf225d1",
@@ -2606,7 +2842,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289852"
+    "ccId": "289852",
+    "itemCode": "KMLEN00243"
   },
   {
     "id": "32a79a288d",
@@ -2617,7 +2854,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289841"
+    "ccId": "289841",
+    "itemCode": "KMLEN00242"
   },
   {
     "id": "e633be601d",
@@ -2628,7 +2866,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289721"
+    "ccId": "289721",
+    "itemCode": "KMASU00345"
   },
   {
     "id": "a14fcac894",
@@ -2639,7 +2878,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289669"
+    "ccId": "289669",
+    "itemCode": "KMASU00344"
   },
   {
     "id": "e10197e0a5",
@@ -2650,7 +2890,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289668"
+    "ccId": "289668",
+    "itemCode": "KMASU00343"
   },
   {
     "id": "655bb23f7b",
@@ -2661,7 +2902,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289655"
+    "ccId": "289655",
+    "itemCode": "KMASU00342"
   },
   {
     "id": "b9c129a046",
@@ -2672,7 +2914,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289654"
+    "ccId": "289654",
+    "itemCode": "KMASU00341"
   },
   {
     "id": "a9d340e85e",
@@ -2683,7 +2926,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289652"
+    "ccId": "289652",
+    "itemCode": "KMASU00340"
   },
   {
     "id": "c361ab69ff",
@@ -2694,7 +2938,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289651"
+    "ccId": "289651",
+    "itemCode": "KMASU00339"
   },
   {
     "id": "4b9eb83335",
@@ -2705,7 +2950,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289620"
+    "ccId": "289620",
+    "itemCode": "KMAKO00005"
   },
   {
     "id": "7a01ac1d1d",
@@ -2716,7 +2962,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289617"
+    "ccId": "289617",
+    "itemCode": "KMAKO00004"
   },
   {
     "id": "b3696fd3ed",
@@ -2727,7 +2974,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289588"
+    "ccId": "289588",
+    "itemCode": "DYKEKTK001"
   },
   {
     "id": "b1fa03e24e",
@@ -2738,7 +2986,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289400"
+    "ccId": "289400",
+    "itemCode": "MNAKO00003"
   },
   {
     "id": "ac04ea364a",
@@ -2749,7 +2998,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289399"
+    "ccId": "289399",
+    "itemCode": "MNAKO00002"
   },
   {
     "id": "30a1a780e5",
@@ -2760,7 +3010,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289397"
+    "ccId": "289397",
+    "itemCode": "DYMGK00001"
   },
   {
     "id": "05aa5dafc3",
@@ -2771,7 +3022,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289395"
+    "ccId": "289395",
+    "itemCode": "DYAKO00013"
   },
   {
     "id": "462c7b0864",
@@ -2782,7 +3034,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289394"
+    "ccId": "289394",
+    "itemCode": "DYAKO00012"
   },
   {
     "id": "d569d50d20",
@@ -2793,7 +3046,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289368"
+    "ccId": "289368",
+    "itemCode": "DYDYGRV006"
   },
   {
     "id": "0e05ef6384",
@@ -2804,7 +3058,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289363"
+    "ccId": "289363",
+    "itemCode": "DYDYGRV004"
   },
   {
     "id": "57fe93dd78",
@@ -2815,7 +3070,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289362"
+    "ccId": "289362",
+    "itemCode": "DYDYGRV003"
   },
   {
     "id": "5c408c018f",
@@ -2826,7 +3082,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289359"
+    "ccId": "289359",
+    "itemCode": "DYDYGRV002"
   },
   {
     "id": "970f1d4b68",
@@ -2837,7 +3094,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289350"
+    "ccId": "289350",
+    "itemCode": "DYWOB00004"
   },
   {
     "id": "319d389a2e",
@@ -2848,7 +3106,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289349"
+    "ccId": "289349",
+    "itemCode": "DYWOB00003"
   },
   {
     "id": "151dd170f7",
@@ -2859,7 +3118,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289348"
+    "ccId": "289348",
+    "itemCode": "DYWOB00002"
   },
   {
     "id": "f004a8da09",
@@ -2870,7 +3130,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289320"
+    "ccId": "289320",
+    "itemCode": "DYDYGRV001"
   },
   {
     "id": "40733cbcdc",
@@ -2881,7 +3142,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289146"
+    "ccId": "289146",
+    "itemCode": "KMMSI00160"
   },
   {
     "id": "c4cc0e85a2",
@@ -2892,7 +3154,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "288935"
+    "ccId": "288935",
+    "itemCode": "MNICA00009"
   },
   {
     "id": "1c1a51873f",
@@ -2903,7 +3166,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "288934"
+    "ccId": "288934",
+    "itemCode": "MNICA00008"
   },
   {
     "id": "801869cb4d",
@@ -2914,7 +3178,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287964"
+    "ccId": "287964",
+    "itemCode": "DYYUZ00009"
   },
   {
     "id": "a53d7c3bb0",
@@ -2925,7 +3190,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287961"
+    "ccId": "287961",
+    "itemCode": "DYYUZ00008"
   },
   {
     "id": "8355b97a63",
@@ -2936,7 +3202,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287960"
+    "ccId": "287960",
+    "itemCode": "KMYUZ00114"
   },
   {
     "id": "8775dfdd9f",
@@ -2947,7 +3214,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287956"
+    "ccId": "287956",
+    "itemCode": "DYYUZ00006"
   },
   {
     "id": "529cca1a96",
@@ -2958,7 +3226,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287923"
+    "ccId": "287923",
+    "itemCode": "MNONO00125"
   },
   {
     "id": "6534e49eb1",
@@ -2969,7 +3238,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287922"
+    "ccId": "287922",
+    "itemCode": "MNONO00124"
   },
   {
     "id": "224a1b5f0f",
@@ -2980,7 +3250,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287774"
+    "ccId": "287774",
+    "itemCode": "KMRAZ00285"
   },
   {
     "id": "1bd8250c0d",
@@ -2991,7 +3262,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287771"
+    "ccId": "287771",
+    "itemCode": "KMRAZ00284"
   },
   {
     "id": "44c28730d2",
@@ -3002,7 +3274,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287769"
+    "ccId": "287769",
+    "itemCode": "KMRAZ00283"
   },
   {
     "id": "7c6afffe66",
@@ -3013,7 +3286,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287767"
+    "ccId": "287767",
+    "itemCode": "KMRAZ00281"
   },
   {
     "id": "ef2170419d",
@@ -3025,7 +3299,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "287496",
-    "available": false
+    "available": false,
+    "itemCode": "MNHYT00006"
   },
   {
     "id": "f279390db6",
@@ -3037,7 +3312,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "287494",
-    "available": false
+    "available": false,
+    "itemCode": "MNHYT00004"
   },
   {
     "id": "668cb4925a",
@@ -3048,7 +3324,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287188"
+    "ccId": "287188",
+    "itemCode": "KMRAZ00277"
   },
   {
     "id": "0b90d7e966",
@@ -3059,7 +3336,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287135"
+    "ccId": "287135",
+    "itemCode": "MNNZX00007"
   },
   {
     "id": "f19e3178e0",
@@ -3070,7 +3348,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287134"
+    "ccId": "287134",
+    "itemCode": "MNNZX00006"
   },
   {
     "id": "08a45fe4ea",
@@ -3081,7 +3360,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287058"
+    "ccId": "287058",
+    "itemCode": "KMKEY00220"
   },
   {
     "id": "c0cfe0f4e6",
@@ -3092,7 +3372,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287048"
+    "ccId": "287048",
+    "itemCode": "DYDYKEY023"
   },
   {
     "id": "1f95979657",
@@ -3103,7 +3384,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "287047"
+    "ccId": "287047",
+    "itemCode": "DYDYKEY022"
   },
   {
     "id": "c3925024cc",
@@ -3114,7 +3396,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "286914"
+    "ccId": "286914",
+    "itemCode": "KMASU00335"
   },
   {
     "id": "bf64b40148",
@@ -3125,7 +3408,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "286913"
+    "ccId": "286913",
+    "itemCode": "KMASU00334"
   },
   {
     "id": "bdf487e426",
@@ -3136,7 +3420,8 @@
     "kind": "combo-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "286710"
+    "ccId": "286710",
+    "itemCode": "KMMSI00159"
   },
   {
     "id": "16464dc813",
@@ -3147,7 +3432,8 @@
     "kind": "wrist",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285501"
+    "ccId": "285501",
+    "itemCode": "WXKEY00004"
   },
   {
     "id": "54203a71e1",
@@ -3158,7 +3444,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285432"
+    "ccId": "285432",
+    "itemCode": "KMKEY00219"
   },
   {
     "id": "ba41adad6a",
@@ -3169,7 +3456,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285431"
+    "ccId": "285431",
+    "itemCode": "KMKEY00218"
   },
   {
     "id": "0428b5973b",
@@ -3180,7 +3468,8 @@
     "kind": "combo-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285430"
+    "ccId": "285430",
+    "itemCode": "KMKEY00217"
   },
   {
     "id": "8481bb0f45",
@@ -3191,7 +3480,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285424"
+    "ccId": "285424",
+    "itemCode": "KMKEY00211"
   },
   {
     "id": "089ccf64eb",
@@ -3202,7 +3492,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285379"
+    "ccId": "285379",
+    "itemCode": "DYDYKEY006"
   },
   {
     "id": "3be5e3e1d4",
@@ -3213,7 +3504,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285377"
+    "ccId": "285377",
+    "itemCode": "DYDYKEY005"
   },
   {
     "id": "9ab4438fef",
@@ -3224,7 +3516,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285373"
+    "ccId": "285373",
+    "itemCode": "DYDYKEY003"
   },
   {
     "id": "f009d118c2",
@@ -3235,7 +3528,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285372"
+    "ccId": "285372",
+    "itemCode": "DYDYKEY002"
   },
   {
     "id": "4f5c443e9b",
@@ -3246,7 +3540,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285371"
+    "ccId": "285371",
+    "itemCode": "DYDYKEY001"
   },
   {
     "id": "2f26876650",
@@ -3257,7 +3552,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285144"
+    "ccId": "285144",
+    "itemCode": "DYYUZ00005"
   },
   {
     "id": "af3f6879ac",
@@ -3268,7 +3564,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285143"
+    "ccId": "285143",
+    "itemCode": "DYYUZ00004"
   },
   {
     "id": "922316b4fe",
@@ -3279,7 +3576,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285141"
+    "ccId": "285141",
+    "itemCode": "DYYUZ00003"
   },
   {
     "id": "d6f047802b",
@@ -3290,7 +3588,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "285140"
+    "ccId": "285140",
+    "itemCode": "DYYUZ00002"
   },
   {
     "id": "63b946fc87",
@@ -3301,7 +3600,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "284665"
+    "ccId": "284665",
+    "itemCode": "KMYUZ00113"
   },
   {
     "id": "17500d5b03",
@@ -3312,7 +3612,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283928"
+    "ccId": "283928",
+    "itemCode": "DYKEKEY002"
   },
   {
     "id": "40f89486a2",
@@ -3323,7 +3624,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283869"
+    "ccId": "283869",
+    "itemCode": "MNDOP00011"
   },
   {
     "id": "d914ba823c",
@@ -3334,7 +3636,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283868"
+    "ccId": "283868",
+    "itemCode": "MNDOP00010"
   },
   {
     "id": "cd312d3a03",
@@ -3356,7 +3659,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283862"
+    "ccId": "283862",
+    "itemCode": "MNDOP00007"
   },
   {
     "id": "80cf5e9d04",
@@ -3367,7 +3671,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283861"
+    "ccId": "283861",
+    "itemCode": "MNDOP00006"
   },
   {
     "id": "df41bf9b2a",
@@ -3378,7 +3683,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283585"
+    "ccId": "283585",
+    "itemCode": "KMONM00120"
   },
   {
     "id": "8bc935401d",
@@ -3389,7 +3695,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "283584"
+    "ccId": "283584",
+    "itemCode": "KMONM00119"
   },
   {
     "id": "cc41005c31",
@@ -3400,7 +3707,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282929"
+    "ccId": "282929",
+    "itemCode": "KMSTS00180"
   },
   {
     "id": "57ab1a5fb6",
@@ -3411,7 +3719,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282924"
+    "ccId": "282924",
+    "itemCode": "KMSTS00179"
   },
   {
     "id": "258fffd1fe",
@@ -3422,7 +3731,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282642"
+    "ccId": "282642",
+    "itemCode": "KMSTS00169"
   },
   {
     "id": "1564777a1a",
@@ -3433,7 +3743,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280270"
+    "ccId": "280270",
+    "itemCode": "KEARU00018"
   },
   {
     "id": "7417eaa029",
@@ -3444,7 +3755,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280268"
+    "ccId": "280268",
+    "itemCode": "KEARU00016"
   },
   {
     "id": "19f741eafa",
@@ -3455,7 +3767,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280266"
+    "ccId": "280266",
+    "itemCode": "KEARU00015"
   },
   {
     "id": "2cdca69e8d",
@@ -3466,7 +3779,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280263"
+    "ccId": "280263",
+    "itemCode": "KEARU00014"
   },
   {
     "id": "d191d75f3b",
@@ -3477,7 +3791,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280262"
+    "ccId": "280262",
+    "itemCode": "KEARU00013"
   },
   {
     "id": "f12c59086f",
@@ -3488,7 +3803,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280261"
+    "ccId": "280261",
+    "itemCode": "KEARU00012"
   },
   {
     "id": "205f88bb45",
@@ -3499,7 +3815,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280260"
+    "ccId": "280260",
+    "itemCode": "KEARU00011"
   },
   {
     "id": "941607bc44",
@@ -3510,7 +3827,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280258"
+    "ccId": "280258",
+    "itemCode": "KEARU00010"
   },
   {
     "id": "417658887e",
@@ -3521,7 +3839,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280257"
+    "ccId": "280257",
+    "itemCode": "KEARU00009"
   },
   {
     "id": "2c24c06f13",
@@ -3532,7 +3851,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280256"
+    "ccId": "280256",
+    "itemCode": "KEARU00008"
   },
   {
     "id": "f69f4397f7",
@@ -3543,7 +3863,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279649"
+    "ccId": "279649",
+    "itemCode": "KMASU00325"
   },
   {
     "id": "1bc543f5e8",
@@ -3554,7 +3875,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "275076"
+    "ccId": "275076",
+    "itemCode": "KMSTI00012"
   },
   {
     "id": "d7d93a4ea8",
@@ -3565,7 +3887,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "275052"
+    "ccId": "275052",
+    "itemCode": "KMSTI00010"
   },
   {
     "id": "63e6137634",
@@ -3576,7 +3899,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274348"
+    "ccId": "274348",
+    "itemCode": "KMLOF00004"
   },
   {
     "id": "8b39cf88a7",
@@ -3587,7 +3911,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274278"
+    "ccId": "274278",
+    "itemCode": "KMLOF00003"
   },
   {
     "id": "639e410942",
@@ -3598,7 +3923,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270396"
+    "ccId": "270396",
+    "itemCode": "KMSTS00166"
   },
   {
     "id": "0878418eb3",
@@ -3609,7 +3935,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "100822"
+    "ccId": "100822",
+    "itemCode": "KMRAZ00003"
   },
   {
     "id": "9a3213fad3",
@@ -3620,7 +3947,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "255099"
+    "ccId": "255099",
+    "itemCode": "KMYUZ00002"
   },
   {
     "id": "a5b932d84b",
@@ -3631,7 +3959,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "252766"
+    "ccId": "252766",
+    "itemCode": "KMCOI00156"
   },
   {
     "id": "cd3b87f7a0",
@@ -3642,7 +3971,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271735"
+    "ccId": "271735",
+    "itemCode": "KMFGG00001"
   },
   {
     "id": "5fa1f4bb4f",
@@ -3653,7 +3983,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271495"
+    "ccId": "271495",
+    "itemCode": "KMONM00117"
   },
   {
     "id": "429c2840c2",
@@ -3664,7 +3995,8 @@
     "kind": "combo-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270373"
+    "ccId": "270373",
+    "itemCode": "KMONM00115"
   },
   {
     "id": "9ff259b324",
@@ -3675,7 +4007,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "244945"
+    "ccId": "244945",
+    "itemCode": "KMCOI00139"
   },
   {
     "id": "9133324001",
@@ -3686,7 +4019,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "263972"
+    "ccId": "263972",
+    "itemCode": "KMONM00104"
   },
   {
     "id": "f5eb4498e3",
@@ -3697,7 +4031,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271727"
+    "ccId": "271727",
+    "itemCode": "KMATK00001"
   },
   {
     "id": "e26b98e6d8",
@@ -3708,7 +4043,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261201"
+    "ccId": "261201",
+    "itemCode": "KMKEY00094"
   },
   {
     "id": "78dd7168c6",
@@ -3719,7 +4055,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268862"
+    "ccId": "268862",
+    "itemCode": "KMYUZ00105"
   },
   {
     "id": "440d345379",
@@ -3730,7 +4067,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267268"
+    "ccId": "267268",
+    "itemCode": "KMDAU00123"
   },
   {
     "id": "e55bb2bd0f",
@@ -3741,7 +4079,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "251183"
+    "ccId": "251183",
+    "itemCode": "KMCOI00154"
   },
   {
     "id": "bd00928553",
@@ -3752,7 +4091,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "261213"
+    "ccId": "261213",
+    "itemCode": "KMKEY00106"
   },
   {
     "id": "f104a4539a",
@@ -3763,7 +4103,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269009"
+    "ccId": "269009",
+    "itemCode": "KMONM00114"
   },
   {
     "id": "a083829fdb",
@@ -3774,7 +4115,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272872"
+    "ccId": "272872",
+    "itemCode": "KMBEQ00001"
   },
   {
     "id": "da11292920",
@@ -3785,7 +4127,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246499"
+    "ccId": "246499",
+    "itemCode": "KMDAU00015"
   },
   {
     "id": "38a72472d4",
@@ -3796,7 +4139,8 @@
     "kind": "switch",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261215"
+    "ccId": "261215",
+    "itemCode": "KWKEY00001"
   },
   {
     "id": "d20fa6b1b8",
@@ -3807,7 +4151,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "261202"
+    "ccId": "261202",
+    "itemCode": "KMKEY00095"
   },
   {
     "id": "4bded6889d",
@@ -3818,7 +4163,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272875"
+    "ccId": "272875",
+    "itemCode": "KMBEQ00003"
   },
   {
     "id": "224d45f929",
@@ -3829,7 +4175,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "138044"
+    "ccId": "138044",
+    "itemCode": "KMRER00013"
   },
   {
     "id": "e18ce2f190",
@@ -3840,7 +4187,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269004"
+    "ccId": "269004",
+    "itemCode": "KMAUL00107"
   },
   {
     "id": "a9e8146d0d",
@@ -3851,7 +4199,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272876"
+    "ccId": "272876",
+    "itemCode": "KMBEQ00004"
   },
   {
     "id": "9175c2a406",
@@ -3862,7 +4211,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270570"
+    "ccId": "270570",
+    "itemCode": "KMDAU00132"
   },
   {
     "id": "30bb285134",
@@ -3873,7 +4223,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267262"
+    "ccId": "267262",
+    "itemCode": "KMDUG00105"
   },
   {
     "id": "864e381ba0",
@@ -3884,7 +4235,8 @@
     "kind": "keyboard-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "242821"
+    "ccId": "242821",
+    "itemCode": "KMLEN00099"
   },
   {
     "id": "cb87cfd2ea",
@@ -3895,7 +4247,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269323"
+    "ccId": "269323",
+    "itemCode": "DYKEY00003"
   },
   {
     "id": "d0f205c1f9",
@@ -3906,7 +4259,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271737"
+    "ccId": "271737",
+    "itemCode": "KMATK00003"
   },
   {
     "id": "cb3e315897",
@@ -3917,7 +4271,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272250"
+    "ccId": "272250",
+    "itemCode": "KMVAR00180"
   },
   {
     "id": "4d48e2ee24",
@@ -3928,7 +4283,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269324"
+    "ccId": "269324",
+    "itemCode": "DYKEY00004"
   },
   {
     "id": "d6428d9a99",
@@ -3939,7 +4295,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "216766"
+    "ccId": "216766",
+    "itemCode": "KMACE00028"
   },
   {
     "id": "2c3fd1245d",
@@ -3950,7 +4307,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "262592"
+    "ccId": "262592",
+    "itemCode": "MNCYA00035"
   },
   {
     "id": "a2b28dcfb3",
@@ -3962,7 +4320,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "270963",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00274"
   },
   {
     "id": "488a99861d",
@@ -3973,7 +4332,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270962"
+    "ccId": "270962",
+    "itemCode": "KMICA00273"
   },
   {
     "id": "cac3fe83ef",
@@ -3985,7 +4345,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "270966",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00276"
   },
   {
     "id": "cd7c541ee2",
@@ -3996,7 +4357,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270956"
+    "ccId": "270956",
+    "itemCode": "KMICA00270"
   },
   {
     "id": "710eb63a06",
@@ -4007,7 +4369,8 @@
     "kind": "combo-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270968"
+    "ccId": "270968",
+    "itemCode": "KMICA00278"
   },
   {
     "id": "fcc035a3f5",
@@ -4018,7 +4381,8 @@
     "kind": "mouse-ergo",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270957"
+    "ccId": "270957",
+    "itemCode": "KMICA00271"
   },
   {
     "id": "8219e161f9",
@@ -4029,7 +4393,8 @@
     "kind": "combo-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270967"
+    "ccId": "270967",
+    "itemCode": "KMICA00277"
   },
   {
     "id": "05e9f9c024",
@@ -4041,7 +4406,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "270955",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00269"
   },
   {
     "id": "84f63f504d",
@@ -4052,7 +4418,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "244141"
+    "ccId": "244141",
+    "itemCode": "KMXTR00036"
   },
   {
     "id": "601017af1a",
@@ -4064,7 +4431,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "271016",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00279"
   },
   {
     "id": "447062c246",
@@ -4075,7 +4443,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "214251"
+    "ccId": "214251",
+    "itemCode": "KMHYE00025"
   },
   {
     "id": "717aabcea5",
@@ -4086,7 +4455,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "251674"
+    "ccId": "251674",
+    "itemCode": "KMRER00109"
   },
   {
     "id": "eb45ba0c33",
@@ -4097,7 +4467,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "131611"
+    "ccId": "131611",
+    "itemCode": "KMRII00008"
   },
   {
     "id": "4c40d6eb5c",
@@ -4108,7 +4479,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270365"
+    "ccId": "270365",
+    "itemCode": "KMRER00220"
   },
   {
     "id": "c624fca62c",
@@ -4120,7 +4492,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "270271",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMRER00212"
   },
   {
     "id": "d498021cc6",
@@ -4131,7 +4504,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "169906"
+    "ccId": "169906",
+    "itemCode": "KMRAZ00075"
   },
   {
     "id": "f494a0db23",
@@ -4142,7 +4516,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "122269"
+    "ccId": "122269",
+    "itemCode": "KMLOT00085"
   },
   {
     "id": "210dd1f7b9",
@@ -4153,7 +4528,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270359"
+    "ccId": "270359",
+    "itemCode": "KMRER00217"
   },
   {
     "id": "d64ef2a397",
@@ -4164,7 +4540,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246527"
+    "ccId": "246527",
+    "itemCode": "KMICA00147"
   },
   {
     "id": "e28307de45",
@@ -4175,7 +4552,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246502"
+    "ccId": "246502",
+    "itemCode": "KMICA00129"
   },
   {
     "id": "b851a02962",
@@ -4186,7 +4564,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246512"
+    "ccId": "246512",
+    "itemCode": "KMICA00137"
   },
   {
     "id": "a1f8fe9681",
@@ -4197,7 +4576,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270364"
+    "ccId": "270364",
+    "itemCode": "KMRER00219"
   },
   {
     "id": "67a53e7d34",
@@ -4208,7 +4588,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246526"
+    "ccId": "246526",
+    "itemCode": "KMICA00146"
   },
   {
     "id": "cde4d32791",
@@ -4219,7 +4600,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270361"
+    "ccId": "270361",
+    "itemCode": "KMRER00218"
   },
   {
     "id": "bce674b048",
@@ -4230,7 +4612,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270615"
+    "ccId": "270615",
+    "itemCode": "KMRER00223"
   },
   {
     "id": "b557909fd4",
@@ -4241,7 +4624,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246524"
+    "ccId": "246524",
+    "itemCode": "KMICA00144"
   },
   {
     "id": "d184c43dcc",
@@ -4252,7 +4636,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "240795"
+    "ccId": "240795",
+    "itemCode": "KMASU00172"
   },
   {
     "id": "f64f31a35c",
@@ -4263,7 +4648,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246518"
+    "ccId": "246518",
+    "itemCode": "KMICA00140"
   },
   {
     "id": "ba1b23cdc5",
@@ -4274,7 +4660,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246529"
+    "ccId": "246529",
+    "itemCode": "KMICA00149"
   },
   {
     "id": "21933bf1ae",
@@ -4285,7 +4672,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269666"
+    "ccId": "269666",
+    "itemCode": "KMICA00268"
   },
   {
     "id": "c8c35f90cb",
@@ -4296,7 +4684,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246503"
+    "ccId": "246503",
+    "itemCode": "KMICA00130"
   },
   {
     "id": "3c6dbeb322",
@@ -4307,7 +4696,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246521"
+    "ccId": "246521",
+    "itemCode": "KMICA00142"
   },
   {
     "id": "10f09cf01b",
@@ -4318,7 +4708,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246525"
+    "ccId": "246525",
+    "itemCode": "KMICA00145"
   },
   {
     "id": "ecf88a015e",
@@ -4329,7 +4720,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "139535"
+    "ccId": "139535",
+    "itemCode": "KMICA00099"
   },
   {
     "id": "136710a704",
@@ -4340,7 +4732,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246511"
+    "ccId": "246511",
+    "itemCode": "KMICA00136"
   },
   {
     "id": "90b0d67fc6",
@@ -4351,7 +4744,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "270282"
+    "ccId": "270282",
+    "itemCode": "MNRER00002"
   },
   {
     "id": "6719dea401",
@@ -4362,7 +4756,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "233306"
+    "ccId": "233306",
+    "itemCode": "KMVAR00075"
   },
   {
     "id": "4b7444d5c4",
@@ -4373,7 +4768,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "139536"
+    "ccId": "139536",
+    "itemCode": "KMICA00100"
   },
   {
     "id": "b3ba988267",
@@ -4384,7 +4780,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "119913"
+    "ccId": "119913",
+    "itemCode": "KMRER00004"
   },
   {
     "id": "911bf19bed",
@@ -4395,7 +4792,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269103"
+    "ccId": "269103",
+    "itemCode": "KMICA00254"
   },
   {
     "id": "744615a1e3",
@@ -4406,7 +4804,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246508"
+    "ccId": "246508",
+    "itemCode": "KMICA00134"
   },
   {
     "id": "599606066c",
@@ -4417,7 +4816,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "246520"
+    "ccId": "246520",
+    "itemCode": "KMICA00141"
   },
   {
     "id": "ffa0913a29",
@@ -4428,7 +4828,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269104"
+    "ccId": "269104",
+    "itemCode": "KMICA00255"
   },
   {
     "id": "c651a5a0f0",
@@ -4439,7 +4840,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "245065"
+    "ccId": "245065",
+    "itemCode": "KMGLO00094"
   },
   {
     "id": "94d6e2b437",
@@ -4450,7 +4852,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "103256"
+    "ccId": "103256",
+    "itemCode": "KMICA00023"
   },
   {
     "id": "6aa1355d3d",
@@ -4461,7 +4864,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "119912"
+    "ccId": "119912",
+    "itemCode": "KMRER00003"
   },
   {
     "id": "00430b96cd",
@@ -4472,7 +4876,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269348"
+    "ccId": "269348",
+    "itemCode": "KMICA00260"
   },
   {
     "id": "15d1784687",
@@ -4483,7 +4888,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "245071"
+    "ccId": "245071",
+    "itemCode": "KMGLO00097"
   },
   {
     "id": "f5ce1017f9",
@@ -4494,7 +4900,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271209"
+    "ccId": "271209",
+    "itemCode": "KMICA00280"
   },
   {
     "id": "b312711ebd",
@@ -4505,7 +4912,8 @@
     "kind": "pad",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "137681"
+    "ccId": "137681",
+    "itemCode": "KMICA00098"
   },
   {
     "id": "5e55cbcd69",
@@ -4516,7 +4924,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271533"
+    "ccId": "271533",
+    "itemCode": "KMICA00286"
   },
   {
     "id": "704e47f613",
@@ -4527,7 +4936,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272491"
+    "ccId": "272491",
+    "itemCode": "KMICA00301"
   },
   {
     "id": "478c1c306f",
@@ -4538,7 +4948,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "214270"
+    "ccId": "214270",
+    "itemCode": "KMHYE00029"
   },
   {
     "id": "b0dbeea7c1",
@@ -4549,7 +4960,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271816"
+    "ccId": "271816",
+    "itemCode": "KMDAU00136"
   },
   {
     "id": "1518b3f215",
@@ -4560,7 +4972,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271498"
+    "ccId": "271498",
+    "itemCode": "KMICA00282"
   },
   {
     "id": "7c0af59c9e",
@@ -4571,7 +4984,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272387"
+    "ccId": "272387",
+    "itemCode": "KMICA00294"
   },
   {
     "id": "b8ff669056",
@@ -4582,7 +4996,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274273"
+    "ccId": "274273",
+    "itemCode": "KMLOF00001"
   },
   {
     "id": "9167567ab5",
@@ -4593,7 +5008,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271499"
+    "ccId": "271499",
+    "itemCode": "KMICA00283"
   },
   {
     "id": "d1012fed15",
@@ -4604,7 +5020,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269602"
+    "ccId": "269602",
+    "itemCode": "KMICA00265"
   },
   {
     "id": "e7fb326f1c",
@@ -4615,7 +5032,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273205"
+    "ccId": "273205",
+    "itemCode": "KMICA00302"
   },
   {
     "id": "46bc7c393d",
@@ -4626,7 +5044,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271814"
+    "ccId": "271814",
+    "itemCode": "KMDAU00135"
   },
   {
     "id": "0d5b74532e",
@@ -4637,7 +5056,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271503"
+    "ccId": "271503",
+    "itemCode": "KMICA00285"
   },
   {
     "id": "bb71e5fd52",
@@ -4649,7 +5069,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "272388",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00295"
   },
   {
     "id": "01296dc598",
@@ -4660,7 +5081,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271725"
+    "ccId": "271725",
+    "itemCode": "KMICA00290"
   },
   {
     "id": "4d5e0df125",
@@ -4671,7 +5093,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271501"
+    "ccId": "271501",
+    "itemCode": "KMICA00284"
   },
   {
     "id": "3a3a5cbe15",
@@ -4682,7 +5105,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272490"
+    "ccId": "272490",
+    "itemCode": "KMICA00300"
   },
   {
     "id": "57afc9d0da",
@@ -4693,7 +5117,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271534"
+    "ccId": "271534",
+    "itemCode": "KMICA00287"
   },
   {
     "id": "b60311bb7b",
@@ -4704,7 +5129,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269603"
+    "ccId": "269603",
+    "itemCode": "KMICA00266"
   },
   {
     "id": "15510a1d7d",
@@ -4715,7 +5141,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272384"
+    "ccId": "272384",
+    "itemCode": "KMICA00292"
   },
   {
     "id": "41c26aa40b",
@@ -4726,7 +5153,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271724"
+    "ccId": "271724",
+    "itemCode": "KMICA00289"
   },
   {
     "id": "fce5fb1847",
@@ -4737,7 +5165,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274350"
+    "ccId": "274350",
+    "itemCode": "KMQK000002"
   },
   {
     "id": "8e683e7f1d",
@@ -4748,7 +5177,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269106"
+    "ccId": "269106",
+    "itemCode": "KMICA00257"
   },
   {
     "id": "e05eef73ef",
@@ -4759,7 +5189,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269604"
+    "ccId": "269604",
+    "itemCode": "KMICA00267"
   },
   {
     "id": "073f97aa7c",
@@ -4770,7 +5201,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269273"
+    "ccId": "269273",
+    "itemCode": "KMICA00259"
   },
   {
     "id": "02a06f6418",
@@ -4781,7 +5213,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272519"
+    "ccId": "272519",
+    "itemCode": "KMMCH00002"
   },
   {
     "id": "2875e906d0",
@@ -4792,7 +5225,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271439"
+    "ccId": "271439",
+    "itemCode": "KMICA00281"
   },
   {
     "id": "129c8c2e3c",
@@ -4804,7 +5238,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "272390",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00296"
   },
   {
     "id": "5f06f9ef45",
@@ -4815,7 +5250,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296586"
+    "ccId": "296586",
+    "itemCode": "KMSTS00186"
   },
   {
     "id": "0694b9589b",
@@ -4826,7 +5262,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296584"
+    "ccId": "296584",
+    "itemCode": "KMSTS00184"
   },
   {
     "id": "f22d09c573",
@@ -4837,7 +5274,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296246"
+    "ccId": "296246",
+    "itemCode": "KMCOI00281"
   },
   {
     "id": "b5f7f63891",
@@ -4848,7 +5286,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296238"
+    "ccId": "296238",
+    "itemCode": "KMCOI00279"
   },
   {
     "id": "29525908bc",
@@ -4859,7 +5298,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296230"
+    "ccId": "296230",
+    "itemCode": "KMCOI00277"
   },
   {
     "id": "ba29d46c30",
@@ -4870,7 +5310,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "296228"
+    "ccId": "296228",
+    "itemCode": "KMCOI00276"
   },
   {
     "id": "2f0c3e93fe",
@@ -4881,7 +5322,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "291392"
+    "ccId": "291392",
+    "itemCode": "DYDYKEY027"
   },
   {
     "id": "d74287617e",
@@ -4892,7 +5334,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289899"
+    "ccId": "289899",
+    "itemCode": "DYKELLB003"
   },
   {
     "id": "08088a354e",
@@ -4903,7 +5346,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289898"
+    "ccId": "289898",
+    "itemCode": "DYKELLB002"
   },
   {
     "id": "af52f9b688",
@@ -4914,7 +5358,8 @@
     "kind": "keycap",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289777"
+    "ccId": "289777",
+    "itemCode": "DYKELLB001"
   },
   {
     "id": "e288d458a8",
@@ -4925,7 +5370,8 @@
     "kind": "mouse-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282919"
+    "ccId": "282919",
+    "itemCode": "KMSTS00175"
   },
   {
     "id": "8263dcecc5",
@@ -4936,7 +5382,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282903"
+    "ccId": "282903",
+    "itemCode": "DYAKO00009"
   },
   {
     "id": "14438a095b",
@@ -4947,7 +5394,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "282436"
+    "ccId": "282436",
+    "itemCode": "DYYUZ00001"
   },
   {
     "id": "8e81445842",
@@ -4958,7 +5406,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "282433"
+    "ccId": "282433",
+    "itemCode": "KMYUZ00111"
   },
   {
     "id": "1409bf307a",
@@ -4969,7 +5418,8 @@
     "kind": "keyboard-custom",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "282409"
+    "ccId": "282409",
+    "itemCode": "DYLMK00001"
   },
   {
     "id": "c5afc2975b",
@@ -4980,7 +5430,8 @@
     "kind": "mouse-office",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "281856"
+    "ccId": "281856",
+    "itemCode": "KMYUZ00110"
   },
   {
     "id": "aece2b95d0",
@@ -4991,7 +5442,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "280033"
+    "ccId": "280033",
+    "itemCode": "KMAUL00108"
   },
   {
     "id": "ae5d957170",
@@ -5002,7 +5454,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "239480"
+    "ccId": "239480",
+    "itemCode": "KMICA00124OB"
   },
   {
     "id": "b63b965cda",
@@ -5013,7 +5466,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "202415"
+    "ccId": "202415",
+    "itemCode": "KMLOT00101OB"
   },
   {
     "id": "8bffb2cb93",
@@ -5024,7 +5478,8 @@
     "kind": "keyboard-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "210741"
+    "ccId": "210741",
+    "itemCode": "KMLOT00280OB"
   },
   {
     "id": "60d1468f98",
@@ -5035,7 +5490,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "202122"
+    "ccId": "202122",
+    "itemCode": "KMLOT00081OB"
   },
   {
     "id": "2ba7963db7",
@@ -5046,7 +5502,8 @@
     "kind": "combo-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "201846"
+    "ccId": "201846",
+    "itemCode": "KMMSI00028OB"
   },
   {
     "id": "8f3edcecab",
@@ -5057,7 +5514,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "277508"
+    "ccId": "277508",
+    "itemCode": "DYKEY00007OB"
   },
   {
     "id": "0bce77cf1c",
@@ -5068,7 +5526,8 @@
     "kind": "keyboard-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "202616"
+    "ccId": "202616",
+    "itemCode": "KMICA00110OB"
   },
   {
     "id": "3f99f82620",
@@ -5079,7 +5538,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "266543"
+    "ccId": "266543",
+    "itemCode": "KMRAZ00151OB"
   },
   {
     "id": "ebeeaa9c83",
@@ -5090,7 +5550,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "257336"
+    "ccId": "257336",
+    "itemCode": "KMDAU00017OB"
   },
   {
     "id": "e0d7432679",
@@ -5102,7 +5563,8 @@
     "open": true,
     "updated": "2026-11-23",
     "ccId": "201903",
-    "member": 79.99
+    "member": 79.99,
+    "itemCode": "KMSTS00025OB"
   },
   {
     "id": "fbf1e206fc",
@@ -5113,7 +5575,8 @@
     "kind": "combo-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "262295"
+    "ccId": "262295",
+    "itemCode": "KMHEW00124OB"
   },
   {
     "id": "0ad00861b5",
@@ -5125,7 +5588,8 @@
     "open": true,
     "updated": "2026-11-23",
     "ccId": "270480",
-    "member": 349.99
+    "member": 349.99,
+    "itemCode": "KMASU00301OB"
   },
   {
     "id": "f34fed5ff2",
@@ -5136,7 +5600,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "250262"
+    "ccId": "250262",
+    "itemCode": "KMDAU00003OB"
   },
   {
     "id": "b92677e776",
@@ -5147,7 +5612,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "259920"
+    "ccId": "259920",
+    "itemCode": "KMRAZ00153OB"
   },
   {
     "id": "6220281a70",
@@ -5158,7 +5624,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "202351"
+    "ccId": "202351",
+    "itemCode": "KMLOT00205OB"
   },
   {
     "id": "fe3e6bd155",
@@ -5169,7 +5636,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "268939"
+    "ccId": "268939",
+    "itemCode": "KMKEY00098OB"
   },
   {
     "id": "ae37ebaf67",
@@ -5180,7 +5648,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "274477"
+    "ccId": "274477",
+    "itemCode": "KMDAU00127OB"
   },
   {
     "id": "cfbfb377f6",
@@ -5191,7 +5660,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "233617"
+    "ccId": "233617",
+    "itemCode": "KMRAZ00133OB"
   },
   {
     "id": "b17bef7c99",
@@ -5202,7 +5672,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "271679"
+    "ccId": "271679",
+    "itemCode": "KMMSI00147OB"
   },
   {
     "id": "dbe8f6d94e",
@@ -5213,7 +5684,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "267372"
+    "ccId": "267372",
+    "itemCode": "KMASU00298OB"
   },
   {
     "id": "4248905c9e",
@@ -5224,7 +5696,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "224333"
+    "ccId": "224333",
+    "itemCode": "KMSTS00048OB"
   },
   {
     "id": "861cbcdb21",
@@ -5235,7 +5708,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "266515"
+    "ccId": "266515",
+    "itemCode": "KMLOT00600OB"
   },
   {
     "id": "d2c9486db7",
@@ -5246,7 +5720,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "268705"
+    "ccId": "268705",
+    "itemCode": "KMKEY00100OB"
   },
   {
     "id": "0fb99b8ae5",
@@ -5257,7 +5732,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "227825"
+    "ccId": "227825",
+    "itemCode": "KMLOT00382OB"
   },
   {
     "id": "9f8587ffd8",
@@ -5268,7 +5744,8 @@
     "kind": "combo-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "211255"
+    "ccId": "211255",
+    "itemCode": "KMMSI00017OB"
   },
   {
     "id": "fde323f8b5",
@@ -5279,7 +5756,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "269539"
+    "ccId": "269539",
+    "itemCode": "KMKEY00095OB"
   },
   {
     "id": "8776ea93c6",
@@ -5290,7 +5768,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "270738"
+    "ccId": "270738",
+    "itemCode": "KMKEY00094OB"
   },
   {
     "id": "e09a1b483e",
@@ -5312,7 +5791,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "268561"
+    "ccId": "268561",
+    "itemCode": "KMKEY00101OB"
   },
   {
     "id": "bf5b631024",
@@ -5334,7 +5814,8 @@
     "kind": "combo-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "269245"
+    "ccId": "269245",
+    "itemCode": "KMLOT00617OB"
   },
   {
     "id": "e37f35a90f",
@@ -5345,7 +5826,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "223754"
+    "ccId": "223754",
+    "itemCode": "KMICA00123OB"
   },
   {
     "id": "af3c7e9032",
@@ -5356,7 +5838,8 @@
     "kind": "keyboard-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "257936"
+    "ccId": "257936",
+    "itemCode": "KMRII00017OB"
   },
   {
     "id": "426a9f2e32",
@@ -5367,7 +5850,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "271425"
+    "ccId": "271425",
+    "itemCode": "KMONM00104OB"
   },
   {
     "id": "467ebb9ee1",
@@ -5378,7 +5862,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "246043"
+    "ccId": "246043",
+    "itemCode": "KMRAZ00140OB"
   },
   {
     "id": "09015f7023",
@@ -5389,7 +5874,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "229569"
+    "ccId": "229569",
+    "itemCode": "KMLOT00380OB"
   },
   {
     "id": "3782cef0e1",
@@ -5400,7 +5886,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "277683"
+    "ccId": "277683",
+    "itemCode": "DYKEY00008OB"
   },
   {
     "id": "075f5d283b",
@@ -5411,7 +5898,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "201687"
+    "ccId": "201687",
+    "itemCode": "KMLOT00013OB"
   },
   {
     "id": "cccd21d2f7",
@@ -5422,7 +5910,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "281214"
+    "ccId": "281214",
+    "itemCode": "DYARU00001OB"
   },
   {
     "id": "4c4e14bfcc",
@@ -5433,7 +5922,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "269639"
+    "ccId": "269639",
+    "itemCode": "KMKEY00103OB"
   },
   {
     "id": "d0dceddc90",
@@ -5444,7 +5934,8 @@
     "kind": "keyboard-gaming",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "250610"
+    "ccId": "250610",
+    "itemCode": "KMDAU00006OB"
   },
   {
     "id": "1230530b4a",
@@ -5455,7 +5946,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "205462"
+    "ccId": "205462",
+    "itemCode": "KMCOI00078OB"
   },
   {
     "id": "a72e444d0f",
@@ -5466,7 +5958,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "204755"
+    "ccId": "204755",
+    "itemCode": "KMSTS00022OB"
   },
   {
     "id": "4342a31202",
@@ -5477,7 +5970,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "202309"
+    "ccId": "202309",
+    "itemCode": "KMCOI00057OB"
   },
   {
     "id": "f2db1af6b2",
@@ -5488,7 +5982,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "219219"
+    "ccId": "219219",
+    "itemCode": "KMSTS00045OB"
   },
   {
     "id": "497d29b9be",
@@ -5499,7 +5994,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "216665"
+    "ccId": "216665",
+    "itemCode": "KMLOT00319OB"
   },
   {
     "id": "c0c4b74362",
@@ -5510,7 +6006,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "266460"
+    "ccId": "266460",
+    "itemCode": "KMRAZ00158OB"
   },
   {
     "id": "dcce48ce86",
@@ -5521,7 +6018,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "240656"
+    "ccId": "240656",
+    "itemCode": "KMASU00163OB"
   },
   {
     "id": "08cde31b7b",
@@ -5532,7 +6030,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "281526"
+    "ccId": "281526",
+    "itemCode": "DYARU00002OB"
   },
   {
     "id": "70d649c379",
@@ -5543,7 +6042,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "211413"
+    "ccId": "211413",
+    "itemCode": "KMCOI00034OB"
   },
   {
     "id": "8b357e7681",
@@ -5554,7 +6054,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "203032"
+    "ccId": "203032",
+    "itemCode": "KMASU00073OB"
   },
   {
     "id": "034ae692e2",
@@ -5565,7 +6066,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "241248"
+    "ccId": "241248",
+    "itemCode": "KMLOT00424OB"
   },
   {
     "id": "ebbfd6f46c",
@@ -5576,7 +6078,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "209796"
+    "ccId": "209796",
+    "itemCode": "KMRAZ00100OB"
   },
   {
     "id": "c0f0252107",
@@ -5598,7 +6101,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "250609"
+    "ccId": "250609",
+    "itemCode": "KMDAU00015OB"
   },
   {
     "id": "59ac9d5c7b",
@@ -5609,7 +6113,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "277432"
+    "ccId": "277432",
+    "itemCode": "KWKEY00106OB"
   },
   {
     "id": "08cfd1d7a4",
@@ -5620,7 +6125,8 @@
     "kind": "keyboard-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "263230"
+    "ccId": "263230",
+    "itemCode": "KMLEN00038OB"
   },
   {
     "id": "be76da2306",
@@ -5631,7 +6137,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "241359"
+    "ccId": "241359",
+    "itemCode": "KMRAZ00129OB"
   },
   {
     "id": "ffcd5c9bde",
@@ -5642,7 +6149,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "221183"
+    "ccId": "221183",
+    "itemCode": "KMASU00098OB"
   },
   {
     "id": "0ab1449e00",
@@ -5653,7 +6161,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "212861"
+    "ccId": "212861",
+    "itemCode": "KMCOI00112OB"
   },
   {
     "id": "481cd4ea10",
@@ -5664,7 +6173,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "202248"
+    "ccId": "202248",
+    "itemCode": "KMLOT00105OB"
   },
   {
     "id": "dc55152e16",
@@ -5675,7 +6185,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "237052"
+    "ccId": "237052",
+    "itemCode": "KMCOI00110OB"
   },
   {
     "id": "571270c643",
@@ -5686,7 +6197,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "250636"
+    "ccId": "250636",
+    "itemCode": "KMDAU00004OB"
   },
   {
     "id": "15e0f2d592",
@@ -5697,7 +6209,8 @@
     "kind": "keycap",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "260553"
+    "ccId": "260553",
+    "itemCode": "KEONO00001OB"
   },
   {
     "id": "d89e9d6f64",
@@ -5708,7 +6221,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "271005"
+    "ccId": "271005",
+    "itemCode": "KMASU00302OB"
   },
   {
     "id": "544441a574",
@@ -5719,7 +6233,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "207437"
+    "ccId": "207437",
+    "itemCode": "KMLOT00210OB"
   },
   {
     "id": "7721ff2121",
@@ -5730,7 +6245,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "270206"
+    "ccId": "270206",
+    "itemCode": "KMASU00303OB"
   },
   {
     "id": "ff6ccaa4b8",
@@ -5741,7 +6257,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "202661"
+    "ccId": "202661",
+    "itemCode": "KMLOT00112OB"
   },
   {
     "id": "724322ded8",
@@ -5752,7 +6269,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "201509"
+    "ccId": "201509",
+    "itemCode": "KMCOI00051OB"
   },
   {
     "id": "4061986d2f",
@@ -5763,7 +6281,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "244605"
+    "ccId": "244605",
+    "itemCode": "KMLEN00060OB"
   },
   {
     "id": "b8862f9d6a",
@@ -5774,7 +6293,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "281531"
+    "ccId": "281531",
+    "itemCode": "KMMSI00157OB"
   },
   {
     "id": "d6166377bb",
@@ -5785,7 +6305,8 @@
     "kind": "switch",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "224814"
+    "ccId": "224814",
+    "itemCode": "KMGLO00070OB"
   },
   {
     "id": "bb2905e5fa",
@@ -5797,7 +6318,8 @@
     "open": true,
     "updated": "2026-11-23",
     "ccId": "281576",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00275OB"
   },
   {
     "id": "901ce89424",
@@ -5808,7 +6330,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "278228"
+    "ccId": "278228",
+    "itemCode": "KMDAU00123OB"
   },
   {
     "id": "6d33de688f",
@@ -5819,7 +6342,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "261176"
+    "ccId": "261176",
+    "itemCode": "KMHEW00117OB"
   },
   {
     "id": "536d3eb47e",
@@ -5830,7 +6354,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "218956"
+    "ccId": "218956",
+    "itemCode": "KMHYE00024OB"
   },
   {
     "id": "3877a9a9cb",
@@ -5841,7 +6366,8 @@
     "kind": "keycap",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "254190"
+    "ccId": "254190",
+    "itemCode": "KMICA00132OB"
   },
   {
     "id": "6e89c6f4fe",
@@ -5863,7 +6389,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "233191"
+    "ccId": "233191",
+    "itemCode": "KMLOT00248OB"
   },
   {
     "id": "229f7b206b",
@@ -5874,7 +6401,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "280431"
+    "ccId": "280431",
+    "itemCode": "KMATK00001OB"
   },
   {
     "id": "456deec30c",
@@ -5885,7 +6413,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "279051"
+    "ccId": "279051",
+    "itemCode": "KMYUZ00104OB"
   },
   {
     "id": "88e1c005b5",
@@ -5896,7 +6425,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "238861"
+    "ccId": "238861",
+    "itemCode": "KMONO00011OB"
   },
   {
     "id": "32c7f95dc5",
@@ -5907,7 +6437,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "261148"
+    "ccId": "261148",
+    "itemCode": "KMHEW00142OB"
   },
   {
     "id": "adfb36bf3a",
@@ -5918,7 +6449,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "211359"
+    "ccId": "211359",
+    "itemCode": "KMDUC00127OB"
   },
   {
     "id": "9d1252f957",
@@ -5929,7 +6461,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "235969"
+    "ccId": "235969",
+    "itemCode": "KMVAR00076OB"
   },
   {
     "id": "469ea23555",
@@ -5940,7 +6473,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "208627"
+    "ccId": "208627",
+    "itemCode": "KMCOI00090OB"
   },
   {
     "id": "6eb750d799",
@@ -5951,7 +6485,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "241282"
+    "ccId": "241282",
+    "itemCode": "KMHYE00062OB"
   },
   {
     "id": "c72c96987c",
@@ -5962,7 +6497,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "242094"
+    "ccId": "242094",
+    "itemCode": "KMVAR00075OB"
   },
   {
     "id": "1e311e7145",
@@ -5973,7 +6509,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282340"
+    "ccId": "282340",
+    "itemCode": "KMASU00324OB"
   },
   {
     "id": "85e2e19c9e",
@@ -5984,7 +6521,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "278495"
+    "ccId": "278495",
+    "itemCode": "MNICA00003OB"
   },
   {
     "id": "436188bc4a",
@@ -5995,7 +6533,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "260308"
+    "ccId": "260308",
+    "itemCode": "KMCOI00159OB"
   },
   {
     "id": "1eea8c0575",
@@ -6006,7 +6545,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "281508"
+    "ccId": "281508",
+    "itemCode": "KMBEQ00003OB"
   },
   {
     "id": "9fd6abe6d4",
@@ -6017,7 +6557,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "280778"
+    "ccId": "280778",
+    "itemCode": "DYKEY00001OB"
   },
   {
     "id": "1b3688aa5b",
@@ -6028,7 +6569,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "247608"
+    "ccId": "247608",
+    "itemCode": "KMONO00019OB"
   },
   {
     "id": "f00546f9ef",
@@ -6039,7 +6581,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "281383"
+    "ccId": "281383",
+    "itemCode": "KMCOI00273OB"
   },
   {
     "id": "6ecea63fac",
@@ -6050,7 +6593,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "280513"
+    "ccId": "280513",
+    "itemCode": "KMVER00076OB"
   },
   {
     "id": "4a9f6a6603",
@@ -6061,7 +6605,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "241736"
+    "ccId": "241736",
+    "itemCode": "KMASU00164OB"
   },
   {
     "id": "cffe34ff89",
@@ -6073,7 +6618,8 @@
     "open": true,
     "updated": "2026-11-23",
     "ccId": "281541",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00276OB"
   },
   {
     "id": "9c148a98ad",
@@ -6084,7 +6630,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "245699"
+    "ccId": "245699",
+    "itemCode": "KMONO00016OB"
   },
   {
     "id": "996c46b528",
@@ -6106,7 +6653,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "226592"
+    "ccId": "226592",
+    "itemCode": "KMONO00004OB"
   },
   {
     "id": "5630928b5b",
@@ -6117,7 +6665,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "221968"
+    "ccId": "221968",
+    "itemCode": "KMHYE00036OB"
   },
   {
     "id": "45c5c9e1c3",
@@ -6128,7 +6677,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282456"
+    "ccId": "282456",
+    "itemCode": "KMICA00268OB"
   },
   {
     "id": "c72194ba89",
@@ -6139,7 +6689,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282418"
+    "ccId": "282418",
+    "itemCode": "KMRER00217OB"
   },
   {
     "id": "8a78e8f8e8",
@@ -6150,7 +6701,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "281733"
+    "ccId": "281733",
+    "itemCode": "KMBEQ00004OB"
   },
   {
     "id": "e1dcaa7548",
@@ -6161,7 +6713,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282481"
+    "ccId": "282481",
+    "itemCode": "KMHEW00264OB"
   },
   {
     "id": "402321270e",
@@ -6172,7 +6725,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282206"
+    "ccId": "282206",
+    "itemCode": "KMRER00220OB"
   },
   {
     "id": "1b6b57d86c",
@@ -6183,7 +6737,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "298112"
+    "ccId": "298112",
+    "itemCode": "KMSTS00166OB"
   },
   {
     "id": "344ae9ec47",
@@ -6194,7 +6749,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "297594"
+    "ccId": "297594",
+    "itemCode": "MNAKO00003OB"
   },
   {
     "id": "6c08d5413f",
@@ -6205,7 +6761,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "297121"
+    "ccId": "297121",
+    "itemCode": "MNCOI00004OB"
   },
   {
     "id": "c9bce7b6a8",
@@ -6216,7 +6773,8 @@
     "kind": "combo-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "295732"
+    "ccId": "295732",
+    "itemCode": "KMLOT00634OB"
   },
   {
     "id": "31c04d8710",
@@ -6227,7 +6785,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "295013"
+    "ccId": "295013",
+    "itemCode": "DYDYGRV003OB"
   },
   {
     "id": "0589254904",
@@ -6238,7 +6797,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "294751"
+    "ccId": "294751",
+    "itemCode": "KMMSI00164OB"
   },
   {
     "id": "33c8982bf4",
@@ -6249,7 +6809,8 @@
     "kind": "french",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "294699"
+    "ccId": "294699",
+    "itemCode": "DYDYKEY028OB"
   },
   {
     "id": "5b363d9b5c",
@@ -6260,7 +6821,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "294086"
+    "ccId": "294086",
+    "itemCode": "KMKEY00226OB"
   },
   {
     "id": "fda2f9bf4b",
@@ -6271,7 +6833,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "294040"
+    "ccId": "294040",
+    "itemCode": "KMLEN00248OB"
   },
   {
     "id": "65480689a5",
@@ -6282,7 +6845,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "293949"
+    "ccId": "293949",
+    "itemCode": "KMLEN00250OB"
   },
   {
     "id": "2480d81bd3",
@@ -6293,7 +6857,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "291891"
+    "ccId": "291891",
+    "itemCode": "KMONM00119OB"
   },
   {
     "id": "7df9df6f41",
@@ -6304,7 +6869,8 @@
     "kind": "pad",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "291518"
+    "ccId": "291518",
+    "itemCode": "MNASU00115OB"
   },
   {
     "id": "fcf3328819",
@@ -6315,7 +6881,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "291190"
+    "ccId": "291190",
+    "itemCode": "DYDYKEY023OB"
   },
   {
     "id": "893115be29",
@@ -6326,7 +6893,8 @@
     "kind": "keyboard-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "289948"
+    "ccId": "289948",
+    "itemCode": "KMYUZ00113OB"
   },
   {
     "id": "2270d37cd1",
@@ -6337,7 +6905,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "289387"
+    "ccId": "289387",
+    "itemCode": "KMICA00289OB"
   },
   {
     "id": "2836710caa",
@@ -6348,7 +6917,8 @@
     "kind": "switch",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "289194"
+    "ccId": "289194",
+    "itemCode": "KWKEY00001OB"
   },
   {
     "id": "1fb5efff3f",
@@ -6359,7 +6929,8 @@
     "kind": "keycap",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "289010"
+    "ccId": "289010",
+    "itemCode": "KEARU00011OB"
   },
   {
     "id": "b4ca8770c7",
@@ -6370,7 +6941,8 @@
     "kind": "mouse-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "288260"
+    "ccId": "288260",
+    "itemCode": "KMHEW00263OB"
   },
   {
     "id": "29eec9a423",
@@ -6381,7 +6953,8 @@
     "kind": "mouse-ergo",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "287684"
+    "ccId": "287684",
+    "itemCode": "KMLOT00663OB"
   },
   {
     "id": "6e48594e03",
@@ -6392,7 +6965,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "287418"
+    "ccId": "287418",
+    "itemCode": "KMICA00270OB"
   },
   {
     "id": "68b258562a",
@@ -6403,7 +6977,8 @@
     "kind": "combo-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "287304"
+    "ccId": "287304",
+    "itemCode": "KMKEY00217OB"
   },
   {
     "id": "da618b07dd",
@@ -6414,7 +6989,8 @@
     "kind": "keyboard-office",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "287089"
+    "ccId": "287089",
+    "itemCode": "KMKEY00211OB"
   },
   {
     "id": "d2230e5bbc",
@@ -6425,7 +7001,8 @@
     "kind": "wrist",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "286947"
+    "ccId": "286947",
+    "itemCode": "WXKEY00004OB"
   },
   {
     "id": "9c063ba126",
@@ -6436,7 +7013,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "286923"
+    "ccId": "286923",
+    "itemCode": "DYDYKEY003OB"
   },
   {
     "id": "135d267445",
@@ -6447,7 +7025,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "286834"
+    "ccId": "286834",
+    "itemCode": "DYDYKEY004OB"
   },
   {
     "id": "0c6d50e65a",
@@ -6458,7 +7037,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "286530"
+    "ccId": "286530",
+    "itemCode": "DYDYKEY006OB"
   },
   {
     "id": "eb40f64e54",
@@ -6469,7 +7049,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "286417"
+    "ccId": "286417",
+    "itemCode": "KMONM00118OB"
   },
   {
     "id": "fd5bac19a2",
@@ -6480,7 +7061,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "285743"
+    "ccId": "285743",
+    "itemCode": "KMSTS00169OB"
   },
   {
     "id": "8a2498c2f8",
@@ -6491,7 +7073,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "285549"
+    "ccId": "285549",
+    "itemCode": "KMICA00267OB"
   },
   {
     "id": "a3826d56eb",
@@ -6502,7 +7085,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "285502"
+    "ccId": "285502",
+    "itemCode": "KMICA00266OB"
   },
   {
     "id": "495cc1f307",
@@ -6514,7 +7098,8 @@
     "open": true,
     "updated": "2026-11-23",
     "ccId": "284836",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMICA00279OB"
   },
   {
     "id": "483d872c64",
@@ -6525,7 +7110,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "284617"
+    "ccId": "284617",
+    "itemCode": "KMICA00287OB"
   },
   {
     "id": "08894a8cb9",
@@ -6536,7 +7122,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "284610"
+    "ccId": "284610",
+    "itemCode": "KMICA00290OB"
   },
   {
     "id": "efb385fc0b",
@@ -6547,7 +7134,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "284472"
+    "ccId": "284472",
+    "itemCode": "KMICA00282OB"
   },
   {
     "id": "1fbd00a5e1",
@@ -6558,7 +7146,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "284317"
+    "ccId": "284317",
+    "itemCode": "DYKEY00018OB"
   },
   {
     "id": "ac80872815",
@@ -6569,7 +7158,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "283544"
+    "ccId": "283544",
+    "itemCode": "KMICA00257OB"
   },
   {
     "id": "8b47270da7",
@@ -6591,7 +7181,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282995"
+    "ccId": "282995",
+    "itemCode": "KMICA00273OB"
   },
   {
     "id": "6d5adc0d6c",
@@ -6602,7 +7193,8 @@
     "kind": "mouse-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282953"
+    "ccId": "282953",
+    "itemCode": "KMRER00223OB"
   },
   {
     "id": "46e3c61f56",
@@ -6614,7 +7206,8 @@
     "open": true,
     "updated": "2026-11-23",
     "ccId": "282599",
-    "andUp": true
+    "andUp": true,
+    "itemCode": "KMRER00212OB"
   },
   {
     "id": "ee231cb6b9",
@@ -6625,7 +7218,8 @@
     "kind": "combo-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282534"
+    "ccId": "282534",
+    "itemCode": "KMICA00278OB"
   },
   {
     "id": "e5fd36019e",
@@ -6636,6 +7230,7 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "282089"
+    "ccId": "282089",
+    "itemCode": "KMRER00218OB"
   }
 ]

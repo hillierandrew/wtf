@@ -8,7 +8,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "267624"
+    "ccId": "267624",
+    "itemCode": "VCGIG00568"
   },
   {
     "id": "19efa38d0a",
@@ -19,7 +20,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "267968"
+    "ccId": "267968",
+    "itemCode": "VCASU00600"
   },
   {
     "id": "2a0882cbf6",
@@ -30,7 +32,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "268300"
+    "ccId": "268300",
+    "itemCode": "VCASU00607"
   },
   {
     "id": "ee9febe999",
@@ -41,7 +44,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "268301"
+    "ccId": "268301",
+    "itemCode": "VCASU00608"
   },
   {
     "id": "ee138c181b",
@@ -52,7 +56,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "273994"
+    "ccId": "273994",
+    "itemCode": "VCSAP00219"
   },
   {
     "id": "6ee552c244",
@@ -63,7 +68,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "269139"
+    "ccId": "269139",
+    "itemCode": "VCSAP00210"
   },
   {
     "id": "588b489c72",
@@ -74,7 +80,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "273993"
+    "ccId": "273993",
+    "itemCode": "VCSAP00218"
   },
   {
     "id": "1cd5afbea7",
@@ -85,7 +92,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273461"
+    "ccId": "273461",
+    "itemCode": "VCXFX00145"
   },
   {
     "id": "92c4502eaa",
@@ -96,7 +104,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "267678"
+    "ccId": "267678",
+    "itemCode": "VCGIG00571"
   },
   {
     "id": "77e650a8be",
@@ -107,7 +116,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273457"
+    "ccId": "273457",
+    "itemCode": "VCXFX00144"
   },
   {
     "id": "4fbe3b325d",
@@ -118,7 +128,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271220"
+    "ccId": "271220",
+    "itemCode": "VCMSI00488"
   },
   {
     "id": "5f28fb945e",
@@ -129,7 +140,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "268988"
+    "ccId": "268988",
+    "itemCode": "VCXFX00135"
   },
   {
     "id": "aca97f7b11",
@@ -140,7 +152,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "274612"
+    "ccId": "274612",
+    "itemCode": "VCASU00640"
   },
   {
     "id": "c941e8ad33",
@@ -151,7 +164,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279679"
+    "ccId": "279679",
+    "itemCode": "VCASU00650"
   },
   {
     "id": "f18eed4c08",
@@ -162,7 +176,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "196518"
+    "ccId": "196518",
+    "itemCode": "VCGIG00323"
   },
   {
     "id": "19dbeeb51d",
@@ -173,7 +188,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "273660"
+    "ccId": "273660",
+    "itemCode": "VCGIG00631"
   },
   {
     "id": "67e13adf85",
@@ -184,7 +200,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "267626"
+    "ccId": "267626",
+    "itemCode": "VCGIG00570"
   },
   {
     "id": "950839f46a",
@@ -195,7 +212,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "279701"
+    "ccId": "279701",
+    "itemCode": "VCASU00651"
   },
   {
     "id": "c89254bc6e",
@@ -206,7 +224,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "272908"
+    "ccId": "272908",
+    "itemCode": "VCMSI00500"
   },
   {
     "id": "e3f8a2b698",
@@ -217,7 +236,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "281410"
+    "ccId": "281410",
+    "itemCode": "VCASU00655"
   },
   {
     "id": "55cbc791e8",
@@ -228,7 +248,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "271874"
+    "ccId": "271874",
+    "itemCode": "VCMSI00499"
   },
   {
     "id": "9ce4f65660",
@@ -240,7 +261,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "268151",
-    "available": false
+    "available": false,
+    "itemCode": "VCASU00601"
   },
   {
     "id": "118bd22feb",
@@ -251,7 +273,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268305"
+    "ccId": "268305",
+    "itemCode": "VCASU00612"
   },
   {
     "id": "73fa76e523",
@@ -262,7 +285,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "269555"
+    "ccId": "269555",
+    "itemCode": "VCMSI00476"
   },
   {
     "id": "d9b97cc352",
@@ -273,7 +297,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268146"
+    "ccId": "268146",
+    "itemCode": "VCMSI00458"
   },
   {
     "id": "c8454eb3ae",
@@ -284,7 +309,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "268906"
+    "ccId": "268906",
+    "itemCode": "VCMSI00473"
   },
   {
     "id": "5edfe27a7f",
@@ -295,7 +321,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "253381"
+    "ccId": "253381",
+    "itemCode": "VCASU00463"
   },
   {
     "id": "e3d70036e0",
@@ -306,7 +333,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "273034"
+    "ccId": "273034",
+    "itemCode": "VCASU00632"
   },
   {
     "id": "5bef26a55e",
@@ -317,7 +345,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "279726"
+    "ccId": "279726",
+    "itemCode": "VCASU00652"
   },
   {
     "id": "d093a538a7",
@@ -328,7 +357,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "252696"
+    "ccId": "252696",
+    "itemCode": "VCMSI00344"
   },
   {
     "id": "da3e463398",
@@ -339,7 +369,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273883"
+    "ccId": "273883",
+    "itemCode": "VCMSI00504"
   },
   {
     "id": "62e3762f67",
@@ -350,7 +381,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "280858"
+    "ccId": "280858",
+    "itemCode": "VCXFX00148"
   },
   {
     "id": "602753fb38",
@@ -361,7 +393,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "282569"
+    "ccId": "282569",
+    "itemCode": "VCGIG00655"
   },
   {
     "id": "5dd7494c3d",
@@ -372,7 +405,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "295264"
+    "ccId": "295264",
+    "itemCode": "VCZOT00301"
   },
   {
     "id": "bea8b14b48",
@@ -383,7 +417,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "294744"
+    "ccId": "294744",
+    "itemCode": "VCZOT00300"
   },
   {
     "id": "94cbfb7a90",
@@ -394,7 +429,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "294048"
+    "ccId": "294048",
+    "itemCode": "VCZOT00299"
   },
   {
     "id": "c0f211fdc1",
@@ -405,7 +441,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "290943"
+    "ccId": "290943",
+    "itemCode": "VCMSI00523"
   },
   {
     "id": "5d924b82a6",
@@ -416,7 +453,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "290881"
+    "ccId": "290881",
+    "itemCode": "VCASU00673"
   },
   {
     "id": "107a34f1b2",
@@ -427,7 +465,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "290519"
+    "ccId": "290519",
+    "itemCode": "VCZOT00296"
   },
   {
     "id": "2555a9980e",
@@ -438,7 +477,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "290517"
+    "ccId": "290517",
+    "itemCode": "VCZOT00295"
   },
   {
     "id": "5534f066b9",
@@ -449,7 +489,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "289915"
+    "ccId": "289915",
+    "itemCode": "VCGIG00675"
   },
   {
     "id": "4ca4befa5f",
@@ -460,7 +501,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "289825"
+    "ccId": "289825",
+    "itemCode": "VCXFX00153"
   },
   {
     "id": "c37bb50e38",
@@ -471,7 +513,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "289824"
+    "ccId": "289824",
+    "itemCode": "VCXFX00152"
   },
   {
     "id": "cdf708c6ca",
@@ -482,7 +525,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "289589"
+    "ccId": "289589",
+    "itemCode": "VCASU00672"
   },
   {
     "id": "39f719ab24",
@@ -493,7 +537,8 @@
     "kind": "intel",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "287504"
+    "ccId": "287504",
+    "itemCode": "VCINT00107"
   },
   {
     "id": "07da7c3c49",
@@ -504,7 +549,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-12-07",
-    "ccId": "280464"
+    "ccId": "280464",
+    "itemCode": "VCASU00653"
   },
   {
     "id": "aa54e0e004",
@@ -515,7 +561,8 @@
     "kind": "amd",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273456"
+    "ccId": "273456",
+    "itemCode": "VCXFX00143"
   },
   {
     "id": "6f2c9e7960",
@@ -526,7 +573,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "273071"
+    "ccId": "273071",
+    "itemCode": "VCASU00636"
   },
   {
     "id": "6f1e24d048",
@@ -561,7 +609,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "297357"
+    "ccId": "297357",
+    "itemCode": "VCZOT00303"
   },
   {
     "id": "151eef0c65",
@@ -573,7 +622,8 @@
     "open": false,
     "updated": "2026-11-23",
     "ccId": "297355",
-    "available": false
+    "available": false,
+    "itemCode": "VCZOT00302"
   },
   {
     "id": "d814a76d5d",
@@ -584,7 +634,8 @@
     "kind": "nvidia",
     "open": false,
     "updated": "2026-11-23",
-    "ccId": "297036"
+    "ccId": "297036",
+    "itemCode": "VCMSI00528"
   },
   {
     "id": "3669dc25c0",
@@ -596,7 +647,8 @@
     "open": false,
     "updated": "2026-12-07",
     "ccId": "286161",
-    "bundle": true
+    "bundle": true,
+    "itemCode": "VC00000495"
   },
   {
     "id": "40af13f051",
@@ -607,7 +659,8 @@
     "kind": "amd",
     "open": true,
     "updated": "2026-12-07",
-    "ccId": "270508"
+    "ccId": "270508",
+    "itemCode": "VCGIG00568OB"
   },
   {
     "id": "fc71bb26ce",
@@ -618,7 +671,8 @@
     "kind": "amd",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "270447"
+    "ccId": "270447",
+    "itemCode": "VCASU00600OB"
   },
   {
     "id": "bb11a35bf2",
@@ -629,7 +683,8 @@
     "kind": "nvidia",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "269786"
+    "ccId": "269786",
+    "itemCode": "VCASU00612OB"
   },
   {
     "id": "1996569dea",
@@ -640,7 +695,8 @@
     "kind": "nvidia",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "206331"
+    "ccId": "206331",
+    "itemCode": "VCGIG00323OB"
   },
   {
     "id": "2c28a5ac5b",
@@ -651,7 +707,8 @@
     "kind": "nvidia",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "254235"
+    "ccId": "254235",
+    "itemCode": "VCASU00463OB"
   },
   {
     "id": "457280585c",
@@ -662,7 +719,8 @@
     "kind": "nvidia",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "295893"
+    "ccId": "295893",
+    "itemCode": "VCZOT00301OB"
   },
   {
     "id": "90a3623244",
@@ -673,6 +731,7 @@
     "kind": "amd",
     "open": true,
     "updated": "2026-12-07",
-    "ccId": "284281"
+    "ccId": "284281",
+    "itemCode": "VCGIG00655OB"
   }
 ]
