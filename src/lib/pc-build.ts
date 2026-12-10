@@ -129,6 +129,13 @@ export type BItem = {
   coolerIncluded: boolean;
   coolerSockets: string[];
   watts: number | null;
+  /** The site's own Power score (Scoring v2, an estimate from the product name). Null when the site has none. */
+  power: number | null;
+  /** Capacity in GB from the name (memory and storage). */
+  gb: number | null;
+  /** Graphics cards only: the site's own power supply table for this card (src/lib/catalog.ts psuForGpu). */
+  psuMin: number | null;
+  psuComfortable: number | null;
 };
 
 // ---------- parsing, only from text that is in the data ----------
@@ -340,6 +347,15 @@ function itemsIn(lines: Line[], byId: Map<string, BItem>, slot: SlotId): BItem[]
   return lines.map((line) => byId.get(line.id)).filter((item): item is BItem => Boolean(item && item.slot === slot));
 }
 
+/** When a cooler's name names only AMD (or Ryzen) and the CPU is an Intel socket, or only Intel and the CPU is AMD: which brand it names. */
+export function coolerBrandClash(name: string, socket: string): string | null {
+  const amd = /\b(AMD|Ryzen)\b/i.test(name);
+  const intel = /\b(Intel|LGA)/i.test(name);
+  if (amd && !intel && /^LGA/.test(socket)) return "AMD";
+  if (intel && !amd && /^AM\d/.test(socket)) return "Intel";
+  return null;
+}
+
 /** Slots that a picked combo listing already covers, with the combo that covers each. */
 export function coveredBy(lines: Line[], byId: Map<string, BItem>): Map<SlotId, BItem> {
   const out = new Map<SlotId, BItem>();
@@ -423,6 +439,14 @@ export function checkBuild(lines: Line[], byId: Map<string, BItem>): Check[] {
     const key = "cooler:" + cooler.id + ":" + cpu.id;
     if (!cpu.socket) {
       out.push({ key, status: "unknown", title: "Cooler fit not checked", detail: "The data has no socket for the CPU.", ids: [cooler.id, cpu.id] });
+    } else if (!cooler.coolerSockets.length && coolerBrandClash(cooler.name, cpu.socket.value)) {
+      out.push({
+        key,
+        status: "check",
+        title: "Cooler name is for the other CPU brand",
+        detail: "The cooler's name says " + coolerBrandClash(cooler.name, cpu.socket.value) + ". The CPU is " + cpu.socket.value + ". The data doesn't say whether it fits.",
+        ids: [cooler.id, cpu.id],
+      });
     } else if (!cooler.coolerSockets.length) {
       out.push({ key, status: "unknown", title: "Cooler fit not checked", detail: "The cooler's name doesn't list sockets, and the data has no other socket list for it.", ids: [cooler.id, cpu.id] });
     } else if (cooler.coolerSockets.includes(cpu.socket.value)) {
@@ -462,14 +486,22 @@ export function checkBuild(lines: Line[], byId: Map<string, BItem>): Check[] {
     }
   }
 
+  const gpu = one("gpu");
   if (psu) {
-    out.push({
-      key: "psu:" + psu.id,
-      status: "unknown",
-      title: "Power supply size not checked",
-      detail: (psu.watts ? "This supply is listed at " + psu.watts + "W. " : "The listing doesn't give a wattage. ") + "The data doesn't have power draw for the other parts, so there's nothing to compare it to.",
-      ids: [psu.id],
-    });
+    const key = "psu:" + psu.id;
+    if (!gpu) {
+      out.push({ key, status: "unknown", title: "Power supply size not checked", detail: "No graphics card picked, and the site's power table is for graphics cards.", ids: [psu.id] });
+    } else if (!psu.watts) {
+      out.push({ key, status: "unknown", title: "Power supply size not checked", detail: "The listing doesn't give a wattage.", ids: [psu.id, gpu.id] });
+    } else if (gpu.psuMin == null || gpu.psuComfortable == null) {
+      out.push({ key, status: "unknown", title: "Power supply size not checked", detail: "This graphics card isn't in the site's power table.", ids: [psu.id, gpu.id] });
+    } else if (psu.watts >= gpu.psuComfortable) {
+      out.push({ key, status: "ok", title: "Power supply is big enough", detail: psu.watts + "W. The site's power table says " + gpu.psuMin + "W at least and " + gpu.psuComfortable + "W to be comfortable for this card.", ids: [psu.id, gpu.id] });
+    } else if (psu.watts >= gpu.psuMin) {
+      out.push({ key, status: "ok", title: "Power supply meets the minimum", detail: psu.watts + "W. The site's power table says " + gpu.psuMin + "W at least and " + gpu.psuComfortable + "W to be comfortable for this card.", ids: [psu.id, gpu.id] });
+    } else {
+      out.push({ key, status: "check", title: "Power supply may be too small", detail: psu.watts + "W. The site's power table says " + gpu.psuMin + "W at least for this card.", ids: [psu.id, gpu.id] });
+    }
   }
 
   for (const [slot, combo] of covered) {

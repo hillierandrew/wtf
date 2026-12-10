@@ -50,6 +50,10 @@ function item(id: string, slot: SlotId, extra: Partial<BItem> = {}): BItem {
     coolerIncluded: false,
     coolerSockets: [],
     watts: null,
+    power: null,
+    gb: null,
+    psuMin: null,
+    psuComfortable: null,
     ...extra,
   };
 }
@@ -154,10 +158,20 @@ describe("checks use only facts on record", () => {
     assert.equal(status(checkBuild(L("b-am4", "c-atx"), all), "case:"), "unknown");
     assert.equal(status(checkBuild(L("b-am5", "c-plain"), all), "case:"), "unknown");
   });
-  it("power supply size is never claimed", () => {
-    const checks = checkBuild(L("cpu-am5", "p"), all);
-    assert.equal(status(checks, "psu:"), "unknown");
-    assert.ok(!checks.some((c) => c.status === "ok" && c.key.startsWith("psu")));
+  it("power supply size uses only the site's own table for the card", () => {
+    const card = item("g", "gpu", { psuMin: 650, psuComfortable: 750 });
+    const unknownCard = item("g0", "gpu");
+    const p550 = item("p550", "psu", { watts: 550 });
+    const p650 = item("p650", "psu", { watts: 650 });
+    const pNone = item("pn", "psu");
+    const m = map(card, unknownCard, p550, p650, pNone, psu);
+    assert.equal(status(checkBuild(L("p"), m), "psu:"), "unknown");
+    assert.equal(status(checkBuild(L("g", "p"), m), "psu:"), "ok");
+    assert.match(checkBuild(L("g", "p"), m).find((c) => c.key.startsWith("psu:"))!.title, /big enough/);
+    assert.match(checkBuild(L("g", "p650"), m).find((c) => c.key.startsWith("psu:"))!.title, /minimum/);
+    assert.equal(status(checkBuild(L("g", "p550"), m), "psu:"), "check");
+    assert.equal(status(checkBuild(L("g0", "p"), m), "psu:"), "unknown");
+    assert.equal(status(checkBuild(L("g", "pn"), m), "psu:"), "unknown");
   });
   it("labels keep acronyms", async () => {
     const { lowerLabel } = await import("./pc-build.ts");

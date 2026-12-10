@@ -1,7 +1,7 @@
 import cooling from "@/data/cooling.json";
 import keys from "@/data/keyboards-mice.json";
 import psus from "@/data/psus.json";
-import { PARTS, byId as partById } from "@/lib/catalog";
+import { PARTS, byId as partById, gpuTier, machineScore, psuForGpu, type Part } from "@/lib/catalog";
 import { STOCK, type StockItem } from "@/lib/stock";
 import {
   boardFormFromText,
@@ -51,6 +51,36 @@ function attr(value: string | null, source: Attr["source"]): Attr | null {
   return value ? { value, source } : null;
 }
 
+/** The site's own power supply table, for graphics cards it recognises by name. */
+function psuNeed(slot: string, name: string, combo: boolean): { psuMin: number | null; psuComfortable: number | null } {
+  if (slot !== "gpu" || combo) return { psuMin: null, psuComfortable: null };
+  const card: Part = { id: "", name, price: 0, was: null, cat: "gpu", brand: "", socket: null, ram: null, watt: null, form: null };
+  if (!gpuTier(card)) return { psuMin: null, psuComfortable: null };
+  const need = psuForGpu(card);
+  return { psuMin: need.min, psuComfortable: need.comfortable };
+}
+
+/**
+ * The site's own desktop score (catalog.ts machineScore, the same one the shelf's prebuilt desktops get), fed the
+ * build written out the way a desktop listing is: CPU, card, memory GB, SSD size, and Mini-ITX when the case is.
+ */
+export function siteBuildScore(parts: BItem[]): number {
+  const of = (slot: string) => parts.find((p) => p.slot === slot);
+  const cpu = of("cpu");
+  const gpu = of("gpu");
+  const mem = of("memory");
+  const ssd = of("storage");
+  const box = of("case");
+  const text = [
+    cpu ? cpuModel(cpu.name) : "",
+    gpu ? gpuModel(gpu.name, null).replace(/ \d+GB$/, "") : "",
+    mem?.gb ? mem.gb + "GB RAM" : "",
+    ssd?.gb ? (ssd.gb >= 1000 ? ssd.gb / 1000 + "TB" : ssd.gb + "GB") + " SSD" : "",
+    box && box.caseForms.length === 1 && box.caseForms[0] === "itx" ? "Mini-ITX" : "",
+  ].filter(Boolean).join(" ");
+  return machineScore(text);
+}
+
 function toItem(item: StockItem): BItem | null {
   const slot = slotOf(item.cat, item.kind, item.name);
   if (!slot) return null;
@@ -92,9 +122,12 @@ function toItem(item: StockItem): BItem | null {
     caseForms: slot === "case" ? formsFromText(name) : [],
     sodimm: slot === "memory" && (/SO-?DIMM/i.test(name) || item.kind.toLowerCase() === "laptop"),
     includes,
-    coolerIncluded: slot === "cpu" && /\bwith\s+cooler\b/i.test(name),
+    coolerIncluded: slot === "cpu" && /\bwith\s+cooler\b|\bWraith\b/i.test(name),
     coolerSockets: slot === "cooler" ? coolerSocketsFromText(name) : [],
     watts: slot === "psu" ? item.watts : null,
+    power: item.power,
+    gb: item.gb,
+    ...psuNeed(slot, name, includes.length > 0),
   };
 }
 
@@ -108,3 +141,7 @@ export const SHELF: ShelfItem[] = STOCK.flatMap((item) => {
 });
 
 export const SHELF_BY_ID = new Map<string, ShelfItem>(SHELF.map((item) => [item.id, item]));
+
+import { cpuModel, gpuModel, makeAiBuilds } from "@/lib/pc-easy";
+/** Every AI build, made from the shelf when the page loads, so prices always match. */
+export const AI_BUILDS = makeAiBuilds(SHELF, SHELF_BY_ID, siteBuildScore);

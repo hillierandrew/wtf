@@ -27,9 +27,11 @@ import {
   type Line,
   type SlotDef,
   type SlotId,
-  type Status,
 } from "@/lib/pc-build";
 import { SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
+import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
+import { AiBuilds, EasyFlow } from "@/components/pc-easy-ui";
+import { nextStep, recommend, STEPS, type Pick } from "@/lib/pc-easy";
 
 const SAVE_KEY = "drew-2222-build-v1";
 const PAGE = 40;
@@ -49,40 +51,6 @@ for (const item of SHELF) {
 }
 const NO_ITEMS: ShelfItem[] = [];
 const LIVE_SLOTS = SLOTS.filter((slot) => (SLOT_ITEMS.get(slot.id)?.length ?? 0) > 0);
-
-const STATUS_LABEL: Record<Status, string> = { conflict: "Conflict", check: "Double-check", ok: "Matches", unknown: "Not checked" };
-const STATUS_TONE: Record<Status, string> = {
-  conflict: "border-danger/50 bg-danger/10 text-danger",
-  check: "border-amber-500/60 bg-amber-500/15 text-fg",
-  ok: "border-ok/50 bg-ok/10 text-ok",
-  unknown: "border-line bg-subtle text-muted",
-};
-
-function priceLabel(item: ShelfItem) {
-  if (item.missingPrice) return "No price";
-  return (item.fromPrice ? "From " : "") + money(item.price);
-}
-
-function chips(item: ShelfItem): string[] {
-  const out: string[] = [];
-  const src = (s: "name" | "parts list") => (s === "name" ? "" : " (parts list)");
-  if (item.socket) out.push("Socket " + item.socket.value + src(item.socket.source));
-  if (item.ram) out.push(item.ram.value + src(item.ram.source));
-  if (item.boardForm) out.push(formLabel(item.boardForm.value) + src(item.boardForm.source));
-  if (item.sodimm) out.push("Laptop memory (SODIMM)");
-  if (item.slot === "case" && item.caseForms.length) out.push("Name lists " + item.caseForms.map(formLabel).join(", "));
-  if (item.coolerSockets.length) out.push("Name lists " + item.coolerSockets.join(", "));
-  if (item.slot === "psu" && item.watts) out.push(item.watts + "W");
-  if (item.slot === "storage" && item.gb) out.push(item.gb >= 1000 ? item.gb / 1000 + " TB" : item.gb + " GB");
-  if (item.slot === "memory" && item.gb) out.push(item.gb + " GB");
-  if (item.slot === "gpu" && item.vram) out.push(item.vram + " GB");
-  if (item.slot === "monitor" && item.res) out.push(item.res);
-  if (item.slot === "monitor" && item.hz) out.push(item.hz + " Hz");
-  if (item.includes.length) out.push("Includes " + item.includes.map((s) => lowerLabel(SLOT_BY_ID.get(s)?.label ?? s)).join(", "));
-  if (item.coolerIncluded) out.push("Name says it comes with a cooler");
-  if (item.open) out.push("Open box");
-  return out;
-}
 
 type Facet = { key: string; label: string; value: (item: ShelfItem) => string | null };
 
@@ -160,10 +128,6 @@ function compare(a: ShelfItem, b: ShelfItem, sort: SortId): number {
   return pa - pb || a.name.localeCompare(b.name);
 }
 
-function Badge({ status, children }: { status: Status; children?: React.ReactNode }) {
-  return <span className={"inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium " + STATUS_TONE[status]}>{children ?? STATUS_LABEL[status]}</span>;
-}
-
 function loadSaved(): Line[] {
   try {
     return sanitize(JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"), SHELF_BY_ID);
@@ -176,7 +140,7 @@ type Picker = { slot: SlotId; replace: string | null };
 
 export function PcBuilder({ onLock }: { onLock: () => void }) {
   const showCodes = useShowCodes();
-  const [tab, setTab] = useState<"build" | "products">("build");
+  const [tab, setTab] = useState<"easy" | "ai" | "build" | "products">("easy");
   const [lines, setLines] = useState<Line[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [picker, setPicker] = useState<Picker | null>(null);
@@ -210,6 +174,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
   const missing = useMemo(() => missingSlots(lines, SHELF_BY_ID), [lines]);
   const covered = useMemo(() => coveredBy(lines, SHELF_BY_ID), [lines]);
   const head = summaryHeadline(checks);
+  const next = useMemo(() => nextStep(lines, SHELF_BY_ID), [lines]);
 
   function pick(item: ShelfItem) {
     setLines((current) => (picker?.replace ? swapPart(current, picker.replace, item, SHELF_BY_ID) : addPart(current, item, SHELF_BY_ID)));
@@ -271,24 +236,33 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
           </p>
         </div>
         <h1 className="font-display mt-2 text-4xl font-medium leading-none">PC builder</h1>
-        <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with prices from the shelf and Canada Computers item codes. Search any slot by name, item code or ccId.</p>
-        <div className="mt-3 flex gap-1" role="tablist">
-          {(["build", "products"] as const).map((id) => (
+        <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with shelf prices and Canada Computers item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part.</p>
+        <div className="mt-3 flex gap-1 overflow-x-auto" role="tablist">
+          {(["easy", "ai", "build", "products"] as const).map((id) => (
             <button
               key={id}
               type="button"
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={"h-10 rounded-t-2xl px-4 text-sm " + (tab === id ? "border border-b-0 border-line bg-elevated font-medium" : "text-muted")}
+              data-tab={id}
+              className={"h-11 shrink-0 rounded-t-2xl px-4 text-sm " + (tab === id ? "border border-b-0 border-line bg-elevated font-medium" : "text-muted")}
             >
-              {id === "build" ? "Build" : "All products"}
+              {TAB_LABEL[id]}
             </button>
           ))}
         </div>
       </header>
 
-      {tab === "products" ? (
+      {tab === "easy" ? (
+        <div className="min-h-0 flex-1 overflow-y-auto" data-testid="easy-scroll">
+          <EasyFlow lines={lines} setLines={setLines} tools={{ copy, share }} onAi={() => setTab("ai")} onAdvanced={() => setTab("build")} />
+        </div>
+      ) : tab === "ai" ? (
+        <div className="min-h-0 flex-1 overflow-y-auto" data-testid="ai-scroll">
+          <AiBuilds lines={lines} setLines={setLines} onUse={() => setTab("easy")} onCustomize={() => setTab("build")} />
+        </div>
+      ) : tab === "products" ? (
         <div className="min-h-0 flex-1">
           <Prices
             onClose={() => setTab("build")}
@@ -301,6 +275,14 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
         <div className="min-h-0 flex-1 overflow-y-auto" data-testid="build-scroll">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-4 pb-28 lg:grid-cols-[minmax(0,1fr)_380px] lg:pb-8">
             <div className="min-w-0 space-y-6">
+              {next ? (
+                <div className="rounded-2xl border-2 border-accent bg-elevated p-3" data-testid="next-banner">
+                  <p className="text-sm text-muted">{8 - missing.filter((m) => STEPS.includes(m.slot)).length} of 8 main parts picked</p>
+                  <button type="button" onClick={() => setPicker({ slot: next, replace: null })} className="mt-2 min-h-12 w-full rounded-xl bg-accent px-4 text-base font-semibold text-accent-fg">
+                    Next: add {lowerLabel(SLOT_BY_ID.get(next)?.label ?? next)} →
+                  </button>
+                </div>
+              ) : null}
               {GROUPS.map((group) => {
                 const slots = LIVE_SLOTS.filter((slot) => slot.group === group.id);
                 if (!slots.length) return null;
@@ -314,10 +296,13 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                         const by = covered.get(slot.id);
                         const count = SLOT_ITEMS.get(slot.id)?.length ?? 0;
                         return (
-                          <li key={slot.id} data-slot={slot.id} className="rounded-2xl border border-line bg-elevated p-3">
+                          <li key={slot.id} data-slot={slot.id} data-next={slot.id === next ? "true" : undefined} className={"rounded-2xl border bg-elevated p-3 " + (slot.id === next ? "border-accent ring-2 ring-accent/40" : "border-line")}>
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
-                                <h3 className="text-base font-semibold">{slot.label}</h3>
+                                <h3 className="text-base font-semibold">
+                                  {slot.label}
+                                  {slot.id === next ? <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs text-accent-fg">Add this next</span> : null}
+                                </h3>
                                 <p className="text-xs text-muted">
                                   {count} on the shelf. {slot.hint}
                                 </p>
@@ -468,7 +453,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                     </div>
                   ) : null}
                   <p className="mt-3 text-xs text-muted">
-                    Checks use only what this site's data says: sockets, memory type and board size from product names and the site's parts list, and sockets or board sizes a cooler or case name lists. The data has no power draw, part dimensions, clearances, slot counts or BIOS details, so those are never checked. "Matches" covers that one fact, not the whole part.
+                    Checks use only what this site's data says: sockets, memory type and board size from product names and the site's parts list, and sockets or board sizes a cooler or case name lists. Power supply size uses the site's own power table for the graphics card (minimum and comfortable watts); a card not in that table isn't checked. The data has no part dimensions, clearances, slot counts or BIOS details, so those are never checked. "Matches" covers that one fact, not the whole part.
                   </p>
                 </div>
 
@@ -552,6 +537,8 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
     </div>
   );
 }
+
+const TAB_LABEL = { easy: "Easy", ai: "AI builds", build: "Advanced", products: "All products" } as const;
 
 function order(c: Check) {
   return c.status === "conflict" ? 3 : c.status === "check" ? 2 : c.status === "ok" ? 1 : 0;
@@ -638,6 +625,8 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
       .sort((a, b) => compare(a, b, sort));
   }, [items, query, brand, hideOpen, max, facets, chosen, hideConflicts, statusById, sort]);
 
+  const rec = useMemo(() => (STEPS.includes(picker.slot) ? recommend(picker.slot, base, SHELF, SHELF_BY_ID) : null), [picker.slot, base]);
+  const recLabel = useMemo(() => new Map<string, Pick["label"]>((rec?.picks ?? []).map((p) => [p.item.id, p.label])), [rec]);
   const shown = matches.slice(0, limit);
   const pickedIds = new Set(lines.map((line) => line.id));
 
@@ -715,6 +704,26 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
               </div>
             </div>
           ))}
+          {rec && rec.picks.length && !query ? (
+            <div className="mb-3 rounded-2xl border-2 border-accent bg-elevated p-3" data-testid="picker-recs">
+              <p className="text-sm font-semibold">⭐ Recommended for your build</p>
+              <ul className="mt-2 space-y-2">
+                {rec.picks.map((p) => (
+                  <li key={p.item.id} className="flex items-center gap-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold text-accent">{p.label}</p>
+                      <p className="text-sm leading-snug">{p.item.name}</p>
+                      <CodeLabel code={p.item.itemCode} className="block text-xs text-muted" />
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold tabular-nums">{money(p.item.price)}</span>
+                    <button type="button" onClick={() => onPick(SHELF_BY_ID.get(p.item.id)!)} className="h-10 shrink-0 rounded-full bg-accent px-4 text-sm font-medium text-accent-fg" data-testid="rec-add">
+                      {picker.replace ? "Swap in" : "Add"}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <p className="mt-1 text-sm text-muted" data-testid="picker-count">
             {matches.length} of {items.length}
           </p>
@@ -725,6 +734,11 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
               const isCurrent = item.id === picker.replace;
               return (
                 <li key={item.id} data-item={item.id} className="rounded-2xl border border-line bg-elevated p-3">
+                  {recLabel.get(item.id) ? (
+                    <div className="mb-1 text-xs font-semibold" data-testid="rec-badge">
+                      <span className="rounded-full bg-accent px-2 py-0.5 text-accent-fg">{recLabel.get(item.id) === "Best match" ? "⭐ Best match" : "Recommended: " + recLabel.get(item.id)}</span>
+                    </div>
+                  ) : null}
                   <p className="text-base font-medium leading-snug">{item.name}</p>
                   <CodeLabel code={item.itemCode} className="mt-1 block text-sm text-muted" />
                   <div className="mt-2 flex flex-wrap gap-1">
