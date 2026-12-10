@@ -1,3 +1,4 @@
+import { Prices } from "@/components/prices";
 import { useMemo, useState } from "react";
 import laptopsRaw from "@/data/laptops.json";
 import { PARTS, isJunk, money, type Part } from "@/lib/catalog";
@@ -150,6 +151,7 @@ function bring(pick: Pick) {
 }
 
 export function Zero({ onLock }: { onLock: () => void }) {
+  const [searching, setSearching] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
   const [shape, setShape] = useState<Shape | null>(null);
   const [index, setIndex] = useState(0);
@@ -189,6 +191,14 @@ export function Zero({ onLock }: { onLock: () => void }) {
     }
   }
 
+  if (searching) {
+    return (
+      <div className="h-dvh bg-bg text-fg">
+        <Prices onClose={() => setSearching(false)} title="Search" blurb="Search any product by name, item code or ccId." placeholder="Name, item code or ccId" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-dvh bg-bg text-fg">
       <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
@@ -197,9 +207,14 @@ export function Zero({ onLock }: { onLock: () => void }) {
             <p className="text-sm font-medium tracking-[0.22em] text-faint">0000</p>
             <h1 className="font-display text-4xl leading-none">Your first computer</h1>
           </div>
-          <button type="button" onClick={onLock} className="press h-12 shrink-0 rounded-full border border-line bg-elevated px-4 text-base">
-            Lock
-          </button>
+          <span className="flex shrink-0 gap-2">
+            <button type="button" onClick={() => setSearching(true)} className="press h-12 rounded-full border border-line bg-elevated px-4 text-base">
+              Search
+            </button>
+            <button type="button" onClick={onLock} className="press h-12 rounded-full border border-line bg-elevated px-4 text-base">
+              Lock
+            </button>
+          </span>
         </header>
         <p className="mt-3 text-lg leading-snug text-muted">You do not build anything. You buy one computer that is already finished.</p>
 

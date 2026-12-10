@@ -1,5 +1,5 @@
 import { codeBlob } from "@/lib/codes";
-import { ItemCode } from "@/components/item-code";
+import { CodeLabel, ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, Cpu, Gamepad2, Heart, LayoutGrid, Lock, Search, Zap } from "lucide-react";
 import { CAT_LABEL, CATS, PARTS, byId, dealFrom, fitWhy, isJunk, laptopBits, machineScore, money, reconcile, shortName, spendOf, suggest, type Build, type Category, type Part } from "@/lib/catalog";
@@ -253,7 +253,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                 <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium shadow-sm">{open.kind}</span>
                 {open.open ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Open box</span> : null}
                 <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">{groupMeta(open.group)?.title}</span>
-                {open.itemCode ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Item code: {open.itemCode}</span> : null}
+                <CodeLabel code={open.itemCode} className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm" />
               </div>
               {open.group === "laptops" || open.group === "desktops" ? <PhoneMarks item={open} /> : null}
               <button
@@ -405,7 +405,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                           {item.kind}
                           {item.open ? " · Open box" : ""}
                         </span>
-                        {item.itemCode ? <span className="mt-0.5 block text-[12px] text-[#8e8e93]">Item code: {item.itemCode}</span> : null}
+                        <CodeLabel code={item.itemCode} className="mt-0.5 block text-[12px] text-[#8e8e93]" />
                         <span className="mt-1 flex flex-wrap gap-1">
                           {(item.group === "laptops" ? laptopFace(item.name, "", item.kind) : []).slice(0, 6).map((tag) => {
                             const paint = tagPaint(tag);

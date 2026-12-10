@@ -1,3 +1,4 @@
+import { CodeLabel, useShowCodes } from "@/components/item-code";
 import { useMemo, useState } from "react";
 import { rankFrom } from "@/lib/catalog";
 import { compareStock, stockFacts, stockSummary, sortsFor, STOCK, type PriceSort, type StockItem } from "@/lib/stock";
@@ -9,7 +10,8 @@ function moneyLabelSafe(item: StockItem) {
 const SUMMARY = stockSummary();
 const CATS = SUMMARY.cats;
 
-export function Prices({ onClose }: { onClose: () => void }) {
+export function Prices({ onClose, title = "Prices", blurb = "One search for the whole shelf. Power is speed. Deal is the price. They are not the same number.", placeholder = "RTX 4070, 2TB NVMe, DDR5 6000, 7200RPM" }: { onClose: () => void; title?: string; blurb?: string; placeholder?: string }) {
+  const showCodes = useShowCodes();
   const [picked, setPicked] = useState<string[]>(CATS.map((cat) => cat.id));
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<PriceSort>("price-asc");
@@ -70,8 +72,8 @@ export function Prices({ onClose }: { onClose: () => void }) {
           </button>
           <p className="text-sm text-muted">{picked.length} categories · {matches.length} matches</p>
         </div>
-        <h1 className="font-display mt-2 text-4xl font-medium leading-none">Prices</h1>
-        <p className="mt-2 text-sm text-muted">One search for the whole shelf. Power is speed. Deal is the price. They are not the same number.</p>
+        <h1 className="font-display mt-2 text-4xl font-medium leading-none">{title}</h1>
+        <p className="mt-2 text-sm text-muted">{blurb}</p>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         <div className="flex flex-col gap-2">
@@ -81,7 +83,7 @@ export function Prices({ onClose }: { onClose: () => void }) {
               setQuery(event.target.value);
               setLimit(40);
             }}
-            placeholder="RTX 4070, 2TB NVMe, DDR5 6000, 7200RPM"
+            placeholder={placeholder}
             className="h-12 w-full rounded-2xl border border-line bg-elevated px-3 text-base outline-none"
           />
           <div className="grid grid-cols-2 gap-2">
@@ -218,7 +220,7 @@ export function Prices({ onClose }: { onClose: () => void }) {
             <p className="mt-1 text-sm text-muted">{current.powerNote}</p>
             <p className="mt-2 text-sm">{current.deal.say}</p>
             <dl className="mt-3 space-y-1 text-sm">
-              {stockFacts(current).map((row) => (
+              {stockFacts(current).filter((row) => showCodes || row.label !== "Item code").map((row) => (
                 <div key={row.label} className="flex justify-between gap-3">
                   <dt className="text-muted">{row.label}</dt>
                   <dd className="text-right">{row.value}</dd>
@@ -256,7 +258,7 @@ export function Prices({ onClose }: { onClose: () => void }) {
                         {item.name}
                       </button>
                       {item.stale ? <span className="ml-2 text-xs text-red-700">Stale</span> : null}
-                      {item.itemCode ? <span className="block text-xs text-muted">Item code: {item.itemCode}</span> : null}
+                      <CodeLabel code={item.itemCode} className="block text-xs text-muted" />
                     </td>
                     <td className="px-3 py-2">{item.title}</td>
                     <td className="px-3 py-2 tabular-nums">{moneyLabelSafe(item)}</td>
@@ -276,7 +278,7 @@ export function Prices({ onClose }: { onClose: () => void }) {
                 <button type="button" onClick={() => setOpenId(item.id)} className="w-full rounded-2xl border border-line bg-elevated px-4 py-3 text-left">
                   <span className="text-xs text-muted">{item.title}{item.open ? " · Open box" : ""}{item.stale ? " · Stale price" : ""}</span>
                   <span className="mt-1 block text-lg font-medium leading-snug">{item.name}</span>
-                  {item.itemCode ? <span className="mt-1 block text-xs text-muted">Item code: {item.itemCode}</span> : null}
+                  <CodeLabel code={item.itemCode} className="mt-1 block text-xs text-muted" />
                   <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
                     <span className="font-semibold">{moneyLabelSafe(item)}</span>
                     {item.unitAmount != null ? <span>{moneyLabel(item.unitAmount)} {item.unitLabel}</span> : null}

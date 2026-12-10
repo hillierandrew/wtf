@@ -1,3 +1,4 @@
+import { CodeLabel } from "@/components/item-code";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { CopyList, listText } from "@/components/copy-list";
@@ -56,7 +57,7 @@ export function ThreeSearch({ rows, who, lineFor }: { rows: Scored[]; who: strin
         <article key={pick.item.id} className="rounded-3xl border border-line bg-elevated p-4">
           <p className="text-xs font-semibold uppercase tracking-wide">{pick.kind}</p>
           <h3 className="mt-2 text-base font-medium leading-snug">{pick.item.name}</h3>
-          {(pick.item.itemCode ?? itemCodeFor(pick.item.name)) ? <p className="mt-1 text-sm text-muted">Item code: {pick.item.itemCode ?? itemCodeFor(pick.item.name)}</p> : null}
+          <CodeLabel code={pick.item.itemCode ?? itemCodeFor(pick.item.name)} className="mt-1 block text-sm text-muted" />
           <p className="mt-2 text-2xl font-semibold">{money(pick.item.price)}</p>
           <p className="text-sm text-muted">Pay this once. Not monthly.</p>
           <RuleLine how={pick.kind} who={who} budget={money(pick.item.price)} score={String(Math.round(pick.item.score))} />

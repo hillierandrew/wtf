@@ -1,3 +1,4 @@
+import { CodeLabel } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, Search } from "lucide-react";
 import { FEEL_LABEL, KEYS, LAYOUT_LABEL, LIGHT_LABEL, money, type Feel, type FnRow, type KeyItem, type Layout, type Light, type Numpad, type Shelf } from "@/lib/keyboard";
@@ -456,7 +457,7 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
                     <span key={tag.label} className={`text-[13px] font-semibold ${tag.className}`}>{tag.label}</span>
                   ))}
                 </span>
-                {item.itemCode ? <span className="mt-1 block text-[12px] text-[#555]">Item code: {item.itemCode}</span> : null}
+                <CodeLabel code={item.itemCode} className="mt-1 block text-[12px] text-[#555]" />
                 <span className="mt-2 block text-[14px] leading-snug text-[#333]">{open ? story(item) : "More detail"}</span>
                 {open ? <span className="mt-2 block text-[14px] leading-snug text-[#161616]">{item.sound || "That is the whole note on this one."}</span> : null}
               </button>

@@ -1,3 +1,4 @@
+import { Prices } from "@/components/prices";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   PARTS,
@@ -250,6 +251,7 @@ function planOf(job: Job, res: GameRes, cad: CadKind, video: VideoKind) {
 }
 
 export function Fit({ onLock }: { onLock: () => void }) {
+  const [searching, setSearching] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
   const [res, setRes] = useState<GameRes | null>(null);
   const [cad, setCad] = useState<CadKind | null>(null);
@@ -297,6 +299,14 @@ export function Fit({ onLock }: { onLock: () => void }) {
     }
   }
 
+  if (searching) {
+    return (
+      <div className="h-dvh bg-bg text-fg">
+        <Prices onClose={() => setSearching(false)} title="Search" blurb="Search any product by name, item code or ccId." placeholder="Name, item code or ccId" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-dvh bg-bg text-fg">
       <div className="mx-auto w-full max-w-lg px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
@@ -305,9 +315,14 @@ export function Fit({ onLock }: { onLock: () => void }) {
             <p className="text-sm font-medium tracking-[0.22em] text-faint">2000</p>
             <h1 className="font-display text-4xl leading-none">What is it for?</h1>
           </div>
-          <button type="button" onClick={onLock} className="press h-12 shrink-0 rounded-full border border-line bg-elevated px-4 text-base">
-            Lock
-          </button>
+          <span className="flex shrink-0 gap-2">
+            <button type="button" onClick={() => setSearching(true)} className="press h-12 rounded-full border border-line bg-elevated px-4 text-base">
+              Search
+            </button>
+            <button type="button" onClick={onLock} className="press h-12 rounded-full border border-line bg-elevated px-4 text-base">
+              Lock
+            </button>
+          </span>
         </header>
         <p className="mt-3 text-lg leading-snug text-muted">Tap one. It opens into the parts, and into a finished computer when that is the better buy.</p>
 

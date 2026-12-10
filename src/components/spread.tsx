@@ -1,3 +1,5 @@
+import { codeBlob } from "@/lib/codes";
+import { CodeLabel } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { Lock } from "lucide-react";
 import rawLaptops from "@/data/laptops.json";
@@ -106,8 +108,9 @@ function Floor({ onLock }: { onLock: () => void }) {
         order,
       );
     }
+    const q = seek.trim().toLowerCase();
     return byMoney(
-      PARTS.filter((part) => part.cat === shelf && !isJunk(part, false) && part.price > 0 && part.price <= budget).map((part) => ({
+      PARTS.filter((part) => part.cat === shelf && !isJunk(part, false) && part.price > 0 && part.price <= budget && (!q || `${part.brand} ${part.name} ${codeBlob(part.name)}`.toLowerCase().includes(q))).map((part) => ({
         id: part.id,
         name: part.name,
         brand: part.brand,
@@ -200,9 +203,7 @@ function Floor({ onLock }: { onLock: () => void }) {
         </button>
         {shelfOpen ? (
           <>
-        {shelf === "laptop" ? (
-          <input value={seek} onChange={(event) => { setSeek(event.target.value); setMore(12); }} placeholder="OLED, 16 inch, 32GB, school, 2025" className="mt-3 h-12 w-full rounded-2xl border border-[#161616] bg-white px-3 text-base outline-none" />
-        ) : null}
+        <input value={seek} onChange={(event) => { setSeek(event.target.value); setMore(12); }} placeholder={shelf === "laptop" ? "OLED, 16 inch, 32GB, school, 2025" : "Search this shelf by name, item code or ccId"} className="mt-3 h-12 w-full rounded-2xl border border-[#161616] bg-white px-3 text-base outline-none" />
         <label className="mt-3 flex h-12 items-center gap-3 rounded-2xl border border-[#161616] bg-white px-3">
           <span className="shrink-0 text-sm font-semibold">Sort</span>
           <select value={order} onChange={(event) => { setOrder(event.target.value as Order); setMore(12); }} className="h-full w-full bg-white text-base outline-none">
@@ -427,7 +428,7 @@ function KeyScript({ onAll }: { onAll: () => void }) {
           {job.item ? (
             <>
               <p className="mt-2 text-sm leading-snug text-[#333]">{job.item.name}</p>
-              {job.item.itemCode ? <p className="mt-1 text-xs text-[#333]">Item code: {job.item.itemCode}</p> : null}
+              <CodeLabel code={job.item.itemCode} className="mt-1 block text-xs text-[#333]" />
               <p className="mt-1 text-sm font-semibold">{FEEL_LABEL[job.item.feel]}{job.item.estimated ? ` · about ${job.item.estimated} dB` : ""} · {money(job.item.price)}</p>
               <AddButton line={keyBag(job.item, `6666 keyboard. ${job.title}. ${job.item.feel}. ${job.item.estimated ? `${job.item.estimated} dB.` : ""}`)} className="mt-3 h-12 w-full rounded-full bg-[#161616] text-base font-semibold text-white" />
             </>
@@ -444,7 +445,7 @@ function KeyScript({ onAll }: { onAll: () => void }) {
             <li key={item.id} className="flex items-start justify-between gap-3 border-t border-[#eee] pt-2">
               <div className="min-w-0">
                 <p className="text-sm font-medium leading-snug">{item.name}</p>
-                {item.itemCode ? <p className="text-xs text-[#333]">Item code: {item.itemCode}</p> : null}
+                <CodeLabel code={item.itemCode} className="block text-xs text-[#333]" />
                 <p className="text-xs text-[#333]">{FEEL_LABEL[item.feel]}{item.estimated ? ` · about ${item.estimated} dB` : ""}</p>
                 <AddButton line={keyBag(item, `6666 switch. ${item.feel}. ${item.estimated ? `${item.estimated} dB.` : ""}`)} className="mt-2 h-10 rounded-full border border-[#161616] px-3 text-sm" />
               </div>
