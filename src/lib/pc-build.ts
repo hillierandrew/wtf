@@ -365,6 +365,8 @@ export function coveredBy(lines: Line[], byId: Map<string, BItem>): Map<SlotId, 
     for (const slot of item.includes) if (!out.has(slot)) out.set(slot, item);
     if (item.coolerIncluded && !out.has("cooler")) out.set("cooler", item);
   }
+  const loop = loopCoolsCpu(lines, byId);
+  if (loop && !out.has("cooler")) out.set("cooler", loop);
   return out;
 }
 
@@ -512,10 +514,12 @@ export function checkBuild(lines: Line[], byId: Map<string, BItem>): Check[] {
       key: "double:" + slot + ":" + combo.id,
       status: "check",
       title: "You may be buying a " + label + " twice",
-      detail: (combo.coolerIncluded && slot === "cooler" ? shortName(combo) + " says it comes with a cooler." : shortName(combo) + " already includes a " + label + ".") + " You also picked " + extra.map(shortName).join(", ") + ".",
+      detail: (combo.coolerIncluded && slot === "cooler" ? shortName(combo) + " says it comes with a cooler." : loopRole(combo) === "cpu-block" && slot === "cooler" ? "Your custom loop (" + shortName(combo) + ") already cools the CPU." : shortName(combo) + " already includes a " + label + ".") + " You also picked " + extra.map(shortName).join(", ") + ".",
       ids: [combo.id, ...extra.map((item) => item.id)],
     });
   }
+
+  out.push(...loopChecks(lines, byId, cpu, gpu, box));
 
   if (desktop) {
     const parts = lines.map((line) => byId.get(line.id)).filter((item): item is BItem => Boolean(item && CORE.includes(item.slot)));
@@ -634,4 +638,232 @@ export function buildText(lines: Line[], byId: Map<string, BItem>): string {
   rows.push("Total: " + money(t.total) + (t.unpriced ? " (" + t.unpriced + " part(s) with no price not included)" : "") + (t.fromPrices ? " (includes " + t.fromPrices + " \"from\" price(s))" : ""));
   rows.push("Share code: " + encodeBuild(lines));
   return rows.join("\n");
+}
+
+
+// ---------- Custom loops ----------
+// Loop parts live on the cooling shelf ("Cooling parts" slot). Their role, tube size, radiator size and fan count are
+// read from the product name only. When a name doesn't say, the check says the fit isn't in the data.
+
+export type LoopRole = "kit" | "cpu-block" | "gpu-block" | "block" | "pump-res" | "pump" | "reservoir" | "radiator" | "fitting" | "tubing" | "coolant" | "distro" | "accessory";
+
+export function loopRole(item: { slot: SlotId; name: string }): LoopRole | null {
+  if (item.slot !== "cooling-parts") return null;
+  const n = item.name.toUpperCase();
+  if (/\bKIT\b/.test(n) && /WATER COOLING|CUSTOM COOLING/.test(n)) return "kit";
+  if (/COOLANT/.test(n)) return "coolant";
+  if (/DISTRO|DIVERSION PLATE|DISTRIBUTION PLATE/.test(n)) return "distro";
+  if (/\bGPU\b/.test(n) && /WATER ?BLOCK|WATERBLOCK/.test(n)) return "gpu-block";
+  if (/\bCPU\b/.test(n) && /BLOCK/.test(n)) return "cpu-block";
+  if (/WATER ?BLOCK|WATERBLOCK/.test(n)) return "block";
+  if ((/\bPUMP\b|\bDDC\b|\bD5\b/.test(n) && /RESERVOIR|\bRES\b/.test(n)) || /PUMP RESERVOIR|RESERVOIR COMBO/.test(n)) return "pump-res";
+  if (/RESERVOIR/.test(n)) return "reservoir";
+  if (/\bPUMP\b/.test(n)) return "pump";
+  if (/RADIATOR|COOLSTREAM/.test(n) && !/BRACKET|\bAIO\b|CPU COOLER/.test(n)) return "radiator";
+  if (/FITTING|COUPLER|ADAPTER|ELBOW|COMPRESSION/.test(n)) return "fitting";
+  if (/\bTUB(E|ING)\b|\bPIPE\b/.test(n)) return "tubing";
+  return "accessory";
+}
+
+export const LOOP_WORDS: Record<LoopRole, string> = {
+  kit: "loop kit",
+  "cpu-block": "CPU water block",
+  "gpu-block": "GPU water block",
+  block: "water block",
+  "pump-res": "pump and reservoir",
+  pump: "pump",
+  reservoir: "reservoir",
+  radiator: "radiator",
+  fitting: "fittings",
+  tubing: "tubing",
+  coolant: "coolant",
+  distro: "distro plate",
+  accessory: "loop accessory",
+};
+
+export type TubeSpec = { type: "soft" | "hard" | null; id: number | null; od: number | null };
+
+/** Tube or fitting size from the name: soft or hard, inner and outer size in mm. */
+export function tubeSpec(name: string): TubeSpec | null {
+  const n = name.toUpperCase();
+  const type = /FLEX|PVC|SOFT ?TUBE|SOFTLINE/.test(n) ? "soft" : /RIGID|PETG|HARDLINE|HARD ?TUBE|\(HARD\)|ACRYLIC/.test(n) ? "hard" : null;
+  let id: number | null = null;
+  let od: number | null = null;
+  let m = n.match(/(\d{1,2})\s?MM\s?ID\s?[X/]\s?(\d{1,2})\s?MM\s?OD/);
+  if (m) {
+    id = Number(m[1]);
+    od = Number(m[2]);
+  } else if ((m = n.match(/\b(\d{1,2})\s?MM\s?X\s?(\d{1,2})\s?MM\b/))) {
+    id = Number(m[1]);
+    od = Number(m[2]);
+  } else if ((m = n.match(/\b(\d{1,2})\s?MM\s?OD\b/))) {
+    od = Number(m[1]);
+  } else if (type === "hard" && (m = n.match(/\b(12|14|16)\s?MM\b/))) {
+    od = Number(m[1]);
+  }
+  if (!type && od == null) return null;
+  return { type, id, od };
+}
+
+/** How many fittings one listing holds ("4-pack" is 4). */
+export function fittingCount(name: string): number {
+  const m = name.match(/(\d)\s?-?\s?pack/i);
+  return m ? Number(m[1]) : 1;
+}
+
+/** Tube length from the name ("3 Meters", "1x 500mm", "1000mm"), times the pack count. Null when the name doesn't say. */
+export function tubeLengthMm(name: string): number | null {
+  const n = name.toUpperCase();
+  const m = n.match(/\b(\d+(?:\.\d+)?)\s?METERS?\b/);
+  const mm = n.match(/\b(\d{3,4})\s?MM\b/);
+  const one = m ? Number(m[1]) * 1000 : mm ? Number(mm[1]) : null;
+  return one ? one * fittingCount(name) : null;
+}
+
+/** This store's rule for a full loop: at least 2 metres of tubing, read from the listing lengths. */
+export const LOOP_TUBE_MM = 2000;
+
+/** Radiator size and its fan spots from the name, like "360mm x 30mm ... 120mm x 3" or "(2x120mm radiator". */
+export function radiatorSpec(name: string): { mm: number | null; fans: number | null; fanMm: number | null } {
+  const n = name.toUpperCase();
+  const size = n.match(/\b(120|140|240|280|360|420|480)\s?MM\b/) ?? n.match(/\b(?:XR\d|XE|PE|SE)\s(120|140|240|280|360|420|480)\b/);
+  const a = n.match(/\b(120|140)\s?MM\s?X\s?(\d)\b/);
+  const b = n.match(/\b(\d)\s?X\s?(120|140)\s?MM/);
+  const fans = a ? Number(a[2]) : b ? Number(b[1]) : null;
+  const fanMm = a ? Number(a[1]) : b ? Number(b[2]) : null;
+  return { mm: size ? Number(size[1]) : null, fans, fanMm };
+}
+
+/** A case fan's size, and whether the listing is a single fan (packs and kits don't say how many). */
+export function fanSpec(name: string): { mm: number | null; single: boolean } {
+  const n = name.toUpperCase();
+  const m = n.match(/\b(120|140)\s?MM\b/);
+  const pack = /PACK|\bKIT\b|\b\d\s?X\b|\bX\s?\d\b|TRIPLE|DUAL|\bTWO\b|\bTHREE\b|\d\s?-?IN\s?-?1|\bSET\b|\bFANS\b/.test(n);
+  return { mm: m ? Number(m[1]) : null, single: !pack };
+}
+
+const PUMPED: LoopRole[] = ["pump-res"];
+
+/** True when the picked loop parts include a CPU block, a pump with a reservoir, and a radiator. */
+export function loopCoolsCpu(lines: Line[], byId: Map<string, BItem>): BItem | null {
+  const items = lines.map((l) => byId.get(l.id)).filter((i): i is BItem => Boolean(i));
+  const roles = new Set(items.map((i) => loopRole(i)));
+  const block = items.find((i) => loopRole(i) === "cpu-block");
+  const pump = PUMPED.some((r) => roles.has(r)) || (roles.has("pump") && roles.has("reservoir"));
+  return block && pump && roles.has("radiator") ? block : null;
+}
+
+function loopChecks(lines: Line[], byId: Map<string, BItem>, cpu: BItem | undefined, gpu: BItem | undefined, box: BItem | undefined): Check[] {
+  const out: Check[] = [];
+  const picked = lines.map((l) => ({ item: byId.get(l.id)!, qty: l.qty })).filter((p) => p.item);
+  const loop = picked.filter((p) => {
+    const r = loopRole(p.item);
+    return r && r !== "accessory" && r !== "kit";
+  });
+  if (!loop.length) return out;
+  const of = (role: LoopRole) => loop.filter((p) => loopRole(p.item) === role);
+  const ids = loop.map((p) => p.item.id);
+  const hasPump = of("pump-res").length > 0 || (of("pump").length > 0 && of("reservoir").length > 0);
+  const missing: string[] = [];
+  if (!of("cpu-block").length && !of("gpu-block").length && !of("block").length) missing.push("a water block");
+  if (!hasPump) missing.push("a pump with a reservoir");
+  if (!of("radiator").length) missing.push("a radiator");
+  if (!of("fitting").length) missing.push("fittings");
+  if (!of("tubing").length) missing.push("tubing");
+  if (!of("coolant").length) missing.push("coolant");
+  out.push(
+    missing.length
+      ? { key: "loop:parts", status: "check", title: "Custom loop is missing parts", detail: "The loop parts picked have no " + missing.join(", ") + " (read from the product names).", ids }
+      : { key: "loop:parts", status: "ok", title: "Custom loop has every part type", detail: "Water block, pump and reservoir, radiator, fittings, tubing and coolant, read from the product names.", ids },
+  );
+
+  const block = of("cpu-block")[0]?.item;
+  if (block && cpu) {
+    const key = "loop-block:" + block.id + ":" + cpu.id;
+    const sockets = coolerSocketsFromText(block.name);
+    const clash = cpu.socket ? coolerBrandClash(block.name, cpu.socket.value) : null;
+    if (!cpu.socket) out.push({ key, status: "unknown", title: "Water block fit not checked", detail: "The data has no socket for the CPU.", ids: [block.id, cpu.id] });
+    else if (sockets.includes(cpu.socket.value)) out.push({ key, status: "ok", title: "Water block name lists the CPU socket", detail: "The block's name mentions " + cpu.socket.value + ".", ids: [block.id, cpu.id] });
+    else if (sockets.length) out.push({ key, status: "check", title: "Water block name doesn't list the CPU socket", detail: "The block's name mentions " + sockets.join(", ") + ". The CPU is " + cpu.socket.value + ".", ids: [block.id, cpu.id] });
+    else if (clash) out.push({ key, status: "check", title: "Water block name is for the other CPU brand", detail: "The block's name says " + clash + ". The CPU is " + cpu.socket.value + ".", ids: [block.id, cpu.id] });
+    else out.push({ key, status: "unknown", title: "Water block fit not checked", detail: "The block's name doesn't list sockets" + (/\bAMD\b/i.test(block.name) ? " (it says AMD)" : /\bINTEL\b/i.test(block.name) ? " (it says Intel)" : "") + ".", ids: [block.id, cpu.id] });
+  }
+
+  const tubes = of("tubing").map((p) => ({ p, s: tubeSpec(p.item.name) }));
+  const fits = of("fitting").map((p) => ({ p, s: tubeSpec(p.item.name) }));
+  if (tubes.length && fits.length) {
+    const key = "loop-tube";
+    const tid = [...tubes, ...fits].map((t) => t.p.item.id);
+    let bad: string | null = null;
+    let known = true;
+    for (const t of tubes) {
+      for (const f of fits) {
+        if (!t.s || !f.s || t.s.od == null || f.s.od == null) {
+          known = false;
+          continue;
+        }
+        if ((t.s.type && f.s.type && t.s.type !== f.s.type) || t.s.od !== f.s.od || (t.s.id != null && f.s.id != null && t.s.id !== f.s.id)) bad = shortName(t.p.item) + " and " + shortName(f.p.item);
+      }
+    }
+    const say = (s: TubeSpec | null) => (s ? [s.type ?? "", s.id ? s.id + "mm ID" : "", s.od ? s.od + "mm OD" : ""].filter(Boolean).join(" ") : "no size");
+    if (bad) out.push({ key, status: "check", title: "Fittings and tubing sizes don't match", detail: "By name: " + bad + " give different sizes.", ids: tid });
+    else if (known) out.push({ key, status: "ok", title: "Fittings and tubing sizes match", detail: "Tubing " + say(tubes[0].s) + ", fittings " + say(fits[0].s) + ", read from the names.", ids: tid });
+    else out.push({ key, status: "unknown", title: "Fitting and tube sizes not checked", detail: "A tube or fitting name doesn't give its size.", ids: tid });
+  }
+
+  if (tubes.length) {
+    const lens = tubes.map((t) => ({ t, len: tubeLengthMm(t.p.item.name) }));
+    const total = lens.reduce((n, x) => n + (x.len ?? 0) * x.t.p.qty, 0);
+    const tid = tubes.map((t) => t.p.item.id);
+    if (lens.some((x) => x.len == null)) out.push({ key: "loop-length", status: "unknown", title: "Tubing length not checked", detail: "A tubing name doesn't give its length.", ids: tid });
+    else if (total >= LOOP_TUBE_MM) out.push({ key: "loop-length", status: "ok", title: "Enough tubing", detail: total / 1000 + " m of tubing by the listing lengths. This store's rule for a loop is at least " + LOOP_TUBE_MM / 1000 + " m.", ids: tid });
+    else out.push({ key: "loop-length", status: "check", title: "May be short on tubing", detail: total / 1000 + " m of tubing by the listing lengths. This store's rule for a loop is at least " + LOOP_TUBE_MM / 1000 + " m.", ids: tid });
+  }
+
+  const ported = loop.filter((p) => ["cpu-block", "gpu-block", "block", "pump-res", "pump", "reservoir", "radiator"].includes(loopRole(p.item)!));
+  const ports = ported.reduce((n, p) => n + 2 * p.qty, 0);
+  const fittingsHave = of("fitting").reduce((n, p) => n + p.qty * fittingCount(p.item.name), 0);
+  if (ports && fittingsHave) {
+    out.push(
+      fittingsHave >= ports
+        ? { key: "loop-ports", status: "ok", title: "Enough fittings for the loop", detail: fittingsHave + " fittings for " + ports + " ports, counting two per block, pump and reservoir, and radiator.", ids }
+        : { key: "loop-ports", status: "check", title: "May be short on fittings", detail: fittingsHave + " fittings for " + ports + " ports, counting two per block, pump and reservoir, and radiator.", ids },
+    );
+  }
+
+  for (const r of of("radiator")) {
+    const spec = radiatorSpec(r.item.name);
+    const key = "loop-fans:" + r.item.id;
+    if (!spec.fans || !spec.fanMm) {
+      out.push({ key, status: "unknown", title: "Radiator fans not checked", detail: "The radiator's name doesn't say how many fans it takes.", ids: [r.item.id] });
+      continue;
+    }
+    const fans = picked.filter((p) => p.item.slot === "fans" && fanSpec(p.item.name).mm === spec.fanMm && fanSpec(p.item.name).single);
+    const count = fans.reduce((n, p) => n + p.qty, 0);
+    const need = spec.fans * r.qty;
+    out.push(
+      count >= need
+        ? { key, status: "ok", title: "Radiator fans match", detail: "The radiator's name says " + spec.fans + " x " + spec.fanMm + "mm. The build has " + count + " single " + spec.fanMm + "mm fans.", ids: [r.item.id, ...fans.map((p) => p.item.id)] }
+        : { key, status: "check", title: "Radiator needs fans", detail: "The radiator's name says " + spec.fans + " x " + spec.fanMm + "mm. The build has " + count + " single " + spec.fanMm + "mm fans.", ids: [r.item.id, ...fans.map((p) => p.item.id)] },
+    );
+    if (box) {
+      const caseRad = box.name.toUpperCase().match(/\b(\d{3})\s?MM\s?(?:RADIATOR|RAD)\b/);
+      const fitsCase = caseRad && spec.mm && Number(caseRad[1]) >= spec.mm;
+      out.push(
+        fitsCase
+          ? { key: "loop-case:" + r.item.id, status: "ok", title: "Case name lists the radiator size", detail: "The case's name mentions a " + caseRad![1] + "mm radiator.", ids: [r.item.id, box.id] }
+          : { key: "loop-case:" + r.item.id, status: "unknown", title: "Radiator fit in the case not checked", detail: "The data has no radiator mounts for the case.", ids: [r.item.id, box.id] },
+      );
+    }
+  }
+
+  const gblock = of("gpu-block")[0]?.item;
+  if (gblock && gpu) {
+    const key = "loop-gpu:" + gblock.id + ":" + gpu.id;
+    const nums = [...gblock.name.matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map((m) => m[1]);
+    const mine = gpu.name.match(/(?<!\d)(\d{4})(?!\d)/)?.[1];
+    if (nums.length && mine && !nums.includes(mine)) out.push({ key, status: "check", title: "GPU block name is for another card", detail: "The block's name mentions " + nums.join(", ") + ". The card is a " + mine + ".", ids: [gblock.id, gpu.id] });
+    else out.push({ key, status: "unknown", title: "GPU block fit not checked", detail: "The data doesn't say which board versions the block fits.", ids: [gblock.id, gpu.id] });
+  }
+  return out;
 }

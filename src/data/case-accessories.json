@@ -29,7 +29,9 @@
     "brand": "Hello Kitty",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "267725",
+    "itemCode": "GBARU00001"
   },
   {
     "id": "873ddb477f",
@@ -61,7 +63,9 @@
     "brand": "Hello Kitty",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "267726",
+    "itemCode": "GBARU00002"
   },
   {
     "id": "1b0725341e",
@@ -736,7 +740,9 @@
     "brand": "Hello Kitty",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "278055",
+    "itemCode": "GBARU00002OB"
   },
   {
     "id": "5cf8a9be57",
@@ -1043,30 +1049,6 @@
     "itemCode": "CSDCL00223"
   },
   {
-    "id": "4fd888b1d5",
-    "name": "iCAN Metal GPU Holder Black",
-    "price": 9.99,
-    "was": null,
-    "brand": "iCAN",
-    "kind": "bracket",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "267725",
-    "itemCode": "GBARU00001"
-  },
-  {
-    "id": "5364780398",
-    "name": "iCAN GPU Holder Silver",
-    "price": 9.99,
-    "was": null,
-    "brand": "iCAN",
-    "kind": "bracket",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "267726",
-    "itemCode": "GBARU00002"
-  },
-  {
     "id": "855add4656",
     "name": "ASUS ROG Herculx Graphics Card Anti-Sag Holde",
     "price": 59.99,
@@ -1101,18 +1083,6 @@
     "updated": "2026-12-10",
     "ccId": "159698",
     "itemCode": "CSINI00042"
-  },
-  {
-    "id": "e93efac99b",
-    "name": "iCAN GPU Holder Silver(Open Box)",
-    "price": 8.99,
-    "was": null,
-    "brand": "iCAN",
-    "kind": "bracket",
-    "open": true,
-    "updated": "2026-12-10",
-    "ccId": "278055",
-    "itemCode": "GBARU00002OB"
   },
   {
     "id": "5c0015ca43",

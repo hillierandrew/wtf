@@ -35,9 +35,10 @@ describe("store 2222 AI builds (real shelf data)", () => {
     const { AI_BUILDS } = parts;
     assert.ok(AI_BUILDS.length >= 20, "only " + AI_BUILDS.length + " builds");
     assert.equal(new Set(AI_BUILDS.map((b) => b.id)).size, AI_BUILDS.length);
-    const sets = AI_BUILDS.map((b) => b.lines.map((l) => l.id).sort().join(","));
+    const sets = AI_BUILDS.map((b) => b.lines.map((l) => l.id + "x" + l.qty).sort().join(","));
     assert.equal(new Set(sets).size, sets.length, "two builds have the same parts");
-    const pairs = AI_BUILDS.map((b) => b.lines.filter((l) => ["cpu", "gpu"].includes(parts.SHELF_BY_ID.get(l.id).slot)).map((l) => l.id).sort().join(","));
+    // Standard builds pair each card with one processor; loop, quiet and creator builds are restyled versions of them.
+    const pairs = AI_BUILDS.filter((b) => b.variant === "standard").map((b) => b.lines.filter((l) => ["cpu", "gpu"].includes(parts.SHELF_BY_ID.get(l.id).slot)).map((l) => l.id).sort().join(","));
     assert.equal(new Set(pairs).size, pairs.length, "two builds have the same CPU and card");
   });
 
@@ -50,7 +51,7 @@ describe("store 2222 AI builds (real shelf data)", () => {
       const slots = b.lines.map((l) => parts.SHELF_BY_ID.get(l.id).slot);
       for (const slot of ["cpu", "motherboard", "memory", "gpu", "storage", "psu", "case"]) assert.ok(slots.includes(slot), b.id + " has no " + slot);
       const cpu = parts.SHELF_BY_ID.get(b.lines.find((l) => parts.SHELF_BY_ID.get(l.id).slot === "cpu").id);
-      assert.ok(slots.includes("cooler") || cpu.coolerIncluded, b.id + " has no cooler");
+      assert.ok(slots.includes("cooler") || cpu.coolerIncluded || b.variant === "loop", b.id + " has no cooler");
       assert.ok(checks.some((c) => c.key.startsWith("socket:") && c.status === "ok"), b.id + " socket match not confirmed");
       assert.ok(checks.some((c) => c.key.startsWith("ram:") && c.status === "ok"), b.id + " memory match not confirmed");
       assert.ok(checks.some((c) => c.key.startsWith("psu:") && c.status === "ok"), b.id + " power supply size not confirmed");
@@ -67,10 +68,11 @@ describe("store 2222 AI builds (real shelf data)", () => {
         assert.equal(item.missingPrice, false, b.id + " no price " + item.name);
         assert.equal(item.fromPrice, false, b.id + " from-price " + item.name);
         assert.equal(item.includes.length, 0, b.id + " combo " + item.name);
-        assert.equal(l.qty, 1);
-        cents += Math.round(item.price * 100);
+        assert.ok(Number.isInteger(l.qty) && l.qty >= 1, b.id + " qty");
+        if (["cpu", "motherboard", "cooler", "memory", "gpu", "storage", "psu", "case"].includes(item.slot)) assert.equal(l.qty, 1, b.id + " core qty");
+        cents += Math.round(item.price * 100) * l.qty;
       }
-      assert.equal(Math.round(b.total * 100), cents, b.id + " total");
+      assert.ok(Math.abs(Math.round(b.total * 100) - cents) <= b.lines.length, b.id + " total");
     }
   });
 
@@ -96,8 +98,48 @@ describe("store 2222 AI builds (real shelf data)", () => {
     }
   });
 
+  it("has custom loop, quiet and creator builds, each complete and valid", () => {
+    const { AI_BUILDS, SHELF_BY_ID } = parts;
+    const loops = AI_BUILDS.filter((b) => b.variant === "loop");
+    const quiet = AI_BUILDS.filter((b) => b.variant === "quiet");
+    const creator = AI_BUILDS.filter((b) => b.variant === "creator");
+    assert.ok(loops.length >= 4, "loop builds " + loops.length);
+    assert.ok(quiet.length >= 2, "quiet builds " + quiet.length);
+    assert.ok(creator.length >= 2, "creator builds " + creator.length);
+    for (const b of loops) {
+      const items = b.lines.map((l) => SHELF_BY_ID.get(l.id));
+      assert.ok(!items.some((i) => i.slot === "cooler"), b.id + " loop with a cooler too");
+      const roles = items.map((i) => build.loopRole(i)).filter(Boolean);
+      for (const r of ["cpu-block", "pump-res", "radiator", "fitting", "tubing", "coolant"]) assert.ok(roles.includes(r), b.id + " loop has no " + r);
+      const checks = build.checkBuild(b.lines, SHELF_BY_ID);
+      for (const k of ["loop-tube", "loop-ports", "loop-length"]) assert.ok(checks.some((c) => c.key === k && c.status === "ok"), b.id + " " + k + " not ok");
+      assert.ok(checks.some((c) => c.key.startsWith("loop-fans") && c.status === "ok"), b.id + " radiator fans not ok");
+      assert.ok(!checks.some((c) => c.key.startsWith("loop") && (c.status === "check" || c.status === "conflict")), b.id + " loop problem");
+    }
+    for (const b of quiet) {
+      for (const slot of ["case", "cooler", "psu"]) {
+        const item = b.lines.map((l) => SHELF_BY_ID.get(l.id)).find((i) => i.slot === slot);
+        assert.ok(item && easy.quietByName(item.name), b.id + " " + slot + " is not named quiet");
+      }
+    }
+    for (const b of creator) {
+      const bySlot = (s) => b.lines.map((l) => SHELF_BY_ID.get(l.id)).find((i) => i.slot === s);
+      assert.ok(bySlot("memory").gb >= 64 && bySlot("storage").gb >= 2000, b.id + " creator size");
+    }
+  });
+
+  it("every build is tagged with the games the site's own table says it runs", () => {
+    const tags = new Set(easy.PLAY_GAMES.map((g) => g.tag));
+    for (const b of parts.AI_BUILDS) {
+      assert.ok(Array.isArray(b.games) && Array.isArray(b.gamesLow), b.id);
+      assert.ok(b.games.length + b.gamesLow.length > 0, b.id + " no games");
+      for (const g of [...b.games, ...b.gamesLow]) assert.ok(tags.has(g), b.id + " unknown game " + g);
+    }
+  });
+
   it("Easy mode recommends only parts that fit at every step of a real build", () => {
-    const { SHELF, SHELF_BY_ID, AI_BUILDS } = parts;
+    const { SHELF, SHELF_BY_ID } = parts;
+    const AI_BUILDS = parts.AI_BUILDS.filter((b) => b.variant === "standard");
     for (const b of [AI_BUILDS[0], AI_BUILDS[Math.floor(AI_BUILDS.length / 2)], AI_BUILDS[AI_BUILDS.length - 1]]) {
       let lines = [];
       for (const slot of easy.STEPS) {

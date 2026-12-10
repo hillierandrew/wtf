@@ -249,7 +249,9 @@
     "brand": "Hello Kitty",
     "kind": "thermal",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "270947",
+    "itemCode": "COARU00168"
   },
   {
     "id": "3b5cc36cb0",
@@ -319,7 +321,9 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "267729",
+    "itemCode": "COARU00165"
   },
   {
     "id": "ff4eecbc50",
@@ -365,7 +369,9 @@
     "brand": "Hello Kitty",
     "kind": "controller",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "234130",
+    "itemCode": "PCARU00003"
   },
   {
     "id": "2e0afc9091",
@@ -397,7 +403,9 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "267730",
+    "itemCode": "COARU00166"
   },
   {
     "id": "72fd02c45a",
@@ -3255,8 +3263,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "284139",
+    "itemCode": "COARU00180"
   },
   {
     "id": "c5021d5d69",
@@ -3266,8 +3276,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "284138",
+    "itemCode": "COARU00179"
   },
   {
     "id": "69203a2358",
@@ -3277,8 +3289,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "284137",
+    "itemCode": "COARU00178"
   },
   {
     "id": "24e7afffe0",
@@ -3288,8 +3302,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "284136",
+    "itemCode": "COARU00177"
   },
   {
     "id": "1541dba451",
@@ -3299,8 +3315,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "284135",
+    "itemCode": "COARU00176"
   },
   {
     "id": "6f756dbbc5",
@@ -3310,8 +3328,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "284134",
+    "itemCode": "COARU00175"
   },
   {
     "id": "998d560fc9",
@@ -3523,8 +3543,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "283431",
+    "itemCode": "COARU00174"
   },
   {
     "id": "06ea7afa4a",
@@ -3534,8 +3556,10 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23",
-    "fromPrice": true
+    "updated": "2026-12-10",
+    "fromPrice": true,
+    "ccId": "283277",
+    "itemCode": "COARU00173"
   },
   {
     "id": "c433a28c13",
@@ -4796,7 +4820,9 @@
     "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-12-10",
+    "ccId": "277431",
+    "itemCode": "COARU00166OB"
   },
   {
     "id": "fd900ca190",
@@ -11113,18 +11139,6 @@
     "itemCode": "COCOI00480"
   },
   {
-    "id": "224bf68234",
-    "name": "ARMOURY Block III 120MM ARGB PWM Fan, Daisy Chained PWM",
-    "price": 11.99,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "267729",
-    "itemCode": "COARU00165"
-  },
-  {
     "id": "338bd2a8c1",
     "name": "CORSAIR RS120-R ARGB 120mm Fan Triple Pack, BLK",
     "price": 49.99,
@@ -11147,18 +11161,6 @@
     "updated": "2026-12-10",
     "ccId": "272453",
     "itemCode": "COICA00203"
-  },
-  {
-    "id": "aa0dc85b3f",
-    "name": "ARMOURY Block III 120MM ARGB PWM Fan",
-    "price": 11.99,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "267730",
-    "itemCode": "COARU00166"
   },
   {
     "id": "e43ffb572b",
@@ -11845,78 +11847,6 @@
     "itemCode": "COARL00288"
   },
   {
-    "id": "4850c6215b",
-    "name": "ARMOURY MagLev 120MM Non-RGB Slim Case Fans, White",
-    "price": 6.15,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "284139",
-    "itemCode": "COARU00180"
-  },
-  {
-    "id": "0dca38e00e",
-    "name": "ARMOURY MagLev 120MM Non-RGB Slim Case Fans, Black",
-    "price": 5.93,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "284138",
-    "itemCode": "COARU00179"
-  },
-  {
-    "id": "27abb3125f",
-    "name": "ARMOURY Block Vanguard 120MM ARGB Fan,Reverse MagLev Fan,White",
-    "price": 10.21,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "284137",
-    "itemCode": "COARU00178"
-  },
-  {
-    "id": "a40d343d38",
-    "name": "ARMOURY Block Vanguard 120MM ARGB Fan,Reverse MagLev Fan,Black",
-    "price": 9.97,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "284136",
-    "itemCode": "COARU00177"
-  },
-  {
-    "id": "fe8e8cdc8e",
-    "name": "ARMOURY Block Vanguard 120MM ARGB Fan,Regular MagLev Fan,White",
-    "price": 10.21,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "284135",
-    "itemCode": "COARU00176"
-  },
-  {
-    "id": "24bb442890",
-    "name": "ARMOURY Block Vanguard 120MM ARGB Fan,Regular MagLev Fan,Black",
-    "price": 9.97,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "284134",
-    "itemCode": "COARU00175"
-  },
-  {
     "id": "e42714787d",
     "name": "DarkFlash  DM8 LINE  A-RGB Cooling Fan, 1 Pack, White",
     "price": 9.99,
@@ -11939,30 +11869,6 @@
     "updated": "2026-12-10",
     "ccId": "283671",
     "itemCode": "COHYT00109"
-  },
-  {
-    "id": "aa87266453",
-    "name": "ARMOURY Block Guardian 120MM ARGB Fan,Silent Fan,White",
-    "price": 9.48,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "283431",
-    "itemCode": "COARU00174"
-  },
-  {
-    "id": "800344f9cf",
-    "name": "ARMOURY Block Guardian 120MM ARGB Fan,Silent Fan,Black",
-    "price": 9.26,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "283277",
-    "itemCode": "COARU00173"
   },
   {
     "id": "4dc7ea971d",
@@ -12050,10 +11956,10 @@
   },
   {
     "id": "f6a073da06",
-    "name": "ARMOURY Block V  Wire-free Splicing Fan\uff0cARGB PWM Fan, Daisy Chained PW",
+    "name": "Hello Kitty Block V  Wire-free Splicing Fan\uff0cARGB PWM Fan, Daisy Chained PW",
     "price": 7.88,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
     "updated": "2026-12-10",
@@ -12698,10 +12604,10 @@
   },
   {
     "id": "2e7db4421a",
-    "name": "ARMOURY Block V Wire-free Splicing Fan\uff0cARGB Fan, White",
+    "name": "Hello Kitty Block V Wire-free Splicing Fan\uff0cARGB Fan, White",
     "price": 5.88,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
     "updated": "2026-12-10",
@@ -12710,10 +12616,10 @@
   },
   {
     "id": "8d11a64fad",
-    "name": "ARMOURY Block III ARGB Fan, White",
+    "name": "Hello Kitty Block III ARGB Fan, White",
     "price": 3.88,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": false,
     "updated": "2026-12-10",
@@ -12938,10 +12844,10 @@
   },
   {
     "id": "f6bfde9531",
-    "name": "ARMOURY Block Vanguard 120MM ARGB Fan,Reverse MagLev Fan,White(Open Box)",
+    "name": "Hello Kitty Block Vanguard 120MM ARGB Fan,Reverse MagLev Fan,White(Open Box)",
     "price": 7.66,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
     "updated": "2026-12-10",
@@ -12986,10 +12892,10 @@
   },
   {
     "id": "acab416a5d",
-    "name": "ARMOURY MagLev 120MM Non-RGB Slim Case Fans, Black(Open Box)",
+    "name": "Hello Kitty MagLev 120MM Non-RGB Slim Case Fans, Black(Open Box)",
     "price": 4.45,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
     "updated": "2026-12-10",
@@ -13070,10 +12976,10 @@
   },
   {
     "id": "fb8b55e4eb",
-    "name": "ARMOURY Block Vanguard 120MM ARGB Fan,Regular MagLev Fan,Black(Open Box)",
+    "name": "Hello Kitty Block Vanguard 120MM ARGB Fan,Regular MagLev Fan,Black(Open Box)",
     "price": 7.48,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
     "updated": "2026-12-10",
@@ -13082,10 +12988,10 @@
   },
   {
     "id": "a44a537be1",
-    "name": "ARMOURY Block Vanguard 120MM ARGB Fan,Reverse MagLev Fan,Black(Open Box)",
+    "name": "Hello Kitty Block Vanguard 120MM ARGB Fan,Reverse MagLev Fan,Black(Open Box)",
     "price": 7.48,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
     "updated": "2026-12-10",
@@ -13094,10 +13000,10 @@
   },
   {
     "id": "a698fa7815",
-    "name": "ARMOURY MagLev 120MM Non-RGB Slim Case Fans, White(Open Box)",
+    "name": "Hello Kitty MagLev 120MM Non-RGB Slim Case Fans, White(Open Box)",
     "price": 4.61,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
     "updated": "2026-12-10",
@@ -13429,18 +13335,6 @@
     "itemCode": "COLNL00227OB"
   },
   {
-    "id": "5659f32f47",
-    "name": "ARMOURY Block III 120MM ARGB PWM Fan(Open Box)",
-    "price": 8.99,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "fan",
-    "open": true,
-    "updated": "2026-12-10",
-    "ccId": "277431",
-    "itemCode": "COARU00166OB"
-  },
-  {
     "id": "d46178dd52",
     "name": "DeepCool FT12 WH, 120mm FDB Fan, 3-Phase 10-pole 12-slot Motor, PWM,(Open Box)",
     "price": 19.49,
@@ -13466,10 +13360,10 @@
   },
   {
     "id": "a43da6e49a",
-    "name": "ARMOURY Block III 120MM ARGB PWM Fan, Daisy Chained PWM(Open Box)",
+    "name": "Hello Kitty Block III 120MM ARGB PWM Fan, Daisy Chained PWM(Open Box)",
     "price": 8.99,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
     "updated": "2026-12-10",
@@ -13922,10 +13816,10 @@
   },
   {
     "id": "65a7a8830e",
-    "name": "ARMOURY Block V Wire-free Splicing Fan\uff0cARGB Fan, White(Open Box)",
+    "name": "Hello Kitty Block V Wire-free Splicing Fan\uff0cARGB Fan, White(Open Box)",
     "price": 4.41,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "fan",
     "open": true,
     "updated": "2026-12-10",
@@ -16789,18 +16683,6 @@
     "itemCode": "COCOI00110"
   },
   {
-    "id": "42e98a4e89",
-    "name": "iCAN High Performance Thermal Compound 13.5W/m-k",
-    "price": 5.99,
-    "was": null,
-    "brand": "iCAN",
-    "kind": "thermal",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "270947",
-    "itemCode": "COARU00168"
-  },
-  {
     "id": "1ee4defde4",
     "name": "CORSAIR XTM60 High-Performance Thermal Paste",
     "price": 19.99,
@@ -16922,10 +16804,10 @@
   },
   {
     "id": "5a4d5cad37",
-    "name": "iCAN High Performance Thermal Compound | 4g EN/FR",
+    "name": "Hello Kitty High Performance Thermal Compound | 4g EN/FR",
     "price": 3.08,
     "was": null,
-    "brand": "iCAN",
+    "brand": "Hello Kitty",
     "kind": "thermal",
     "open": false,
     "updated": "2026-12-10",
@@ -16946,10 +16828,10 @@
   },
   {
     "id": "e7b881016f",
-    "name": "iCAN High Performance Thermal Compound 13.5W/m-k(Open Box)",
+    "name": "Hello Kitty High Performance Thermal Compound 13.5W/m-k(Open Box)",
     "price": 4.49,
     "was": null,
-    "brand": "iCAN",
+    "brand": "Hello Kitty",
     "kind": "thermal",
     "open": true,
     "updated": "2026-12-10",
@@ -17089,18 +16971,6 @@
     "itemCode": "ENSIO00001"
   },
   {
-    "id": "3684658f8e",
-    "name": "ARMOURY 5V 3PIN ARGB fan controller with remote control Pc case fanhub",
-    "price": 14.99,
-    "was": null,
-    "brand": "ARMOURY",
-    "kind": "controller",
-    "open": false,
-    "updated": "2026-12-10",
-    "ccId": "234130",
-    "itemCode": "PCARU00003"
-  },
-  {
     "id": "805c367980",
     "name": "DeepCool SC700 12-port ARGB hub",
     "price": 9.99,
@@ -17126,10 +16996,10 @@
   },
   {
     "id": "e0186b849e",
-    "name": "ARMOURY 5V 3PIN ARGB fan controller with remote control Pc case fanhub(Open Box)",
+    "name": "Hello Kitty 5V 3PIN ARGB fan controller with remote control Pc case fanhub(Open Box)",
     "price": 11.24,
     "was": null,
-    "brand": "ARMOURY",
+    "brand": "Hello Kitty",
     "kind": "controller",
     "open": true,
     "updated": "2026-12-10",
@@ -17291,5 +17161,29 @@
     "updated": "2026-12-10",
     "ccId": "266996",
     "itemCode": "CODYN00104"
+  },
+  {
+    "id": "a8c3f2796f",
+    "name": "Bykski B-PCTOOL-X",
+    "price": 16.99,
+    "was": null,
+    "brand": "Bykski",
+    "kind": "custom",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "288092",
+    "itemCode": "COBYK00029"
+  },
+  {
+    "id": "00ba6c8264",
+    "name": "Bykski N-AS5090TUF-X",
+    "price": 179.99,
+    "was": null,
+    "brand": "Bykski",
+    "kind": "custom",
+    "open": false,
+    "updated": "2026-12-10",
+    "ccId": "288091",
+    "itemCode": "COBYK00028"
   }
 ]

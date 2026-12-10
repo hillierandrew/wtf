@@ -132,7 +132,7 @@ function take(rows: Shelf[], group: string, prefix = ""): PhoneItem[] {
     brand: row.brand || row.name.split(" ")[0] || "Other",
     group,
     kind: prefix ? `${prefix}${label(row.kind || row.slot || "other")}` : label(row.kind || row.slot || "other"),
-    open: Boolean(row.open) || /\(open box\)/i.test(row.name),
+    open: Boolean(row.open) || /\(open box\)/i.test(row.name) || /OB$/.test(String(row.itemCode ?? "")),
     ccId: row.ccId ? String(row.ccId) : null,
     itemCode: row.itemCode ? String(row.itemCode) : null,
   }));

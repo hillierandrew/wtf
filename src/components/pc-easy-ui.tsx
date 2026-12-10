@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
 import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
 import { buildText, checkBuild, coveredBy, money, shortName, SLOT_BY_ID, SLOTS, summaryHeadline, totals, type Line, type SlotId } from "@/lib/pc-build";
-import { BUDGETS, nextStep, POWER_WORDS, progress, rankName, recommend, STEP_WORDS, STEPS, type AiBuild, type Pick } from "@/lib/pc-easy";
+import { BUDGETS, nextStep, PLAY_GAMES, POWER_WORDS, progress, rankName, recommend, STEP_WORDS, STEPS, type AiBuild, type Pick } from "@/lib/pc-easy";
 import { AI_BUILDS, SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
 
 type Setter = (next: Line[]) => void;
@@ -342,12 +342,14 @@ export function AiBuilds({ lines, setLines, onUse, onCustomize }: { lines: Line[
   const [power, setPower] = useState("all");
   const [platform, setPlatform] = useState<"all" | "AMD" | "Intel">("all");
   const [checkedOnly, setCheckedOnly] = useState(false);
+  const [variant, setVariant] = useState<"all" | AiBuild["variant"]>("all");
+  const [game, setGame] = useState("all");
   const [sort, setSort] = useState<(typeof SORTS)[number]["id"]>("price-asc");
   const [deskLimit, setDeskLimit] = useState(12);
   const band = BUDGETS.find((b) => b.id === budget)!;
   const ranks = POWER_WORDS.find((w) => w.id === power)!.ranks;
   const okRank = (score: number) => !ranks.length || ranks.includes(rankName(score));
-  const shown = AI_BUILDS.filter((b) => band.test(b.total) && okRank(b.score) && (platform === "all" || b.platform === platform) && (!checkedOnly || b.fullyChecked)).sort((a, b) =>
+  const shown = AI_BUILDS.filter((b) => band.test(b.total) && okRank(b.score) && (platform === "all" || b.platform === platform) && (!checkedOnly || b.fullyChecked) && (variant === "all" || b.variant === variant) && (game === "all" || b.games.includes(game))).sort((a, b) =>
     sort === "price-desc" ? b.total - a.total : sort === "score-desc" ? b.score - a.score || a.total - b.total : a.total - b.total,
   );
   const desks = DESKTOPS.filter((d) => band.test(d.price) && okRank(d.power ?? 0)).sort((a, b) => (sort === "price-desc" ? b.price - a.price : sort === "score-desc" ? (b.power ?? 0) - (a.power ?? 0) || a.price - b.price : a.price - b.price));
@@ -371,6 +373,10 @@ export function AiBuilds({ lines, setLines, onUse, onCustomize }: { lines: Line[
           <li>The rest is the cheapest new part that passes every check: matching socket and memory type, a case whose name lists the board size, and a power supply at the site's comfortable size for that card.</li>
           <li>Every build passes all checks with no conflict and has every core part. "Every check passed" means the cooler fit is confirmed too (the cooler's name lists the socket, or the processor comes with one). Otherwise the cooler fit isn't in the data, and the card says so.</li>
           <li>The score is the site's own desktop score, the same one the shelf's prebuilt desktops get. It's an estimate from the part names, not a lab test or an FPS number.</li>
+          <li>Custom loop builds swap the cooler for a water loop from the cooling shelf: a CPU block (one whose name lists the socket when there is one), a pump and reservoir combo, a 360 mm radiator for a strong processor or 240 mm otherwise, single fans of the radiator's size for every fan spot, fittings and tubing of the same size, at least 2 m of tubing by the listing lengths, and coolant. Water block and radiator fit in the case are shown as not checked unless a name confirms them.</li>
+          <li>Quiet builds use a case, CPU cooler and power supply whose own names say Silent, Quiet or Low-Noise (the brand name "be quiet!" alone doesn't count). There are no decibel numbers in the data, so this is not a measured noise level.</li>
+          <li>Creator builds are strong builds with at least 64 GB of memory and a 2 TB or larger drive.</li>
+          <li>Game tags come from the site's own game table: each game has a graphics Power level and memory size it needs, and the build's card and memory are compared with it. "Runs" means it meets both; "Low settings" means it is close. It's the site's 1080p store estimate, not an FPS test.</li>
         </ul>
       </details>
       <div className="mt-4 space-y-2">
@@ -381,6 +387,18 @@ export function AiBuilds({ lines, setLines, onUse, onCustomize }: { lines: Line[
           <button type="button" onClick={() => setCheckedOnly((v) => !v)} aria-pressed={checkedOnly} className={"min-h-11 rounded-full border-2 px-4 text-sm " + (checkedOnly ? "border-ok bg-ok/15 font-semibold" : "border-line bg-elevated")} data-testid="f-checked">
             {checkedOnly ? "✓ Every check passed only" : "Every check passed only"}
           </button>
+          <Chips value={variant} options={[{ id: "all", label: "Every style" }, { id: "standard", label: "Standard" }, { id: "loop", label: "Custom loop" }, { id: "quiet", label: "Quiet" }, { id: "creator", label: "Creator" }] as const} onChange={setVariant} testid="f-variant" />
+          <label className="flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-elevated px-4 text-sm">
+            Runs game
+            <select value={game} onChange={(e) => setGame(e.target.value)} className="bg-transparent outline-none" data-testid="f-game">
+              <option value="all">Any game</option>
+              {PLAY_GAMES.map((g) => (
+                <option key={g.tag} value={g.tag}>
+                  {g.name}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-elevated px-4 text-sm">
             Sort
             <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="bg-transparent outline-none">
@@ -407,22 +425,44 @@ export function AiBuilds({ lines, setLines, onUse, onCustomize }: { lines: Line[
               <span className="rounded-full bg-subtle px-2 py-0.5 text-xs">
                 {b.platform} {b.socket}
               </span>
-              {b.fullyChecked ? <Badge status="ok">✓ Every check passed</Badge> : <Badge status="unknown">Cooler fit not in data</Badge>}
+              {b.variant !== "standard" ? (
+                <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold" data-testid="ai-variant">
+                  {b.variant === "loop" ? "💧 Custom loop" : b.variant === "quiet" ? "🤫 Quiet build" : "🎬 Creator"}
+                </span>
+              ) : null}
+              {b.fullyChecked ? <Badge status="ok">✓ Every check passed</Badge> : <Badge status="unknown">{b.checks.find((k) => k.status === "unknown")?.title ?? "Some fit not in data"}</Badge>}
             </div>
             <h3 className="mt-2 text-xl font-semibold leading-snug">{b.title}</h3>
             <p className="text-3xl font-semibold tabular-nums">{money(b.total)}</p>
+            {b.note ? <p className="mt-1 text-xs text-muted" data-testid="ai-note">{b.note}</p> : null}
+            <div className="mt-2" data-testid="ai-games">
+              <p className="text-xs font-semibold">{b.games.length ? "Runs (site 1080p estimate):" : "No game in the site table runs at full settings."}</p>
+              <div className="mt-1 flex flex-wrap gap-1">
+                {b.games.map((g) => (
+                  <span key={g} className="rounded-full bg-ok/15 px-2 py-0.5 text-xs" data-testid="ai-game">
+                    {g}
+                  </span>
+                ))}
+                {b.gamesLow.map((g) => (
+                  <span key={g} className="rounded-full bg-subtle px-2 py-0.5 text-xs text-muted" data-testid="ai-game-low">
+                    {g} (low settings)
+                  </span>
+                ))}
+              </div>
+            </div>
             <ul className="mt-2 flex-1 space-y-1 text-sm">
               {b.lines.map((l) => {
                 const item = SHELF_BY_ID.get(l.id)!;
                 return (
                   <li key={l.id}>
                     <span className="text-muted">{SLOT_BY_ID.get(item.slot)?.label}: </span>
+                    {l.qty > 1 ? <span className="font-semibold">{l.qty} × </span> : null}
                     {shortName(item)}
                     <CodeLabel code={item.itemCode} className="ml-1 text-xs text-muted" />
                   </li>
                 );
               })}
-              {b.lines.every((l) => SHELF_BY_ID.get(l.id)?.slot !== "cooler") ? <li className="text-muted">CPU cooler: comes with the processor</li> : null}
+              {b.lines.every((l) => SHELF_BY_ID.get(l.id)?.slot !== "cooler") ? <li className="text-muted">{b.variant === "loop" ? "CPU cooler: the custom loop (see Cooling parts)" : "CPU cooler: comes with the processor"}</li> : null}
             </ul>
             <p className="mt-2 text-xs text-muted">
               {b.okChecks} checks matched{b.unknownChecks ? ", " + b.unknownChecks + " not in the data" : ""}. No conflicts.

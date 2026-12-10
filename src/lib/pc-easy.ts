@@ -2,7 +2,10 @@
 // Everything is ranked with facts already on the site: shelf prices, the compatibility checks in pc-build.ts,
 // and the site's own Power score (Scoring v2, an estimate from the product name, not a lab test).
 
-import { addPart, checkBuild, CORE, missingSlots, SLOT_BY_ID, totals, type BItem, type Check, type Line, type SlotId, type Status } from "./pc-build.ts";
+import { addPart, checkBuild, coolerBrandClash, LOOP_TUBE_MM, tubeLengthMm, coolerSocketsFromText, CORE, fanSpec, fittingCount, loopRole, missingSlots, radiatorSpec, SLOT_BY_ID, totals, tubeSpec, type BItem, type Check, type Line, type LoopRole, type SlotId, type Status } from "./pc-build.ts";
+import { gameSplit, PLAY_GAMES } from "./games.ts";
+
+export { PLAY_GAMES };
 
 /** The order Easy mode walks through. */
 export const STEPS: SlotId[] = ["cpu", "motherboard", "cooler", "memory", "gpu", "storage", "psu", "case"];
@@ -27,7 +30,8 @@ export function easyOk(item: BItem): boolean {
     case "motherboard":
       return Boolean(item.socket && item.ram && item.boardForm);
     case "cooler":
-      return /COOLER|\bAIO\b/i.test(item.name);
+      // A whole cooler, not a fan module, bracket, kit or other add-on that sits on the cooling shelf.
+      return /COOLER|\bAIO\b/i.test(item.name) && !/\bMODULE\b|BRACKET|MOUNTING|UPGRADE|REPLACEMENT|\bCAP\b|CABLE|\bHUB\b|\bKIT\b/i.test(item.name);
     case "memory":
       return !item.sodimm && Boolean(item.ram) && item.gb != null;
     case "gpu":
@@ -181,6 +185,12 @@ export type AiBuild = {
   unknownChecks: number;
   fullyChecked: boolean;
   checks: Check[];
+  /** standard = card and processor matched by Power score; loop = custom water loop; quiet = parts named quiet; creator = 64 GB + 2 TB. */
+  variant: "standard" | "loop" | "quiet" | "creator";
+  /** Games the site's own 1080p table (games.ts) says this card and memory run, and ones it runs on low settings. */
+  games: string[];
+  gamesLow: string[];
+  note: string;
 };
 
 /** A card's model from its name, like "RTX 5070 Ti 16GB" or "RX 9070 XT". VRAM is kept when the name gives it. */
@@ -209,8 +219,10 @@ function platformOf(socket: string): "AMD" | "Intel" {
 const cheapestBy = (list: BItem[]) => list.slice().sort((a, b) => a.price - b.price || a.name.localeCompare(b.name))[0];
 
 /** Fill the rest of a build around a CPU and a card with the cheapest parts that pass every check they can. */
-export function assemble(cpu: BItem, gpu: BItem, pool: BItem[], byId: Map<string, BItem>, opts: { verifiedCooler?: boolean } = {}): Line[] | null {
-  const of = (slot: SlotId) => pool.filter((i) => i.slot === slot);
+export function assemble(cpu: BItem, gpu: BItem, pool: BItem[], byId: Map<string, BItem>, opts: { verifiedCooler?: boolean; quiet?: boolean } = {}): Line[] | null {
+  // Quiet: the case, cooler and power supply must be ones whose own names say silent, quiet or low noise.
+  const QUIET_SLOTS: SlotId[] = ["case", "cooler", "psu"];
+  const of = (slot: SlotId) => pool.filter((i) => i.slot === slot && (!opts.quiet || !QUIET_SLOTS.includes(slot) || quietByName(i.name)));
   // Towers only: the data has no part sizes, so a full-size case leaves the most room for the card and cooler.
   const cases = of("case").filter(isTower);
   const board = cheapestBy(of("motherboard").filter((b) => b.socket!.value === cpu.socket!.value && cases.some((c) => c.caseForms.includes(b.boardForm!.value))));
@@ -223,7 +235,8 @@ export function assemble(cpu: BItem, gpu: BItem, pool: BItem[], byId: Map<string
   const storage = cheapestBy(ssds.filter((d) => (d.gb ?? 0) >= 1000)) ?? cheapestBy(ssds.filter((d) => (d.gb ?? 0) >= 500));
   if (!storage) return null;
   let cooler: BItem | undefined;
-  if (!cpu.coolerIncluded) {
+  // A quiet build always gets a quiet-named cooler, even when the processor ships with a box cooler.
+  if (!cpu.coolerIncluded || opts.quiet) {
     const coolers = of("cooler").filter((c) => coolerSuits(c, cpu) && !checkBuild(addPart(addPart([], cpu, byId), c, byId), byId).some((k) => k.status === "conflict" || k.status === "check"));
     cooler = cheapestBy(coolers.filter((c) => c.coolerSockets.includes(cpu.socket!.value)));
     if (!cooler && !opts.verifiedCooler) cooler = cheapestBy(coolers.filter((c) => !c.coolerSockets.length));
@@ -282,7 +295,7 @@ export function makeAiBuilds(items: BItem[], byId: Map<string, BItem>, score: (p
   const out: AiBuild[] = [];
   const pairs = new Set<string>();
   const sets = new Set<string>();
-  const tryCpu = (gpu: BItem, list: BItem[], opts: { verifiedCooler?: boolean }) => {
+  const tryCpu = (gpu: BItem, list: BItem[], opts: { verifiedCooler?: boolean; quiet?: boolean }) => {
     const sorted = list.slice().sort((a, b) => Math.abs((a.power ?? 0) - (gpu.power ?? 0)) - Math.abs((b.power ?? 0) - (gpu.power ?? 0)) || a.price - b.price);
     for (const cpu of sorted) {
       const lines = assemble(cpu, gpu, pool, byId, opts);
@@ -290,19 +303,22 @@ export function makeAiBuilds(items: BItem[], byId: Map<string, BItem>, score: (p
     }
     return null;
   };
-  const push = (model: string, gpu: BItem, found: { cpu: BItem; lines: Line[] } | null, tag: string) => {
+  const push = (model: string, gpu: BItem, found: { cpu: BItem; lines: Line[] } | null, tag: string, variant: AiBuild["variant"] = "standard") => {
     if (!found) return null;
     const pair = found.cpu.id + "|" + gpu.id;
-    const set = found.lines.map((l) => l.id).sort().join(",");
-    if (pairs.has(pair) || sets.has(set)) return null;
-    pairs.add(pair);
+    const set = found.lines.map((l) => l.id + "x" + l.qty).sort().join(",");
+    if ((variant === "standard" && pairs.has(pair)) || sets.has(set)) return null;
+    if (buildProblems(found.lines, byId).length) return null;
+    if (variant === "standard") pairs.add(pair);
     sets.add(set);
+    const games = buildGames(found.lines, byId);
+    const prefix = variant === "loop" ? "Custom loop: " : variant === "quiet" ? "Quiet build: " : variant === "creator" ? "Creator: " : "";
     const checks = checkBuild(found.lines, byId);
     const okChecks = checks.filter((c) => c.status === "ok").length;
     const unknownChecks = checks.filter((c) => c.status === "unknown").length;
     const build: AiBuild = {
-      id: ("ai-" + model + "-" + tag).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      title: model + " + " + cpuModel(found.cpu.name),
+      id: ("ai-" + (variant === "standard" ? "" : variant + "-") + model + "-" + tag).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      title: prefix + model + " + " + cpuModel(found.cpu.name),
       platform: platformOf(found.cpu.socket!.value),
       socket: found.cpu.socket!.value,
       gpuModel: model,
@@ -313,6 +329,17 @@ export function makeAiBuilds(items: BItem[], byId: Map<string, BItem>, score: (p
       unknownChecks,
       fullyChecked: unknownChecks === 0,
       checks,
+      variant,
+      games: games.yes,
+      gamesLow: games.low,
+      note:
+        variant === "loop"
+          ? "Custom water loop instead of a cooler: CPU block, pump and reservoir, radiator with its fans, fittings, tubing and coolant, all from the cooling shelf."
+          : variant === "quiet"
+            ? "Case, CPU cooler and power supply are ones whose own names say Silent, Quiet or Low-Noise. The data has no decibel numbers, so this is not a measured noise level."
+            : variant === "creator"
+              ? "Same computer with 64 GB or more memory and 2 TB or more of storage, for big projects."
+              : "",
     };
     out.push(build);
     return build;
@@ -323,6 +350,34 @@ export function makeAiBuilds(items: BItem[], byId: Map<string, BItem>, score: (p
     const fair = cpus.filter((c) => c.price <= gpu.price);
     const made = sockets.map((socket) => push(model, gpu, tryCpu(gpu, fair.filter((c) => c.socket!.value === socket), {}), socket));
     if (!made.some((b) => b?.fullyChecked)) push(model, gpu, tryCpu(gpu, fair, { verifiedCooler: true }), "checked");
+  }
+  const standard = out.slice();
+  const cpuOf = (b: AiBuild) => byId.get(b.lines.find((l) => byId.get(l.id)?.slot === "cpu")!.id)!;
+  const gpuOf = (b: AiBuild) => byId.get(b.lines.find((l) => byId.get(l.id)?.slot === "gpu")!.id)!;
+  // Custom loops: the three highest-scoring builds on each socket get a loop version.
+  for (const socket of sockets) {
+    const top = standard.filter((b) => b.socket === socket).sort((a, b) => b.score - a.score || a.total - b.total).slice(0, 3);
+    for (const b of top) {
+      const lines = withLoop(b.lines, pool, byId);
+      if (lines) push(b.gpuModel, gpuOf(b), { cpu: cpuOf(b), lines }, socket, "loop");
+    }
+  }
+  // Quiet: for a light, a middle and a strong card, one build on each platform with quiet-named case, cooler and PSU.
+  const ranked = [...models.entries()].sort((a, b) => (a[1].power ?? 0) - (b[1].power ?? 0));
+  for (const target of [40, 60, 80]) {
+    const near = ranked.slice().sort((a, b) => Math.abs((a[1].power ?? 0) - target) - Math.abs((b[1].power ?? 0) - target)).slice(0, 4);
+    for (const amdSide of [true, false]) {
+      for (const [model, gpu] of near) {
+        const list = cpus.filter((c) => c.price <= gpu.price && c.socket!.value.startsWith("AM") === amdSide);
+        if (push(model, gpu, tryCpu(gpu, list, { quiet: true }), (amdSide ? "amd" : "intel") + "-" + target, "quiet")) break;
+      }
+    }
+  }
+  // Creator: builds with a card scored 60 or more get a 64 GB + 2 TB version.
+  for (const b of standard) {
+    if ((gpuOf(b).power ?? 0) < 60) continue;
+    const lines = withMoreRoom(b.lines, pool, byId);
+    if (lines) push(b.gpuModel, gpuOf(b), { cpu: cpuOf(b), lines }, b.socket, "creator");
   }
   return out.sort((a, b) => a.total - b.total);
 }
@@ -348,4 +403,81 @@ export const POWER_WORDS: { id: string; label: string; ranks: string[] }[] = [
 export function rankName(score: number): "Crystal" | "Gold" | "Silver" | "Bronze" | "Brown" {
   const n = Math.max(0, Math.min(100, Math.round(score)));
   return n >= 90 ? "Crystal" : n >= 75 ? "Gold" : n >= 55 ? "Silver" : n >= 35 ? "Bronze" : "Brown";
+}
+
+
+// ---------- Build styles: custom loop, quiet, creator ----------
+
+/** Words in a product's own name that say it is made to be quiet. The brand "be quiet!" alone doesn't count. */
+export const QUIET_WORDS = /\b(silent|quiet|low[- ]?noise|fanless|passive|zero ?rpm|noiseless|whisper|silence)\b/i;
+export function quietByName(name: string): boolean {
+  return QUIET_WORDS.test(name.replace(/be quiet!?/gi, ""));
+}
+
+const PACK_FREE = (i: BItem) => !i.open && !i.missingPrice && !i.fromPrice && !i.includes.length;
+
+/** Swap the cooler for a custom loop built from the cooling shelf. Null when the shelf can't make a full loop that passes the checks. */
+export function withLoop(lines: Line[], pool: BItem[], byId: Map<string, BItem>): Line[] | null {
+  const items = lines.map((l) => byId.get(l.id)!);
+  const cpu = items.find((i) => i.slot === "cpu");
+  if (!cpu?.socket) return null;
+  const parts = pool.filter((i) => PACK_FREE(i) && i.slot === "cooling-parts");
+  const role = (r: LoopRole) => parts.filter((i) => loopRole(i) === r);
+  const amd = cpu.socket.value.startsWith("AM");
+  const blocks = role("cpu-block");
+  const block =
+    cheapestBy(blocks.filter((b) => coolerSocketsFromText(b.name).includes(cpu.socket!.value))) ??
+    cheapestBy(blocks.filter((b) => !coolerSocketsFromText(b.name).length && !coolerBrandClash(b.name, cpu.socket!.value) && (amd ? /\bAMD\b/i : /\bINTEL\b/i).test(b.name)));
+  const pump = cheapestBy(role("pump-res"));
+  const wantMm = (cpu.power ?? 0) >= STRONG_CPU ? 360 : 240;
+  const rads = role("radiator").filter((r) => radiatorSpec(r.name).fans && radiatorSpec(r.name).fanMm);
+  const rad = cheapestBy(rads.filter((r) => radiatorSpec(r.name).mm === wantMm)) ?? cheapestBy(rads);
+  const coolant = cheapestBy(role("coolant"));
+  if (!block || !pump || !rad || !coolant) return null;
+  const spec = radiatorSpec(rad.name);
+  const fan = cheapestBy(pool.filter((i) => PACK_FREE(i) && i.slot === "fans" && fanSpec(i.name).single && fanSpec(i.name).mm === spec.fanMm));
+  if (!fan) return null;
+  const ports = 2 * 3;
+  let best: { tube: BItem; fit: BItem; fitQty: number; tubeQty: number; cost: number } | null = null;
+  for (const tube of role("tubing")) {
+    const t = tubeSpec(tube.name);
+    const len = tubeLengthMm(tube.name);
+    if (!t || t.od == null || !len) continue;
+    const tubeQty = Math.ceil(LOOP_TUBE_MM / len);
+    for (const fit of role("fitting")) {
+      const f = tubeSpec(fit.name);
+      if (!f || f.od == null || f.od !== t.od || (t.type && f.type && t.type !== f.type) || (t.id != null && f.id != null && t.id !== f.id)) continue;
+      const fitQty = Math.ceil(ports / fittingCount(fit.name));
+      const cost = tube.price * tubeQty + fit.price * fitQty;
+      if (!best || cost < best.cost) best = { tube, fit, fitQty, tubeQty, cost };
+    }
+  }
+  if (!best) return null;
+  const out: Line[] = lines.filter((l) => byId.get(l.id)?.slot !== "cooler").map((l) => ({ ...l }));
+  out.push({ id: block.id, qty: 1 }, { id: pump.id, qty: 1 }, { id: rad.id, qty: 1 }, { id: best.fit.id, qty: best.fitQty }, { id: best.tube.id, qty: best.tubeQty }, { id: coolant.id, qty: 1 }, { id: fan.id, qty: spec.fans! });
+  return out;
+}
+
+/** Build a creator version: 64 GB or more memory and 2 TB or more of SSD, the cheapest that still pass the checks. */
+export function withMoreRoom(lines: Line[], pool: BItem[], byId: Map<string, BItem>): Line[] | null {
+  const items = lines.map((l) => byId.get(l.id)!);
+  const board = items.find((i) => i.slot === "motherboard");
+  if (!board?.ram) return null;
+  const mem = cheapestBy(pool.filter((i) => i.slot === "memory" && easyOk(i) && i.ram?.value === board.ram!.value && (i.gb ?? 0) >= 64));
+  const ssd = cheapestBy(pool.filter((i) => i.slot === "storage" && easyOk(i) && (i.gb ?? 0) >= 2000));
+  if (!mem || !ssd) return null;
+  return lines.map((l) => {
+    const slot = byId.get(l.id)?.slot;
+    return slot === "memory" ? { id: mem.id, qty: 1 } : slot === "storage" ? { id: ssd.id, qty: 1 } : { ...l };
+  });
+}
+
+/** Game tags from the site's own game table (games.ts): the 1080p store estimate for the build's card and memory. */
+export function buildGames(lines: Line[], byId: Map<string, BItem>): { yes: string[]; low: string[] } {
+  const items = lines.map((l) => ({ item: byId.get(l.id)!, qty: l.qty }));
+  const gpu = items.find((p) => p.item.slot === "gpu")?.item;
+  const gb = items.filter((p) => p.item.slot === "memory").reduce((n, p) => n + (p.item.gb ?? 0) * p.qty, 0);
+  if (!gpu) return { yes: [], low: [] };
+  const split = gameSplit({ name: gpu.name, specs: gb + "GB RAM" });
+  return { yes: split.yes, low: split.low };
 }

@@ -207,6 +207,14 @@ function powerFor(cat: string, row: Row): { power: number | null; note: string }
   return { power: null, note: "No power score. This is not a speed category." };
 }
 
+/** Wattage from a power supply model number when the name has no "W" (RM750e, HX1500i, A850GS). Cables and adapters are skipped. */
+function psuModelWatts(upper: string): number | null {
+  if (/CABLE|EXTENSION|ADAPTER|SLEEVE|BRACKET/.test(upper)) return null;
+  const m = upper.match(/\b(?:RM|RMX|RMI|HX|HXI|SF|SFX|CX|CXM|TX|GX|A|MWE|V|PN|PF|PQ|AX|AXI)(\d{3,4})[A-Z]{0,2}\b/);
+  const n = m ? Number(m[1]) : NaN;
+  return n >= 300 && n <= 2000 && n % 50 === 0 ? n : null;
+}
+
 function take(rows: Row[], group: string, fallback?: string): StockItem[] {
   return rows.map((row) => {
     const kind = row.kind || "Other";
@@ -218,7 +226,7 @@ function take(rows: Row[], group: string, fallback?: string): StockItem[] {
     const mhz = num(upper.match(/(\d{4})\s*MHZ/)) ?? num(upper.match(/DDR[345]-?(\d{4})/));
     const ddr = /DDR5/.test(upper) ? "DDR5" : /DDR4/.test(upper) ? "DDR4" : /DDR3/.test(upper) ? "DDR3" : null;
     const gen = cat === "hdd" ? "HDD" : /GEN\s?5|PCIE\s?5/.test(upper) ? "Gen5" : /GEN\s?4|PCIE\s?4/.test(upper) ? "Gen4" : /GEN\s?3|PCIE\s?3/.test(upper) ? "Gen3" : /NVME|M\.2/.test(upper) ? "NVMe" : /SATA/.test(upper) ? "SATA" : null;
-    const watts = row.watt ?? num(upper.match(/(\d{3,4})\s*W\b/));
+    const watts = row.watt ?? num(upper.match(/(\d{3,4})\s*W\b/)) ?? (cat === "psu" ? psuModelWatts(upper) : null);
     const cmr = /\bCMR\b/.test(upper) ? true : /\bSMR\b/.test(upper) ? false : null;
     const vram = cat === "gpu" ? num(upper.match(/(\d+)\s*GB/)) : null;
     const hz = num(upper.match(/(\d{2,3})\s*HZ/));
@@ -243,7 +251,8 @@ function take(rows: Row[], group: string, fallback?: string): StockItem[] {
       cat,
       title: TITLE.get(cat) ?? cat,
       kind,
-      open: Boolean(row.open) || /open\s?box/i.test(name),
+      // An item code ending in OB is the store's open-box code, even when the name doesn't say so.
+      open: Boolean(row.open) || /open\s?box/i.test(name) || /OB$/.test(String(row.itemCode ?? "")),
       updated: row.updated || fallback || null,
       dateNote: row.updated ? "Checked on this product" : fallback ? "Shelf import, not a separate check" : "Unknown",
       stale: Boolean(updatedAt && updatedAt < STALE_BEFORE),
