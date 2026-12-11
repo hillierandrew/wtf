@@ -96,7 +96,7 @@ export function money(n: number): string {
 
 export function isJunk(part: Part, allowOpenBox: boolean): boolean {
   const blob = `${part.name} ${part.brand}`;
-  if (/sodimm|so-dimm|laptop|\becc\b|surveillance|\bpurple\b|(^|\s)ican\b/i.test(blob)) return true;
+  if (/sodimm|so-dimm|laptop|\becc\b|surveillance|\bpurple\b/i.test(blob)) return true;
   if (part.price < 12) return true;
   if (!allowOpenBox && /open\s?box|\[openbox\]/i.test(blob)) return true;
   return false;
@@ -720,7 +720,7 @@ export function dealLines(price: number, score: number, room: number): string[] 
   return [
     `${deal.name}. ${money(price)} ÷ ${score} = ${money(deal.per)} per point.`,
     "Steal is $14 or less per point. Fair is $22 or less. Full is $32 or less. Stretch is above that.",
-    "This is this store's rule for a whole computer. It is not a Canada-wide price survey.",
+    "This is this store's rule for a whole computer. It is not a survey of other stores.",
     `Upgrade room on the power score is ${room}. ${roomLine}`,
     `TLDR: ${deal.say} ${money(deal.per)} per point. Power is a different rank. This one is only the price.`,
   ];

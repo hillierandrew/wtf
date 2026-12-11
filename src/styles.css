@@ -208,3 +208,70 @@
     animation: none;
   }
 }
+
+/* Store 2222 (PC builder) colours: a navy, royal blue and yellow scheme.
+   Navy #01155a (header), deep navy #00205c, royal blue #1b4ac5 (links, accents), yellow #f8d000 (highlights), pale blues #eef2fc / #e3e9f8.
+   Only the 2222 screens carry the store-2222 class, so every other store keeps its own colours. */
+.store-2222 {
+  --color-bg: #eef2fc;
+  --color-elevated: #ffffff;
+  --color-subtle: #e3e9f8;
+  --color-fg: #00163f;
+  --color-muted: #2b3556;
+  --color-faint: #515151;
+  --color-line: #c3cfee;
+  --color-accent: #1b4ac5;
+  --color-accent-fg: #01155a;
+  --color-danger: #9b3a32;
+  --color-ok: #2f6b4f;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+html[data-theme="night"] .store-2222 {
+  --color-bg: #00112f;
+  --color-elevated: #01155a;
+  --color-subtle: #0a2470;
+  --color-fg: #f2f5ff;
+  --color-muted: #c3cff0;
+  --color-faint: #9fb0de;
+  --color-line: #2a3f86;
+  --color-accent: #f8d000;
+  --color-accent-fg: #01155a;
+  --color-danger: #f0a8a2;
+  --color-ok: #8dceb0;
+}
+.store-2222 .bg-accent {
+  background-color: #f8d000;
+}
+.store-2222 :focus-visible {
+  outline-color: #1b4ac5;
+}
+html[data-theme="night"] .store-2222 :focus-visible {
+  outline-color: #f8d000;
+}
+.store-2222 ::selection {
+  background: #f8d00055;
+  color: var(--color-fg);
+}
+.store-2222 .s2222-head {
+  background: #01155a;
+  border-color: #01155a;
+  color: #ffffff;
+}
+.store-2222 .s2222-head .text-muted {
+  color: #cbd6f5;
+}
+.store-2222 .s2222-head h1 {
+  color: #f8d000;
+}
+.store-2222 .s2222-head [role="tab"][aria-selected="true"] {
+  color: #00163f;
+  border-color: #f8d000;
+  border-top: 3px solid #f8d000;
+}
+html[data-theme="night"] .store-2222 .s2222-head [role="tab"][aria-selected="true"] {
+  color: #f2f5ff;
+}
+.store-2222 .s2222-head [role="tab"][aria-selected="false"] {
+  color: #cbd6f5;
+}

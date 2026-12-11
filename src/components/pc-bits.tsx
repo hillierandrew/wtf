@@ -6,7 +6,7 @@ import type { ShelfItem } from "@/lib/pc-parts";
 export const STATUS_LABEL: Record<Status, string> = { conflict: "Conflict", check: "Double-check", ok: "Matches", unknown: "Not checked" };
 export const STATUS_TONE: Record<Status, string> = {
   conflict: "border-danger/50 bg-danger/10 text-danger",
-  check: "border-amber-500/60 bg-amber-500/15 text-fg",
+  check: "border-[#f8d000] bg-[#f8d000]/20 text-fg",
   ok: "border-ok/50 bg-ok/10 text-ok",
   unknown: "border-line bg-subtle text-muted",
 };

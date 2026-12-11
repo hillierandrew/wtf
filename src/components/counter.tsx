@@ -6,6 +6,7 @@ import QRCode from "qrcode";
 import { CAT_LABEL, PARTS, explainPart, fitWhy, includedParts, isJunk, money, partScore, rankFrom, reconcile, spendOf, tagsOf, type Build, type Category, type Part } from "@/lib/catalog";
 import { listText, partLine } from "@/components/copy-list";
 import { copyToClipboard, itemCodesText } from "@/lib/codes";
+import { QrButton } from "@/components/qr-button";
 import { RankBadge } from "@/components/rank";
 
 const FROM_CPU: Category[] = ["cpu", "motherboard", "memory", "gpu", "storage", "cooler", "psu", "case", "monitor"];
@@ -432,6 +433,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
             <button type="button" onClick={copy} className="h-11 w-full rounded-full bg-[#161616] text-base font-semibold text-white">
               {copied ? "Copied" : "Copy build"}
             </button>
+            <QrButton text={itemCodesText([...deals, ...extras])} className="mt-2 h-11 w-full rounded-full border border-[#161616] bg-white text-base font-semibold text-[#161616]" />
             {ideas.length ? <p className="text-sm text-[#333]">Still easy to add: {ideas.map((item) => CAT_LABEL[item].toLowerCase()).join(", ")}.</p> : <p className="text-sm text-[#333]">That is a whole computer. A keyboard is the next thing they will ask for.</p>}
           </div>
         ) : null}

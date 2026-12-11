@@ -334,7 +334,7 @@ function attachDeals(items: StockItem[]) {
         name: deal.name,
         per: deal.per,
         unit: "per power point",
-        say: `${deal.say} Store rule: price ÷ power score. Steal is $14 or less, Fair is $22 or less, Full is $32 or less, Stretch is above that. Not a Canada-wide survey.`,
+        say: `${deal.say} Store rule: price ÷ power score. Steal is $14 or less, Fair is $22 or less, Full is $32 or less, Stretch is above that. Not a survey of other stores.`,
       };
       continue;
     }

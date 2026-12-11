@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CodeLabel, useShowCodes } from "@/components/item-code";
 import { Prices } from "@/components/prices";
 import { copyToClipboard } from "@/lib/codes";
+import { QrButton } from "@/components/qr-button";
 import {
   addPart,
   buildText,
@@ -225,8 +226,8 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
   const checksFor = (id: string) => checks.filter((c) => c.ids.includes(id) && c.status !== "ok");
 
   return (
-    <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-bg text-fg">
-      <header className="shrink-0 border-b border-line px-4 pt-3">
+    <div className="store-2222 flex h-dvh min-h-0 flex-col overflow-hidden bg-bg text-fg">
+      <header className="s2222-head shrink-0 border-b border-line px-4 pt-3">
         <div className="flex items-center justify-between gap-3">
           <button type="button" onClick={onLock} className="text-base text-muted" data-testid="lock">
             Lock
@@ -461,6 +462,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                   <button type="button" disabled={!lines.length} onClick={() => copy(orderCodesText(lines, SHELF_BY_ID), "Item codes copied")} className="h-11 rounded-xl bg-accent text-sm font-medium text-accent-fg disabled:opacity-40">
                     Copy list
                   </button>
+                  <QrButton text={orderCodesText(lines, SHELF_BY_ID)} className="h-11 rounded-xl border border-line bg-elevated text-sm font-medium" />
                   <button type="button" disabled={!lines.length} onClick={share} className="h-11 rounded-xl border border-line text-sm disabled:opacity-40">
                     Share
                   </button>

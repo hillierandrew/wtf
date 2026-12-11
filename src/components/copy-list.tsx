@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CATS, type Build, type Part } from "@/lib/catalog";
 import type { CodeRef } from "@/lib/codes";
 import { copyToClipboard, itemCodesText } from "@/lib/codes";
+import { QrButton } from "@/components/qr-button";
 
 export function partLine(part: { brand?: string; name: string }) {
   const name = part.name.replace(/\(open\s?box\)/i, "").trim();
@@ -48,14 +49,16 @@ export function buildRefs(build: Build): CodeRef[] {
 export function CopyList({ names, codes, items, className }: { title?: string; names: string[]; codes?: string[]; items?: CodeRef[]; className?: string }) {
   const [done, setDone] = useState(false);
   if (!names.length && !codes?.length) return null;
+  const text = codes ? codes.map((c) => c.trim()).filter(Boolean).join(", ") : itemCodesText(items ?? names);
   return (
+    <>
     <button
       type="button"
       className={className ?? "mt-3 h-11 w-full rounded-xl border border-line text-sm"}
       onClick={async (event) => {
         event.stopPropagation();
         try {
-          const ok = await copyToClipboard(codes ? codes.map((c) => c.trim()).filter(Boolean).join(", ") : itemCodesText(items ?? names));
+          const ok = await copyToClipboard(text);
           if (!ok) return;
           setDone(true);
           window.setTimeout(() => setDone(false), 1400);
@@ -66,6 +69,8 @@ export function CopyList({ names, codes, items, className }: { title?: string; n
     >
       {done ? "Copied" : "Copy list"}
     </button>
+    <QrButton text={text} />
+    </>
   );
 }
 

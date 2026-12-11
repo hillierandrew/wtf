@@ -1,4 +1,5 @@
 import { Prices } from "@/components/prices";
+import { QrButton } from "@/components/qr-button";
 import { copyToClipboard, itemCodesText, type CodeRef } from "@/lib/codes";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -523,6 +524,7 @@ function PartsBlock({
       <button type="button" onClick={onCopy} className="press mt-3 h-14 w-full rounded-2xl bg-accent text-lg font-medium text-accent-fg">
         {copied ? "Copied" : "Copy the parts"}
       </button>
+      <QrButton text={itemCodesText(ORDER.flatMap((key) => (build[key] ? [build[key] as CodeRef] : [])))} className="press mt-2 h-12 w-full rounded-2xl border border-line bg-elevated text-base font-medium" />
     </section>
   );
 }
@@ -562,6 +564,7 @@ function PreBlock({
       <button type="button" onClick={onCopy} className="press mt-3 h-14 w-full rounded-2xl border border-line bg-elevated text-lg font-medium">
         {copied ? "Copied" : "Copy this computer"}
       </button>
+      <QrButton text={itemCodesText([part])} className="press mt-2 h-12 w-full rounded-2xl border border-line bg-elevated text-base font-medium" />
     </section>
   );
 }

@@ -38,12 +38,12 @@ function key(name: string): string {
   return name.replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-/** Name with case, spacing, punctuation and the Hello Kitty / iCAN / ARMOURY / iHK / iSmart renaming removed. */
+/** Name with case, spacing, punctuation and the Hello Kitty / iHK / iSmart renaming removed. */
 export function normName(name: string): string {
   return name
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/\b(ican|armoury|ismart|ihk)\b/g, "hello kitty")
+    .replace(/\b(ismart|ihk)\b/g, "hello kitty")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }

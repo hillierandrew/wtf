@@ -50,6 +50,7 @@ import { extrasFromIds, partsFrom, useBench } from "@/lib/store";
 import { RankBadge } from "@/components/rank";
 import { partLine } from "@/components/copy-list";
 import { copyToClipboard, itemCodesText } from "@/lib/codes";
+import { QrButton } from "@/components/qr-button";
 import { SortRow } from "@/components/sorts";
 import { ThemeToggle, usePane } from "@/lib/theme";
 
@@ -198,7 +199,7 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
     go(idx === -1 ? REVIEW : idx);
   }
 
-  async function copy() {
+  function listedParts() {
     const covered = coveredByBundle(build);
     const parts: { brand: string; name: string }[] = [];
     if (build.prebuilt) {
@@ -214,6 +215,11 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
       }
       parts.push(...extras.memory, ...extras.storage, ...extras.monitor);
     }
+    return parts;
+  }
+
+  async function copy() {
+    const parts = listedParts();
     // Copies only the item codes, separated by commas.
     try {
       if (!(await copyToClipboard(itemCodesText(parts)))) throw new Error("copy failed");
@@ -368,6 +374,7 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
             extras={extras}
             onJump={go}
             onCopy={copy}
+            qrText={itemCodesText(listedParts())}
             onClear={() => {
               clear();
               go(0);
@@ -635,6 +642,7 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
         >
           Back
         </button>
+        {reviewing ? <QrButton text={itemCodesText(listedParts())} className="h-14 shrink-0 rounded-2xl border border-line px-4 text-base" /> : null}
           <button
             type="button"
             onClick={() => (reviewing ? copy() : go(ai ? REVIEW : nextIndex(build, cat)))}
@@ -1241,6 +1249,7 @@ function Review({
   extras,
   onJump,
   onCopy,
+  qrText,
   onClear,
   onApply,
   onSave,
@@ -1255,6 +1264,7 @@ function Review({
   extras: ReturnType<typeof extrasFromIds>;
   onJump: (step: number) => void;
   onCopy: () => void;
+  qrText: string;
   onClear: () => void;
   onApply: (budget: (typeof BUDGETS)[number]) => void;
   onSave: () => void;
@@ -1429,6 +1439,7 @@ function Review({
         <button type="button" onClick={onCopy} className="h-11 flex-1 rounded-lg border border-line text-sm">
           {copied ? "Copied" : "Copy list"}
         </button>
+        <QrButton text={qrText} className="h-11 rounded-lg border border-line px-3 text-sm" />
         <button type="button" onClick={onClear} className="h-11 rounded-lg border border-line px-3 text-sm text-muted">
           Clear
         </button>

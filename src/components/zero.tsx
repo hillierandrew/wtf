@@ -1,5 +1,6 @@
 import { Prices } from "@/components/prices";
 import { copyToClipboard, itemCodesText } from "@/lib/codes";
+import { QrButton } from "@/components/qr-button";
 import { useMemo, useState } from "react";
 import laptopsRaw from "@/data/laptops.json";
 import { PARTS, isJunk, money, type Part } from "@/lib/catalog";
@@ -276,6 +277,7 @@ export function Zero({ onLock }: { onLock: () => void }) {
               <button type="button" onClick={() => void copyName()} className="press mt-4 h-14 w-full rounded-2xl bg-accent text-lg font-medium text-accent-fg">
                 {copied ? "Copied" : "Copy the name"}
               </button>
+              <QrButton text={itemCodesText([pick])} className="press mt-2 h-12 w-full rounded-2xl border border-line bg-elevated text-base font-medium" />
             </section>
             <section className="rounded-3xl border border-line bg-elevated p-5">
               <h3 className="font-display text-2xl">What you buy</h3>

@@ -1,3 +1,4 @@
+import { QrButton } from "@/components/qr-button";
 import { useMemo, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
 import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
@@ -127,7 +128,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
         <span data-testid="easy-top" />
         <Progress lines={lines} current="done" onJump={go} />
         {missing ? (
-          <div className="rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 p-4">
+          <div className="rounded-2xl border-2 border-[#f8d000] bg-[#f8d000]/15 p-4">
             <p className="text-lg font-semibold">Almost! You still need a {STEP_WORDS[missing].title.toLowerCase()}.</p>
             <button type="button" onClick={() => go(missing)} className={PRIMARY + " mt-3"}>
               Pick it now
@@ -164,6 +165,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
         <button type="button" onClick={() => tools.copy(orderCodesText(lines, SHELF_BY_ID), "Order list copied")} className={PRIMARY} data-testid="copy-order">
           📋 Copy my order list
         </button>
+        <QrButton text={orderCodesText(lines, SHELF_BY_ID)} className="min-h-12 w-full rounded-2xl border-2 border-line bg-elevated text-base font-semibold" />
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={tools.share} className={SECOND}>
             Share
