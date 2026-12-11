@@ -1,5 +1,5 @@
 import { CodeLabel, useShowCodes } from "@/components/item-code";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { rankFrom } from "@/lib/catalog";
 import { compareStock, stockFacts, stockSummary, sortsFor, STOCK, type PriceSort, type StockItem } from "@/lib/stock";
 
@@ -8,11 +8,34 @@ function moneyLabelSafe(item: StockItem) {
 }
 
 const SUMMARY = stockSummary();
-const CATS = SUMMARY.cats;
+const BASE_CATS = SUMMARY.cats;
+type Extra = { items: StockItem[]; cats: { id: string; title: string; count: number }[] };
+let extraCache: Extra | null = null;
+// The whole-store catalog (every department) loads after the page, in its own file.
+function loadExtra(): Promise<Extra> {
+  if (extraCache) return Promise.resolve(extraCache);
+  return import("@/lib/store-extra").then((m) => (extraCache = { items: m.EXTRA, cats: m.EXTRA_CATS }));
+}
 
 export function Prices({ onClose, title = "Prices", blurb = "One search for the whole shelf. Power is speed. Deal is the price. They are not the same number.", placeholder = "RTX 4070, 2TB NVMe, DDR5 6000, 7200RPM" }: { onClose: () => void; title?: string; blurb?: string; placeholder?: string }) {
   const showCodes = useShowCodes();
-  const [picked, setPicked] = useState<string[]>(CATS.map((cat) => cat.id));
+  const [extra, setExtra] = useState<Extra | null>(extraCache);
+  const CATS = useMemo(() => [...BASE_CATS, ...(extra?.cats ?? [])], [extra]);
+  const ALL = useMemo(() => (extra ? [...STOCK, ...extra.items] : STOCK), [extra]);
+  const TOTAL = ALL.length;
+  const [picked, setPicked] = useState<string[]>(() => [...BASE_CATS, ...(extraCache?.cats ?? [])].map((cat) => cat.id));
+  useEffect(() => {
+    if (extra) return;
+    let live = true;
+    loadExtra().then((loaded) => {
+      if (!live) return;
+      setPicked((ids) => (ids.length === BASE_CATS.length ? [...ids, ...loaded.cats.map((cat) => cat.id)] : ids));
+      setExtra(loaded);
+    });
+    return () => {
+      live = false;
+    };
+  }, [extra]);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<PriceSort>("price-asc");
   const [budget, setBudget] = useState("");
@@ -38,7 +61,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
     const q = query.trim().toLowerCase();
     const words = q.split(/\s+/).filter(Boolean);
     const max = Number(budget);
-    return STOCK.filter((item) => {
+    return ALL.filter((item) => {
       if (!chosen.has(item.cat)) return false;
       if (hideOpen && item.open) return false;
       if (onlyMissing && !item.missingPrice) return false;
@@ -52,10 +75,10 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
       if (words.length && !words.every((word) => item.blob.includes(word))) return false;
       return true;
     }).sort((a, b) => compareStock(a, b, sortId));
-  }, [picked, query, sortId, budget, hideOpen, rank, deal, onlyMissing, onlyStale, cmr, narrowed]);
+  }, [ALL, picked, query, sortId, budget, hideOpen, rank, deal, onlyMissing, onlyStale, cmr, narrowed]);
 
   const shown = matches.slice(0, limit);
-  const current = STOCK.find((item) => item.id === openId) ?? null;
+  const current = ALL.find((item) => item.id === openId) ?? null;
 
   function toggle(id: string) {
     setLimit(40);
@@ -195,13 +218,13 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
         ) : null}
 
         <button type="button" onClick={() => setCountsOpen((value) => !value)} className="mt-4 text-left text-sm text-muted">
-          {SUMMARY.total} products · {SUMMARY.priced} with a price · {SUMMARY.missing} missing · {SUMMARY.stale} stale · newest price check {SUMMARY.newest}
+          {TOTAL} products{extra ? "" : " (loading every department…)"} · {SUMMARY.priced} PC-shelf prices · {SUMMARY.missing} missing · {SUMMARY.stale} stale · newest price check {SUMMARY.newest}
         </button>
         {countsOpen ? (
           <ul className="mt-2 space-y-1 text-sm">
             <li>Inventory import {SUMMARY.inventoryImport}. Duplicate rows hidden: {SUMMARY.duplicatesRemoved}. Unknown date: {SUMMARY.unknownDate}.</li>
             <li>A price is stale when the check is before {SUMMARY.oldest === "Unknown" ? "a known date" : "2026-11-12"}.</li>
-            {SUMMARY.cats.map((cat) => (
+            {CATS.map((cat) => (
               <li key={cat.id}>
                 {cat.title}: {cat.count}
               </li>
@@ -260,7 +283,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
                       {item.stale ? <span className="ml-2 text-xs text-red-700">Stale</span> : null}
                       <CodeLabel code={item.itemCode} className="block text-xs text-muted" />
                     </td>
-                    <td className="px-3 py-2">{item.title}</td>
+                    <td className="px-3 py-2">{item.title}{item.availability ? " · " + item.kind : ""}</td>
                     <td className="px-3 py-2 tabular-nums">{moneyLabelSafe(item)}</td>
                     <td className="px-3 py-2">{item.unitAmount == null ? "—" : `${moneyLabel(item.unitAmount)} ${item.unitLabel}`}</td>
                     <td className="px-3 py-2">{item.power == null ? "—" : `${rankFrom(item.power).name} ${item.power}`}</td>
@@ -276,7 +299,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
             {shown.map((item) => (
               <li key={item.id}>
                 <button type="button" onClick={() => setOpenId(item.id)} className="w-full rounded-2xl border border-line bg-elevated px-4 py-3 text-left">
-                  <span className="text-xs text-muted">{item.title}{item.open ? " · Open box" : ""}{item.stale ? " · Stale price" : ""}</span>
+                  <span className="text-xs text-muted">{item.title}{item.availability ? " · " + item.kind + " · " + item.availability : ""}{item.open ? " · Open box" : ""}{item.stale ? " · Stale price" : ""}</span>
                   <span className="mt-1 block text-lg font-medium leading-snug">{item.name}</span>
                   <CodeLabel code={item.itemCode} className="mt-1 block text-xs text-muted" />
                   <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
@@ -290,7 +313,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
             ))}
           </ul>
         )}
-        {matches.length === 0 ? <p className="mt-6 text-base text-muted">{narrowed ? "Nothing matches. Clear a filter or pick more categories." : `Search a name, set a budget, or turn a category off. All ${SUMMARY.total} products stay in the search.`}</p> : null}
+        {matches.length === 0 ? <p className="mt-6 text-base text-muted">{narrowed ? "Nothing matches. Clear a filter or pick more categories." : `Search a name, set a budget, or turn a category off. All ${TOTAL} products stay in the search.`}</p> : null}
         {limit < matches.length ? (
           <button type="button" onClick={() => setLimit((value) => value + 40)} className="mt-4 h-12 w-full rounded-2xl border border-line text-base">
             Show more ({matches.length - limit} left)
