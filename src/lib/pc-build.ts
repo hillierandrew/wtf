@@ -641,6 +641,22 @@ export function buildText(lines: Line[], byId: Map<string, BItem>): string {
 }
 
 
+/** The order list for copying in store 2222: only the item codes, separated by commas, in the order the finish screen shows the parts.
+ *  A part with quantity above 1 repeats its code once per unit. Parts with no item code are left out (never a name or product id). */
+export function orderCodesText(lines: Line[], byId: Map<string, BItem>): string {
+  const codes: string[] = [];
+  for (const slot of SLOTS) {
+    for (const line of lines) {
+      const item = byId.get(line.id);
+      if (!item || item.slot !== slot.id) continue;
+      const code = item.itemCode?.trim();
+      if (!code) continue;
+      for (let n = 0; n < Math.max(1, line.qty); n++) codes.push(code);
+    }
+  }
+  return codes.join(", ");
+}
+
 // ---------- Custom loops ----------
 // Loop parts live on the cooling shelf ("Cooling parts" slot). Their role, tube size, radiator size and fan count are
 // read from the product name only. When a name doesn't say, the check says the fit isn't in the data.

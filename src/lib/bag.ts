@@ -1,7 +1,8 @@
 import { create } from "zustand";
 import { partLine } from "@/components/copy-list";
+import { itemCodeFor } from "@/lib/codes";
 
-export type BagLine = { id: string; name: string; price: number; rule: string };
+export type BagLine = { id: string; name: string; price: number; rule: string; itemCode?: string | null };
 
 const KEY = "drew-bag";
 
@@ -66,19 +67,19 @@ export const useBag = create<BagState>((set, get) => ({
 }));
 
 export function partBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `part:${part.id}`, name: partLine(part), price: part.price, rule };
+  return { id: `part:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
 }
 
 export function lapBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `lap:${part.id}`, name: partLine(part), price: part.price, rule };
+  return { id: `lap:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
 }
 
 export function keyBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `key:${part.id}`, name: partLine(part), price: part.price, rule };
+  return { id: `key:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
 }
 
 export function simBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `sim:${part.id}`, name: partLine(part), price: part.price, rule };
+  return { id: `sim:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
 }
 
 export type Scored = { id: string; name: string; price: number; score: number; brand?: string; itemCode?: string | null };

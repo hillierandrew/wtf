@@ -1,4 +1,5 @@
 import { Prices } from "@/components/prices";
+import { copyToClipboard, itemCodesText } from "@/lib/codes";
 import { useMemo, useState } from "react";
 import laptopsRaw from "@/data/laptops.json";
 import { PARTS, isJunk, money, type Part } from "@/lib/catalog";
@@ -184,7 +185,7 @@ export function Zero({ onLock }: { onLock: () => void }) {
     if (!pick || !job) return;
     const text = [headline(job, pick), pick.name, money(pick.price), "Already built. Do not buy parts."].join("\n");
     try {
-      await navigator.clipboard.writeText(text);
+      if (!(await copyToClipboard(itemCodesText([pick.name])))) throw new Error("copy failed");
       setCopied(true);
     } catch {
       setCopied(false);

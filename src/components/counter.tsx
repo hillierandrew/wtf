@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import QRCode from "qrcode";
 import { CAT_LABEL, PARTS, explainPart, fitWhy, includedParts, isJunk, money, partScore, rankFrom, reconcile, spendOf, tagsOf, type Build, type Category, type Part } from "@/lib/catalog";
 import { listText, partLine } from "@/components/copy-list";
+import { copyToClipboard, itemCodesText } from "@/lib/codes";
 import { RankBadge } from "@/components/rank";
 
 const FROM_CPU: Category[] = ["cpu", "motherboard", "memory", "gpu", "storage", "cooler", "psu", "case", "monitor"];
@@ -227,7 +228,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(text);
+      if (!(await copyToClipboard(itemCodesText([...deals.map((deal) => deal.name), ...extras.map((part) => part.name)])))) throw new Error("copy failed");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1400);
     } catch {

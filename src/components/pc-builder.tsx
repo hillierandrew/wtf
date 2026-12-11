@@ -4,6 +4,7 @@ import { Prices } from "@/components/prices";
 import {
   addPart,
   buildText,
+  orderCodesText,
   candidateStatus,
   checkBuild,
   coveredBy,
@@ -458,7 +459,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-2">
-                  <button type="button" disabled={!lines.length} onClick={() => copy(buildText(lines, SHELF_BY_ID), "Build list copied")} className="h-11 rounded-xl bg-accent text-sm font-medium text-accent-fg disabled:opacity-40">
+                  <button type="button" disabled={!lines.length} onClick={() => copy(orderCodesText(lines, SHELF_BY_ID), "Item codes copied")} className="h-11 rounded-xl bg-accent text-sm font-medium text-accent-fg disabled:opacity-40">
                     Copy list
                   </button>
                   <button type="button" disabled={!lines.length} onClick={share} className="h-11 rounded-xl border border-line text-sm disabled:opacity-40">

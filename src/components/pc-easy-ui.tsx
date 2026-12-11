@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
 import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
-import { buildText, checkBuild, coveredBy, money, shortName, SLOT_BY_ID, SLOTS, summaryHeadline, totals, type Line, type SlotId } from "@/lib/pc-build";
+import { orderCodesText, checkBuild, coveredBy, money, shortName, SLOT_BY_ID, SLOTS, summaryHeadline, totals, type Line, type SlotId } from "@/lib/pc-build";
 import { BUDGETS, nextStep, PLAY_GAMES, POWER_WORDS, progress, rankName, recommend, STEP_WORDS, STEPS, type AiBuild, type Pick } from "@/lib/pc-easy";
 import { AI_BUILDS, SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
 
@@ -161,7 +161,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
           </ul>
         </div>
         <p className="text-base">To order, copy this list and give it to the store. The item codes tell them exactly which parts you mean.</p>
-        <button type="button" onClick={() => tools.copy(buildText(lines, SHELF_BY_ID), "Order list copied")} className={PRIMARY} data-testid="copy-order">
+        <button type="button" onClick={() => tools.copy(orderCodesText(lines, SHELF_BY_ID), "Order list copied")} className={PRIMARY} data-testid="copy-order">
           📋 Copy my order list
         </button>
         <div className="grid grid-cols-2 gap-2">

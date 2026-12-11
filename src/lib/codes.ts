@@ -52,3 +52,39 @@ export function itemCodeFor(name: string): string | null {
   const found = codesFor(name);
   return found && found.itemCodes.length === 1 ? found.itemCodes[0] : null;
 }
+
+/** Item codes for copying, comma separated, one per entry in the order given (repeat an entry to repeat its code).
+ *  Entries with no known item code, or a name shared by products with different codes, are left out.
+ *  Never falls back to a name or product id. Copying does not display anything. */
+export function itemCodesText(names: Iterable<string>): string {
+  const codes: string[] = [];
+  for (const name of names) {
+    const code = itemCodeFor(name)?.trim();
+    if (code) codes.push(code);
+  }
+  return codes.join(", ");
+}
+
+/** Copy text to the clipboard, with a hidden-textarea fallback when the clipboard API is refused. */
+export async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    /* fall through */
+  }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}

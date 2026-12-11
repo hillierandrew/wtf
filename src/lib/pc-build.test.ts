@@ -14,6 +14,7 @@ import {
   encodeBuild,
   formsFromText,
   missingSlots,
+  orderCodesText,
   removePart,
   sanitize,
   setQty,
@@ -258,6 +259,17 @@ describe("build edits and totals", () => {
     const text = buildText([{ id: "c", qty: 1 }], map(coded));
     assert.match(text, /CPU: AMD Ryzen 7 9800X3D \| Item code: CPAMD00298 \| \$619\.99/);
     assert.match(text, /Total: \$619\.99/);
+  });
+  it("order codes are only the item codes, comma separated, in finish-screen order", () => {
+    const cpu = item("c", "cpu", { name: "AMD Ryzen 7 9800X3D", itemCode: "CPAMD00298" });
+    const board = item("m", "motherboard", { name: "MSI board", itemCode: "MBSMSI00337" });
+    const fan = item("f", "fans", { name: "Fan 3 pack", itemCode: "MELEX00130" });
+    const gpu = item("g", "gpu", { name: "No code card", itemCode: null });
+    const m = map(cpu, board, fan, gpu);
+    const lines: Line[] = [{ id: "f", qty: 3 }, { id: "g", qty: 1 }, { id: "m", qty: 1 }, { id: "c", qty: 1 }];
+    assert.equal(orderCodesText(lines, m), "CPAMD00298, MBSMSI00337, MELEX00130, MELEX00130, MELEX00130");
+    assert.equal(orderCodesText([{ id: "g", qty: 1 }], m), "");
+    assert.equal(orderCodesText([], m), "");
   });
 });
 

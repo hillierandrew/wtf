@@ -506,7 +506,7 @@ export function Sim({ onLeave, look = "paper" }: { onLeave?: () => void; look?: 
               ))}
             </ul>
             {qr ? <img src={qr} alt="QR code for this sim list" className="mx-auto mt-2 size-36 rounded-xl bg-white p-2" /> : null}
-            <CopyList title={title || "Sim"} names={picked.map((item) => partLine(item))} />
+            <CopyList title={title || "Sim"} names={picked.map((item) => item.name)} />
           </>
         ) : null}
       </aside>

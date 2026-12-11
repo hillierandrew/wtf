@@ -49,6 +49,7 @@ import {
 import { extrasFromIds, partsFrom, useBench } from "@/lib/store";
 import { RankBadge } from "@/components/rank";
 import { partLine } from "@/components/copy-list";
+import { copyToClipboard, itemCodesText } from "@/lib/codes";
 import { SortRow } from "@/components/sorts";
 import { ThemeToggle, usePane } from "@/lib/theme";
 
@@ -213,9 +214,9 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
       }
       parts.push(...extras.memory, ...extras.storage, ...extras.monitor);
     }
-    const lines = ["Build", ...parts.map((part, index) => `${index + 1}. ${partLine(part)}`)];
+    // Copies only the item codes, separated by commas.
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      if (!(await copyToClipboard(itemCodesText(parts.map((part) => part.name))))) throw new Error("copy failed");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {

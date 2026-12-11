@@ -121,7 +121,7 @@ export function BagDock({ lift = false }: { lift?: boolean }) {
               ))}
             </ol>
             {qr && lines.length ? <img src={qr} alt="QR code for this cart" className="mx-auto mt-3 size-36 rounded-xl bg-white p-2" /> : null}
-            <CopyList title="Cart" names={lines.map((line) => line.name)} className="mt-3 h-12 w-full rounded-full bg-[#d6ff4a] text-base font-semibold text-[#111]" />
+            <CopyList title="Cart" names={lines.map((line) => line.name)} codes={lines.flatMap((line) => { const code = line.itemCode !== undefined ? line.itemCode : itemCodeFor(line.name); return code ? [code] : []; })} className="mt-3 h-12 w-full rounded-full bg-[#d6ff4a] text-base font-semibold text-[#111]" />
           </div>
         ) : null}
       </div>

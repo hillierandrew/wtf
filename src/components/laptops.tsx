@@ -420,7 +420,7 @@ export function Laptops({ onLeave }: { onLeave: () => void }) {
             </button>
           ) : null}
         </div>
-        {choice ? <CopyList title="Laptop" names={[partLine(choice)]} /> : null}
+        {choice ? <CopyList title="Laptop" names={[choice.name]} /> : null}
       </aside>
     </div>
   );

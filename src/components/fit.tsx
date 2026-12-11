@@ -1,4 +1,5 @@
 import { Prices } from "@/components/prices";
+import { copyToClipboard, itemCodesText } from "@/lib/codes";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   PARTS,
@@ -280,19 +281,18 @@ export function Fit({ onLock }: { onLock: () => void }) {
 
   async function copySide(side: Side) {
     if (!plan || !job) return;
-    const lines: string[] = [JOBS.find((item) => item.id === job)?.title ?? "Computer", ""];
+    // Copies only the item codes, separated by commas.
+    const names: string[] = [];
     if (side === "pre" && plan.pre) {
-      lines.push("Finished computer", plan.pre.part.name, money(plan.pre.part.price), ...inside(plan.pre.part.name));
+      names.push(plan.pre.part.name);
     } else {
-      lines.push("Parts", `Parts ${money(plan.partsTotal)}`, `Windows about ${money(WINDOWS)} extra`, `About ${money(plan.landed)} with Windows`);
       for (const key of ORDER) {
         const part = plan.build[key];
-        if (!part) continue;
-        lines.push(`${PIECE[key].title}: ${shortName(part)} — ${money(part.price)}`);
+        if (part) names.push(part.name);
       }
     }
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      if (!(await copyToClipboard(itemCodesText(names)))) throw new Error("copy failed");
       setCopied(side);
     } catch {
       setCopied(null);
