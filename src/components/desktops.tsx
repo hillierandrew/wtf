@@ -3,7 +3,7 @@ import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Search, X } from "lucide-react";
 import { PARTS, careerPicks, dealFrom, explainBuild, explainPart, machineScore, money, spendOf, tagsOf, aiScore, type AiPick, type Part, type ShelfSort } from "@/lib/catalog";
-import { CopyList, buildNames, partLine , buildRawNames} from "@/components/copy-list";
+import { CopyList, buildNames, partLine , buildRawNames, buildRefs} from "@/components/copy-list";
 import { deskMarks } from "@/components/marks";
 import { RankBadge } from "@/components/rank";
 import { SortRow } from "@/components/sorts";
@@ -151,7 +151,7 @@ export function Desktops({ onLeave, onUse }: { onLeave: () => void; onUse?: (pic
                 <button type="button" onClick={() => onUse?.(pick)} className="mt-3 h-12 w-full rounded-xl bg-accent text-base text-accent-fg">
                   Use this build
                 </button>
-                <CopyList title={pick.name} names={buildRawNames(pick.build)} />
+                <CopyList title={pick.name} names={buildRawNames(pick.build)} items={buildRefs(pick.build)} />
               </div>
             ))}
           </div>
@@ -221,7 +221,7 @@ export function Desktops({ onLeave, onUse }: { onLeave: () => void; onUse?: (pic
             </button>
           ) : null}
         </div>
-        {choice ? <CopyList title="Desktop" names={[choice.name]} /> : null}
+        {choice ? <CopyList title="Desktop" names={[choice.name]} items={[choice]} /> : null}
       </aside>
     </div>
   );

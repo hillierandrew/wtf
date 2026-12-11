@@ -216,7 +216,7 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
     }
     // Copies only the item codes, separated by commas.
     try {
-      if (!(await copyToClipboard(itemCodesText(parts.map((part) => part.name))))) throw new Error("copy failed");
+      if (!(await copyToClipboard(itemCodesText(parts)))) throw new Error("copy failed");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {

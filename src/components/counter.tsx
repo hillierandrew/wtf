@@ -228,7 +228,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
 
   async function copy() {
     try {
-      if (!(await copyToClipboard(itemCodesText([...deals.map((deal) => deal.name), ...extras.map((part) => part.name)])))) throw new Error("copy failed");
+      if (!(await copyToClipboard(itemCodesText([...deals, ...extras])))) throw new Error("copy failed");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1400);
     } catch {

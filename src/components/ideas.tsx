@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CopyList, buildNames , buildRawNames} from "@/components/copy-list";
+import { CopyList, buildNames , buildRawNames, buildRefs} from "@/components/copy-list";
 import { CAT_LABEL, CATS, aiScore, buildCheck, dealFrom, ideaPicks, money, rankFrom, shortName, spendOf, type AiPick } from "@/lib/catalog";
 import { usePath } from "@/components/history";
 import { ThemeToggle, usePane } from "@/lib/theme";
@@ -81,7 +81,7 @@ export function Ideas({ onLeave, onUse }: { onLeave: () => void; onUse: (pick: A
                 );
               })}
             </ul>
-            <CopyList title={current.name} names={buildRawNames(current.build)} />
+            <CopyList title={current.name} names={buildRawNames(current.build)} items={buildRefs(current.build)} />
             <button type="button" onClick={() => { path?.note("use-pc", "Use this PC"); onUse(current); }} className="mt-4 h-16 w-full rounded-2xl bg-accent text-xl text-accent-fg">
               Use this PC
             </button>

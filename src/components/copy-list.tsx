@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CATS, type Build, type Part } from "@/lib/catalog";
+import type { CodeRef } from "@/lib/codes";
 import { copyToClipboard, itemCodesText } from "@/lib/codes";
 
 export function partLine(part: { brand?: string; name: string }) {
@@ -32,8 +33,19 @@ export function listText(title: string, names: string[]) {
   return [title, ...names.map((name, index) => `${index + 1}. ${name}`)].join("\n");
 }
 
-/** Copies ONLY the item codes of the listed products, separated by commas. names are raw product names. */
-export function CopyList({ names, codes, className }: { title?: string; names: string[]; codes?: string[]; className?: string }) {
+/** Raw products of a build, in CATS order, for looking up item codes by product id. */
+export function buildRefs(build: Build): CodeRef[] {
+  const refs: CodeRef[] = [];
+  for (const cat of CATS) {
+    const part = build[cat];
+    if (part) refs.push(part);
+  }
+  return refs;
+}
+
+/** Copies ONLY the item codes of the listed products, separated by commas. names are raw product names;
+ *  items, when given, are the products themselves, so each one's own item code is used. */
+export function CopyList({ names, codes, items, className }: { title?: string; names: string[]; codes?: string[]; items?: CodeRef[]; className?: string }) {
   const [done, setDone] = useState(false);
   if (!names.length && !codes?.length) return null;
   return (
@@ -43,7 +55,7 @@ export function CopyList({ names, codes, className }: { title?: string; names: s
       onClick={async (event) => {
         event.stopPropagation();
         try {
-          const ok = await copyToClipboard(codes ? codes.map((c) => c.trim()).filter(Boolean).join(", ") : itemCodesText(names));
+          const ok = await copyToClipboard(codes ? codes.map((c) => c.trim()).filter(Boolean).join(", ") : itemCodesText(items ?? names));
           if (!ok) return;
           setDone(true);
           window.setTimeout(() => setDone(false), 1400);

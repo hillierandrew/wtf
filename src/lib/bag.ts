@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { partLine } from "@/components/copy-list";
-import { itemCodeFor } from "@/lib/codes";
+import { itemCodeOf } from "@/lib/codes";
 
 export type BagLine = { id: string; name: string; price: number; rule: string; itemCode?: string | null };
 
@@ -67,19 +67,19 @@ export const useBag = create<BagState>((set, get) => ({
 }));
 
 export function partBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `part:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
+  return { id: `part:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeOf({ id: part.id, name: part.name, price: part.price, itemCode: (part as { itemCode?: string | null }).itemCode }) };
 }
 
 export function lapBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `lap:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
+  return { id: `lap:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeOf({ id: part.id, name: part.name, price: part.price, itemCode: (part as { itemCode?: string | null }).itemCode }) };
 }
 
 export function keyBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `key:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
+  return { id: `key:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeOf({ id: part.id, name: part.name, price: part.price, itemCode: (part as { itemCode?: string | null }).itemCode }) };
 }
 
 export function simBag(part: { id: string; name: string; brand?: string; price: number }, rule: string): BagLine {
-  return { id: `sim:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeFor(part.name) };
+  return { id: `sim:${part.id}`, name: partLine(part), price: part.price, rule, itemCode: itemCodeOf({ id: part.id, name: part.name, price: part.price, itemCode: (part as { itemCode?: string | null }).itemCode }) };
 }
 
 export type Scored = { id: string; name: string; price: number; score: number; brand?: string; itemCode?: string | null };
@@ -94,4 +94,11 @@ export function threeOf<T extends Scored>(rows: T[]) {
   if (value.id !== cheap.id) out.push({ kind: "Best value", item: value });
   if (premium.id !== cheap.id && premium.id !== value.id) out.push({ kind: "Premium", item: premium });
   return out;
+}
+
+/** The item code of a saved cart line: the code stored when it was added, else the code of the exact product its id names,
+ *  else (old saved lines) the code looked up by name. */
+export function bagLineCode(line: BagLine): string | null {
+  if (line.itemCode) return line.itemCode;
+  return itemCodeOf({ id: line.id, name: line.name, price: line.price });
 }

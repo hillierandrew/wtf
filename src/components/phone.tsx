@@ -546,7 +546,7 @@ function PhoneBuild({ build, onChange }: { build: Build; onChange: (next: Build)
           <p className="text-[13px] text-[#8e8e93]">{missing.length ? `Still need ${missing.map((cat) => CAT_LABEL[cat].toLowerCase()).join(", ")}` : "This computer can turn on."}</p>
           <p className="text-[20px] font-semibold">{money(spendOf(build))}</p>
         </div>
-        <CopyList title="Computer" names={SLOTS.flatMap((cat) => { const part = build[cat]; return part ? [part.name] : []; })} className="mt-3 h-11 w-full rounded-xl bg-[#1c1c1e] text-[16px] font-medium text-white" />
+        <CopyList title="Computer" names={SLOTS.flatMap((cat) => { const part = build[cat]; return part ? [part.name] : []; })} items={SLOTS.flatMap((cat) => { const part = build[cat]; return part ? [part] : []; })} className="mt-3 h-11 w-full rounded-xl bg-[#1c1c1e] text-[16px] font-medium text-white" />
         {chosen ? (
           <button
             type="button"

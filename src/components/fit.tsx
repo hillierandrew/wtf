@@ -1,5 +1,5 @@
 import { Prices } from "@/components/prices";
-import { copyToClipboard, itemCodesText } from "@/lib/codes";
+import { copyToClipboard, itemCodesText, type CodeRef } from "@/lib/codes";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   PARTS,
@@ -282,13 +282,13 @@ export function Fit({ onLock }: { onLock: () => void }) {
   async function copySide(side: Side) {
     if (!plan || !job) return;
     // Copies only the item codes, separated by commas.
-    const names: string[] = [];
+    const names: CodeRef[] = [];
     if (side === "pre" && plan.pre) {
-      names.push(plan.pre.part.name);
+      names.push(plan.pre.part);
     } else {
       for (const key of ORDER) {
         const part = plan.build[key];
-        if (part) names.push(part.name);
+        if (part) names.push(part);
       }
     }
     try {

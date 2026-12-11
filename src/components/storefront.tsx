@@ -403,7 +403,7 @@ function StoreBody({ onLock }: { onLock: () => void }) {
                     See the shelf
                   </button>
                 </div>
-                <CopyList title={idea.name} names={[idea.card.name]} className="mt-3 h-10 w-full rounded-full bg-neutral-100 text-sm font-medium" />
+                <CopyList title={idea.name} names={[idea.card.name]} items={[idea.card]} className="mt-3 h-10 w-full rounded-full bg-neutral-100 text-sm font-medium" />
               </article>
             ))}
           </div>

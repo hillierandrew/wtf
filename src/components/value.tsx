@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { PARTS, CAT_LABEL, compareShelf, explainPart, fitWhy, isJunk, money, partRank, shortName, spendOf, unitCost, type Category, type Part, type ShelfSort } from "@/lib/catalog";
 import { extrasFromIds, partsFrom, useBench } from "@/lib/store";
 import { RankBadge } from "@/components/rank";
-import { CopyList, buildRawNames } from "@/components/copy-list";
+import { CopyList, buildRawNames, buildRefs } from "@/components/copy-list";
 import { SortRow } from "@/components/sorts";
 import { ThemeToggle } from "@/lib/theme";
 
@@ -125,7 +125,7 @@ export function Value({ onLeave, onBuild }: { onLeave: () => void; onBuild: () =
             ))}
           </select>
         </label>
-        <CopyList title="Build" names={[...buildRawNames(build), ...extras.memory.map((p) => p.name), ...extras.storage.map((p) => p.name), ...extras.monitor.map((p) => p.name)]} />
+        <CopyList title="Build" names={[...buildRawNames(build), ...extras.memory.map((p) => p.name), ...extras.storage.map((p) => p.name), ...extras.monitor.map((p) => p.name)]} items={[...buildRefs(build), ...extras.memory, ...extras.storage, ...extras.monitor]} />
       </div>
 
       <label className="mx-4 mb-3 flex h-12 shrink-0 items-center rounded-xl border border-line bg-elevated px-3">
