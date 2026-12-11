@@ -122,8 +122,8 @@
 /* The page fills a phone's whole screen (set by edge.ts): iPhone Pro Max island 62, home bar 34, corner radius 62. */
 @media (orientation: portrait) {
   html[data-edge="full"] {
-    --fit-t: 62px;
-    --fit-b: 34px;
+    --fit-t: calc(62px * var(--pt, 1));
+    --fit-b: calc(34px * var(--pt, 1));
     --fit-l: 0px;
     --fit-r: 0px;
   }
@@ -131,10 +131,10 @@
 
 @media (orientation: landscape) {
   html[data-edge="full"] {
-    --fit-t: 12px;
-    --fit-b: 24px;
-    --fit-l: 62px;
-    --fit-r: 62px;
+    --fit-t: calc(12px * var(--pt, 1));
+    --fit-b: calc(24px * var(--pt, 1));
+    --fit-l: calc(62px * var(--pt, 1));
+    --fit-r: calc(62px * var(--pt, 1));
   }
 }
 

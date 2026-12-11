@@ -10,14 +10,21 @@
 function update() {
   const root = document.documentElement;
   const phone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 500;
-  const tall = Math.max(window.innerWidth, window.innerHeight);
-  const short = Math.min(window.innerWidth, window.innerHeight);
-  const full =
-    phone &&
-    Math.abs(tall - Math.max(screen.width, screen.height)) <= 2 &&
-    Math.abs(short - Math.min(screen.width, screen.height)) <= 2;
-  if (full) root.dataset.edge = "full";
-  else delete root.dataset.edge;
+  const portrait = window.innerHeight >= window.innerWidth;
+  const across = portrait ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+  const down = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  // CSS pixels per screen point. 1 normally. A page with no viewport meta (the drew.wtf frameset) is laid out
+  // about 980 wide and shrunk to fit, so one point is then more than one CSS pixel and insets must grow to match.
+  const scale = window.innerWidth / across;
+  const full = phone && scale >= 0.98 && scale <= 4 && Math.abs(window.innerHeight / scale - down) <= 2;
+  if (full) {
+    root.dataset.edge = "full";
+    if (scale > 1.02) root.style.setProperty("--pt", scale.toFixed(3));
+    else root.style.removeProperty("--pt");
+  } else {
+    delete root.dataset.edge;
+    root.style.removeProperty("--pt");
+  }
 }
 
 let started = false;
