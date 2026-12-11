@@ -2860,7 +2860,8 @@
     "kind": "sff",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "268979"
+    "ccId": "268979",
+    "itemCode": "CSDCL00219OB"
   },
   {
     "id": "45e145f813",
@@ -2871,7 +2872,8 @@
     "kind": "full",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "256847"
+    "ccId": "256847",
+    "itemCode": "CSFRT00192OB"
   },
   {
     "id": "0d3ebafa85",
@@ -2918,7 +2920,8 @@
     "kind": "mid",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "251000"
+    "ccId": "251000",
+    "itemCode": "CSDCL00094OB"
   },
   {
     "id": "632d57a849",
@@ -2941,7 +2944,8 @@
     "kind": "sff",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "232073"
+    "ccId": "232073",
+    "itemCode": "CSFRT00166OB"
   },
   {
     "id": "72513bc6be",
@@ -2964,7 +2968,8 @@
     "kind": "sff",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "281805"
+    "ccId": "281805",
+    "itemCode": "CSDCL00237OB"
   },
   {
     "id": "ac71f79e08",
@@ -3059,7 +3064,8 @@
     "kind": "mid",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "295214"
+    "ccId": "295214",
+    "itemCode": "CSHYT00147OB"
   },
   {
     "id": "55cdd1ec0b",

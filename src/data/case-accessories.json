@@ -41,7 +41,8 @@
     "brand": "ASUS",
     "kind": "bracket",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "GBASU00106"
   },
   {
     "id": "e06223c91e",
@@ -351,7 +352,8 @@
     "brand": "FRACTAL DESIGN",
     "kind": "io",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IKFRT00001"
   },
   {
     "id": "5efd45958d",
@@ -563,7 +565,8 @@
     "brand": "ASUS",
     "kind": "bracket",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "GBASU00106OB"
   },
   {
     "id": "58e3b5c7e2",
@@ -933,7 +936,8 @@
     "kind": "led",
     "open": false,
     "updated": "2026-11-23",
-    "available": false
+    "available": false,
+    "itemCode": "CSDCL00232"
   },
   {
     "id": "9251cdc854",
@@ -983,7 +987,8 @@
     "kind": "bracket",
     "open": false,
     "updated": "2026-11-23",
-    "available": false
+    "available": false,
+    "itemCode": "CSNZX00088"
   },
   {
     "id": "40656791a5",

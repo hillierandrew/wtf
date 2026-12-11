@@ -7,7 +7,8 @@
     "brand": "Creative",
     "kind": "external",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "SCCRE00024"
   },
   {
     "id": "e143e70668",
@@ -121,7 +122,8 @@
     "brand": "Creative",
     "kind": "internal",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "SCCRE00010"
   },
   {
     "id": "8ac11c81f8",
@@ -131,7 +133,8 @@
     "brand": "Creative",
     "kind": "external",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "SCCRE00025"
   },
   {
     "id": "3e54c263af",

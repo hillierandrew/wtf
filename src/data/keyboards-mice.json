@@ -5781,7 +5781,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "257077"
+    "ccId": "257077",
+    "itemCode": "KMRER00109OB"
   },
   {
     "id": "1acf5c2606",
@@ -5804,7 +5805,8 @@
     "kind": "keyboard-custom",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "268965"
+    "ccId": "268965",
+    "itemCode": "KMKEY00105OB"
   },
   {
     "id": "8e01275fb3",
@@ -6380,7 +6382,8 @@
     "kind": "keyboard-gaming",
     "open": true,
     "updated": "2026-11-23",
-    "ccId": "275616"
+    "ccId": "275616",
+    "itemCode": "KMMAZ00020OB"
   },
   {
     "id": "9a671b5df9",

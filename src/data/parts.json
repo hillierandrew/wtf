@@ -270,7 +270,8 @@
     "ram": null,
     "watt": null,
     "form": "atx",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "CSCOI00145"
   },
   {
     "id": "f669def36b",
@@ -1203,7 +1204,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": "atx"
+    "form": "atx",
+    "itemCode": "CSBEQ00197"
   },
   {
     "id": "baf821cc86",
@@ -5378,7 +5380,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": "atx"
+    "form": "atx",
+    "itemCode": "CSNZX00101"
   },
   {
     "id": "bf03354654",
@@ -6442,7 +6445,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": "atx"
+    "form": "atx",
+    "itemCode": "CSLNL00238"
   },
   {
     "id": "39d120a4ab",
@@ -6796,7 +6800,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": "full"
+    "form": "full",
+    "itemCode": "CSASU00151"
   },
   {
     "id": "ff46b8ece6",
@@ -9188,7 +9193,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": "atx"
+    "form": "atx",
+    "itemCode": "CSFRT00115"
   },
   {
     "id": "a6de382880",
@@ -10107,7 +10113,8 @@
     "ram": null,
     "watt": null,
     "form": "full",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "CSLNL00113OB"
   },
   {
     "id": "35f4283879",
@@ -10398,7 +10405,8 @@
     "ram": null,
     "watt": null,
     "form": "full",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "CSFRT00081"
   },
   {
     "id": "492b71cd29",
@@ -10562,7 +10570,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": "atx"
+    "form": "atx",
+    "itemCode": "CSNZX00219"
   },
   {
     "id": "19e78ab214",
@@ -10574,7 +10583,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": "atx"
+    "form": "atx",
+    "itemCode": "CSNZX00220"
   },
   {
     "id": "8196095dd5",
@@ -12582,7 +12592,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "CODCL00126"
   },
   {
     "id": "81e8a3dcda",
@@ -15123,7 +15134,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "COCOI00352"
   },
   {
     "id": "b3fe3cd89e",
@@ -16118,7 +16130,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "COBEQ00083"
   },
   {
     "id": "33e280a2ec",
@@ -16402,7 +16415,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "COCOI00370"
   },
   {
     "id": "194319a2d7",
@@ -18829,7 +18843,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "COMSI00033"
   },
   {
     "id": "b8559e932d",
@@ -20269,7 +20284,8 @@
     "socket": "AM4",
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "CPAMD00186OB"
   },
   {
     "id": "a90d2164de",
@@ -20769,7 +20785,8 @@
     "socket": "AM5",
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "CPAMD00190"
   },
   {
     "id": "7dfffacaa5",
@@ -22903,7 +22920,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCPWE00143"
   },
   {
     "id": "250fcc9f9e",
@@ -23284,7 +23302,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCGIG00594"
   },
   {
     "id": "c5fdfcb74b",
@@ -23427,7 +23446,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCGIG00661"
   },
   {
     "id": "0bb88a0159",
@@ -23564,7 +23584,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCASU00609"
   },
   {
     "id": "f4bc22e4da",
@@ -23619,7 +23640,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCGIG00679"
   },
   {
     "id": "93ad350e57",
@@ -23738,7 +23760,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCASU00598"
   },
   {
     "id": "a6e4127160",
@@ -23929,7 +23952,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCGIG00592OB"
   },
   {
     "id": "ba2100e337",
@@ -24008,7 +24032,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCMSI00521"
   },
   {
     "id": "c4c7005b4f",
@@ -24035,7 +24060,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCGIG00590"
   },
   {
     "id": "b8145d68a0",
@@ -24114,7 +24140,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCMSI00520"
   },
   {
     "id": "bf2e3af937",
@@ -24183,7 +24210,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCGIG00588"
   },
   {
     "id": "372e148c12",
@@ -24246,7 +24274,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCASU00613"
   },
   {
     "id": "c9e74e6693",
@@ -24449,7 +24478,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCZOT00298"
   },
   {
     "id": "5163b93892",
@@ -24626,7 +24656,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCGIG00574"
   },
   {
     "id": "4c49f07b37",
@@ -24705,7 +24736,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCMSI00459"
   },
   {
     "id": "8a3f8de767",
@@ -24732,7 +24764,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCMSI00526"
   },
   {
     "id": "67f0dfd289",
@@ -24863,7 +24896,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "VCASU00649"
   },
   {
     "id": "f94643a8eb",
@@ -25433,7 +25467,8 @@
     "socket": null,
     "ram": "DDR4",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "METEG00003"
   },
   {
     "id": "0de336ba90",
@@ -25446,7 +25481,8 @@
     "ram": "DDR5",
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "MEKIT01096"
   },
   {
     "id": "cbf8d2ca87",
@@ -25525,7 +25561,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEKIT00955"
   },
   {
     "id": "5e3d2e57dd",
@@ -26041,7 +26078,8 @@
     "socket": null,
     "ram": "DDR4",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK00811"
   },
   {
     "id": "9d20acc28e",
@@ -26545,7 +26583,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MECOI00816OB"
   },
   {
     "id": "e6a4f71e23",
@@ -26925,7 +26964,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01292OB"
   },
   {
     "id": "8f4b68ed7c",
@@ -27243,7 +27283,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01292"
   },
   {
     "id": "543fbf505f",
@@ -28362,7 +28403,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01224OB"
   },
   {
     "id": "b87a7cdbf6",
@@ -28400,7 +28442,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01118OB"
   },
   {
     "id": "2d117f0bfd",
@@ -28520,7 +28563,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01046OB"
   },
   {
     "id": "254ef64c77",
@@ -28701,7 +28745,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01225"
   },
   {
     "id": "4bcdbeb9de",
@@ -28739,7 +28784,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01224"
   },
   {
     "id": "b2ad8fa4e9",
@@ -28789,7 +28835,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01098"
   },
   {
     "id": "d59e221781",
@@ -28827,7 +28874,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01226"
   },
   {
     "id": "a3a38e50a1",
@@ -28867,7 +28915,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01276"
   },
   {
     "id": "6b959283be",
@@ -28949,7 +28998,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01333"
   },
   {
     "id": "1613fb07f1",
@@ -29055,7 +29105,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01305"
   },
   {
     "id": "35d9c93ab0",
@@ -29504,7 +29555,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01294"
   },
   {
     "id": "23f2c00962",
@@ -29662,7 +29714,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01085"
   },
   {
     "id": "715c1a518d",
@@ -29872,7 +29925,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01277"
   },
   {
     "id": "cd171a1fae",
@@ -29885,7 +29939,8 @@
     "ram": "DDR5",
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "MECOI00804"
   },
   {
     "id": "360e7bcf4b",
@@ -29935,7 +29990,8 @@
     "socket": null,
     "ram": "DDR5",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MEGSK01293"
   },
   {
     "id": "2832de99f8",
@@ -37270,7 +37326,8 @@
     "socket": null,
     "ram": null,
     "watt": 850,
-    "form": null
+    "form": null,
+    "itemCode": "PSSUL00135"
   },
   {
     "id": "319a76b0b2",
@@ -37282,7 +37339,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "PSTHL00175"
   },
   {
     "id": "8b3ff3ddb8",
@@ -38183,7 +38241,8 @@
     "ram": null,
     "watt": 1000,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "PSLNL00010"
   },
   {
     "id": "ca9a5896c9",
@@ -40273,7 +40332,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "HDWEE00347"
   },
   {
     "id": "570575765f",
@@ -40439,7 +40499,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSWEE00277"
   },
   {
     "id": "1925c1f60b",
@@ -40809,7 +40870,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSSAS00120OB"
   },
   {
     "id": "e6de876125",
@@ -40987,7 +41049,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSSAS00120"
   },
   {
     "id": "137628cfdb",
@@ -41163,7 +41226,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSWEE00276OB"
   },
   {
     "id": "9f228e43ae",
@@ -42886,7 +42950,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSWEE00263OB"
   },
   {
     "id": "1b8f1330c2",
@@ -42973,7 +43038,8 @@
       "4b06f26f00",
       "a475f73bec",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000809"
   },
   {
     "id": "b6694fcce5",
@@ -43007,7 +43073,8 @@
       "b2860fd48c",
       "5208ccf7dd",
       "7d8491416b"
-    ]
+    ],
+    "itemCode": "CP00000811"
   },
   {
     "id": "7fee728d06",
@@ -43024,7 +43091,8 @@
       "b2860fd48c",
       "5208ccf7dd",
       "fccbeef03c"
-    ]
+    ],
+    "itemCode": "CP00000780"
   },
   {
     "id": "efe5161329",
@@ -43041,7 +43109,8 @@
       "0e1b30db1f",
       "6eee6ee973",
       "7d8491416b"
-    ]
+    ],
+    "itemCode": "CP00000779"
   },
   {
     "id": "e6432d1ab9",
@@ -43058,7 +43127,8 @@
       "d02b1e1cb3",
       "3bb10fa145",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000697"
   },
   {
     "id": "dbdb848325",
@@ -43075,7 +43145,8 @@
       "f7d443585d",
       "6eee6ee973",
       "cbbdee9651"
-    ]
+    ],
+    "itemCode": "CP00000677"
   },
   {
     "id": "b37dd2e882",
@@ -43092,7 +43163,8 @@
       "0abb21ae33",
       "640c81a676",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000730"
   },
   {
     "id": "4737a8d482",
@@ -43160,7 +43232,8 @@
       "0abb21ae33",
       "b9baa2018d",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000705"
   },
   {
     "id": "f7119d4a02",
@@ -43177,7 +43250,8 @@
       "0abb21ae33",
       "eb0295a588",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000785"
   },
   {
     "id": "453e6e5116",
@@ -43210,7 +43284,8 @@
     "includes": [
       "0abb21ae33",
       "3959a35d89"
-    ]
+    ],
+    "itemCode": "CP00000637"
   },
   {
     "id": "9f3e4b7836",
@@ -43244,7 +43319,8 @@
       "59c3c85dd1",
       "3ece123927",
       "587a3d11fe"
-    ]
+    ],
+    "itemCode": "CP00000795"
   },
   {
     "id": "a68cddc3de",
@@ -43278,7 +43354,8 @@
       "61d2f9663c",
       "63e293a106",
       "587a3d11fe"
-    ]
+    ],
+    "itemCode": "CP00000796"
   },
   {
     "id": "2201e3c4ca",
@@ -43295,7 +43372,8 @@
       "61d2f9663c",
       "b80a188b37",
       "587a3d11fe"
-    ]
+    ],
+    "itemCode": "CP00000798"
   },
   {
     "id": "100d9fb2e5",
@@ -43312,7 +43390,8 @@
       "61d2f9663c",
       "3ece123927",
       "587a3d11fe"
-    ]
+    ],
+    "itemCode": "CP00000797"
   },
   {
     "id": "5f19340bdb",
@@ -43329,7 +43408,8 @@
       "9ab94a8d13",
       "c9b2cd791d",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000579"
   },
   {
     "id": "d92973658a",
@@ -43346,7 +43426,8 @@
       "9ab94a8d13",
       "8fa3398482",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000719"
   },
   {
     "id": "6ea77e1175",
@@ -43380,7 +43461,8 @@
       "9ab94a8d13",
       "ee0ef2af48",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000618"
   },
   {
     "id": "08ce257f47",
@@ -43397,7 +43479,8 @@
       "9ab94a8d13",
       "b38e9a56ad",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000770"
   },
   {
     "id": "66435faa6c",
@@ -43414,7 +43497,8 @@
       "b5c234db29",
       "e69495929e",
       "993b1b2884"
-    ]
+    ],
+    "itemCode": "CP00000789"
   },
   {
     "id": "2dfbcfdbfb",
@@ -43431,7 +43515,8 @@
       "c72a92cec7",
       "b80a188b37",
       "587a3d11fe"
-    ]
+    ],
+    "itemCode": "CP00000799"
   },
   {
     "id": "c8f0a5b556",
@@ -43448,7 +43533,8 @@
       "c72a92cec7",
       "8c3d8f02e1",
       "587a3d11fe"
-    ]
+    ],
+    "itemCode": "CP00000800"
   },
   {
     "id": "3289b7d25a",
@@ -43482,7 +43568,8 @@
       "0abb21ae33",
       "3bb10fa145",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000695"
   },
   {
     "id": "ab28ff8791",
@@ -43499,7 +43586,8 @@
       "0abb21ae33",
       "6eee6ee973",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000757"
   },
   {
     "id": "67aff40df7",
@@ -43516,7 +43604,8 @@
       "0abb21ae33",
       "200c24935c",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000776"
   },
   {
     "id": "77fe926d9e",
@@ -43533,7 +43622,8 @@
       "c5e6defbca",
       "7aef398e0e",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000816"
   },
   {
     "id": "7404ee41b6",
@@ -43567,7 +43657,8 @@
       "c5e6defbca",
       "cd8d4cd78d",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000786"
   },
   {
     "id": "fee385a266",
@@ -43584,7 +43675,8 @@
       "c5e6defbca",
       "b38e9a56ad",
       "ab6891e78a"
-    ]
+    ],
+    "itemCode": "CP00000766"
   },
   {
     "id": "375fd4a49e",
@@ -44436,7 +44528,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "MTLGE00515"
   },
   {
     "id": "884e99ec26",
@@ -44518,7 +44611,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MTSAS00528"
   },
   {
     "id": "30ebb50920",
@@ -45326,7 +45420,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "MTGIG00209"
   },
   {
     "id": "7a9ab74f98",
@@ -47029,7 +47124,8 @@
     "ram": null,
     "watt": null,
     "form": "gaming",
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "DTLEN01566"
   },
   {
     "id": "9474a5a756",
@@ -47515,7 +47611,8 @@
     "ram": null,
     "watt": null,
     "form": "desk",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "DTHEW01321"
   },
   {
     "id": "e9c902d835",
@@ -47640,7 +47737,8 @@
     "ram": null,
     "watt": null,
     "form": "gaming",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00400"
   },
   {
     "id": "2f6f3e59d8",
@@ -47835,7 +47933,8 @@
     "ram": null,
     "watt": null,
     "form": "gaming",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "RTARU00162"
   },
   {
     "id": "df5c3924c3",
@@ -48076,7 +48175,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "CPAMD00319"
   },
   {
     "id": "a0c69fd402",
@@ -48255,7 +48355,8 @@
     "ram": null,
     "watt": null,
     "form": "gaming",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "itemCode": "DTMSI00473"
   },
   {
     "id": "fa23e3e8b9",
@@ -48429,7 +48530,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-12-10"
+    "updated": "2026-12-10",
+    "itemCode": "CODCL00129OB"
   },
   {
     "id": "2317d002f1",
@@ -48558,7 +48660,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSKLV00011"
   },
   {
     "id": "89e360be6c",
@@ -48570,7 +48673,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSKLV00013"
   },
   {
     "id": "79d60960c5",
@@ -48582,7 +48686,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSKLV00016"
   },
   {
     "id": "de648e32eb",
@@ -48594,7 +48699,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSKLV00015"
   },
   {
     "id": "a3ae830b3e",
@@ -48618,7 +48724,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSKLV00008"
   },
   {
     "id": "0e22f251ff",
@@ -48630,7 +48737,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSKLV00006"
   },
   {
     "id": "af2f73269f",
@@ -48642,7 +48750,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "SSKLV00005"
   },
   {
     "id": "27bbe6aad3",
@@ -48818,7 +48927,8 @@
     "socket": null,
     "ram": "DDR3",
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "MECOI00801"
   },
   {
     "id": "58929d151d",
@@ -49346,7 +49456,8 @@
     "socket": null,
     "ram": null,
     "watt": null,
-    "form": null
+    "form": null,
+    "itemCode": "HDWEE00237"
   },
   {
     "id": "976dcee679",
@@ -49750,7 +49861,8 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "MTSAS00527OB"
   },
   {
     "id": "2bd04e823e",
@@ -51228,6 +51340,7 @@
     "ram": null,
     "watt": null,
     "form": null,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "MTMSI00362"
   }
 ]

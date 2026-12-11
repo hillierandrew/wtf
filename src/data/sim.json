@@ -42,7 +42,8 @@
       "pedals"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RAMOA00009"
   },
   {
     "id": "d9fc535f05",
@@ -163,7 +164,8 @@
     "slot": "rim",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RAMOA00002"
   },
   {
     "id": "11fdeaa537",
@@ -203,7 +205,8 @@
     "slot": "seat",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "GANLR00037"
   },
   {
     "id": "ffeef79dd3",
@@ -243,7 +246,8 @@
     "slot": "rim",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "GSMOA00002"
   },
   {
     "id": "43e5d833c9",
@@ -295,7 +299,8 @@
     "slot": "shifter",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "GDLO000171"
   },
   {
     "id": "679cb4801e",
@@ -333,7 +338,8 @@
       "throttle"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "GALOT00003"
   },
   {
     "id": "ef4846134d",
@@ -345,7 +351,8 @@
     "slot": "rudder",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "GAHOE00008"
   },
   {
     "id": "edc4d999b3",
@@ -500,7 +507,8 @@
     "slot": "seat",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "GSNLR00017"
   },
   {
     "id": "dda264f6da",
@@ -550,7 +558,8 @@
     "slot": "seat",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RANLR00141"
   },
   {
     "id": "7694ac57e8",
@@ -819,7 +828,8 @@
     "slot": "seat",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RAFAA00016"
   },
   {
     "id": "4e3da9a6f2",
@@ -843,7 +853,8 @@
     "slot": "rim",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RAFAA00007"
   },
   {
     "id": "f1597c5d6c",
@@ -900,7 +911,8 @@
       "pedals"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RA00000066"
   },
   {
     "id": "24911bac69",
@@ -930,7 +942,8 @@
       "pedals"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RA00000064"
   },
   {
     "id": "1b455b6030",
@@ -946,7 +959,8 @@
       "shifter"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RA00000063"
   },
   {
     "id": "ebb28b54e7",
@@ -962,7 +976,8 @@
       "shifter"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RA00000062"
   },
   {
     "id": "a192fed933",
@@ -992,7 +1007,8 @@
       "pedals"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RA00000060"
   },
   {
     "id": "94db6512fd",
@@ -1022,7 +1038,8 @@
       "pedals"
     ],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RA00000058"
   },
   {
     "id": "4256e1ce8f",
@@ -1699,7 +1716,8 @@
     "slot": "extra",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RAFAA00025"
   },
   {
     "id": "f970658304",
@@ -1797,7 +1815,8 @@
     "slot": "extra",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "RAMOA00144"
   },
   {
     "id": "612a9bffa7",
@@ -1908,7 +1927,8 @@
     "slot": "console",
     "also": [],
     "base": false,
-    "open": false
+    "open": false,
+    "itemCode": "GOMSI00107"
   },
   {
     "id": "25b265e8cc",

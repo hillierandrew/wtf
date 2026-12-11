@@ -12,6 +12,7 @@ function slug(text: string) {
 }
 
 function stockText(a: number) {
+  if (a === 8) return "Stock not shown by the store";
   const online = (a & 4) !== 0;
   const retail = (a & 2) !== 0;
   const orderable = (a & 1) !== 0;

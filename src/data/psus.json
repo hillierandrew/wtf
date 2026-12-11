@@ -73,7 +73,8 @@
     "kind": "psu",
     "watt": 1200,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "PSASU00131"
   },
   {
     "id": "3b18ab9248",
@@ -225,7 +226,8 @@
     "kind": "psu",
     "watt": null,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "PSCOI00310"
   },
   {
     "id": "50fab1fe10",
@@ -364,7 +366,8 @@
     "kind": "psu",
     "watt": null,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "PSCOI00317"
   },
   {
     "id": "e68cdbbb61",
@@ -438,7 +441,8 @@
     "kind": "psu",
     "watt": null,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "PSAZZ00114"
   },
   {
     "id": "36cc2d924a",
@@ -627,7 +631,8 @@
     "kind": "psu",
     "watt": 850,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "PSASU00017"
   },
   {
     "id": "7b2366d54b",
@@ -993,7 +998,8 @@
     "watt": null,
     "open": false,
     "updated": "2026-11-23",
-    "fromPrice": true
+    "fromPrice": true,
+    "itemCode": "CAICA01658"
   },
   {
     "id": "e95f49a3e2",
@@ -1030,7 +1036,8 @@
     "kind": "psu",
     "watt": 1000,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "PSASU00007"
   },
   {
     "id": "1e12c21e04",
@@ -1065,7 +1072,8 @@
     "kind": "cable",
     "watt": null,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "CSLNL00084"
   },
   {
     "id": "9f5b4b0647",
@@ -1124,7 +1132,8 @@
     "kind": "cable",
     "watt": null,
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "CAICA01431"
   },
   {
     "id": "ef28098a56",
@@ -1345,7 +1354,8 @@
     "kind": "psu",
     "watt": 1000,
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "PSASU00007OB"
   },
   {
     "id": "38dc322db7",
@@ -1448,7 +1458,8 @@
     "kind": "cable",
     "watt": null,
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "CSLNL00021OB"
   },
   {
     "id": "e6a005bde1",

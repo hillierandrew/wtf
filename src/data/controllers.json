@@ -7,7 +7,8 @@
     "brand": "Maiwo",
     "kind": "usb",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IOMAW00004"
   },
   {
     "id": "95ead0ea3e",
@@ -17,7 +18,8 @@
     "brand": "Vantec",
     "kind": "sata",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IOVAT00015"
   },
   {
     "id": "0bb52c6d68",
@@ -47,7 +49,8 @@
     "brand": "ORICO",
     "kind": "m2",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IOORC00016"
   },
   {
     "id": "784e46c354",
@@ -57,7 +60,8 @@
     "brand": "Maiwo",
     "kind": "m2",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IOMAW00003"
   },
   {
     "id": "4f5c3ff9e6",
@@ -89,7 +93,8 @@
     "brand": "Vantec",
     "kind": "usb",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IOVAT00022"
   },
   {
     "id": "e885ea90e9",
@@ -121,7 +126,8 @@
     "brand": "Maiwo",
     "kind": "usb",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IOMAW00004OB"
   },
   {
     "id": "f585611b95",
@@ -131,7 +137,8 @@
     "brand": "ORICO",
     "kind": "m2",
     "open": true,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "itemCode": "IOORC00016OB"
   },
   {
     "id": "73542e7f9b",
