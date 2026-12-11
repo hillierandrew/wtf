@@ -17,6 +17,7 @@ import sound from "@/data/sound.json";
 import desk from "@/data/desk.json";
 import sim from "@/data/sim.json";
 import parts from "@/data/parts.json";
+import laptops from "@/data/laptops.json";
 
 // Store product ids and item codes, looked up by product name or by product id. The older parts list has no ccId,
 // so shelves built from it find their codes here. Codes come from the price data (itemCode field).
@@ -54,7 +55,7 @@ function add(map: Map<string, Codes>, k: string, row: Row) {
   map.set(k, have);
 }
 
-const SHELVES = [cpus, gpus, memory, ssds, drives, monitors, mounts, cases, desktops, keys, boards, cooling, psus, accessories, controllers, sound] as Row[][];
+const SHELVES = [cpus, gpus, memory, ssds, drives, monitors, mounts, cases, desktops, keys, boards, cooling, psus, accessories, controllers, sound, laptops] as Row[][];
 for (const list of [...SHELVES, desk as Row[], sim as Row[]]) {
   for (const row of list) {
     if (row.id && !BY_ID.has(row.id)) BY_ID.set(row.id, row.itemCode ? String(row.itemCode) : null);
@@ -68,6 +69,13 @@ for (const list of SHELVES) {
   }
 }
 for (const row of parts as Row[]) if (row.id) PART_BY_ID.set(row.id, row);
+// Older parts-list rows that carry their own item code (found on the product page, same model and part number).
+for (const row of parts as Row[]) {
+  if (!row.id || !row.itemCode) continue;
+  if (!BY_ID.has(row.id)) BY_ID.set(row.id, String(row.itemCode));
+  add(BY_NAME, key(row.name), row);
+  add(BY_NORM, normName(row.name), row);
+}
 
 /** Codes recorded for these exact products in earlier item-code files, where the product page's part number
  *  names the edition that the older parts list puts in the product name. */

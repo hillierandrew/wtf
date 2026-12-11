@@ -12,7 +12,9 @@
     "score": 100,
     "deal": 53,
     "specs": "RTX 5090 · 32GB memory · 2TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292502",
+    "itemCode": "LPMSI00875"
   },
   {
     "id": "cee5ca8176",
@@ -42,7 +44,9 @@
     "score": 100,
     "deal": 42,
     "specs": "RTX 5080 · 32GB memory · 2TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "288441",
+    "itemCode": "LPMSI00865"
   },
   {
     "id": "8e4c416a2d",
@@ -57,7 +61,9 @@
     "score": 14,
     "deal": 271.4,
     "specs": "1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "289434",
+    "itemCode": "LPASU01257"
   },
   {
     "id": "1335786fb7",
@@ -72,7 +78,9 @@
     "score": 92,
     "deal": 41.1,
     "specs": "RTX 5070 TI · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295102",
+    "itemCode": "LPRAZ00178OB"
   },
   {
     "id": "276abb9f2f",
@@ -87,7 +95,9 @@
     "score": 100,
     "deal": 37.8,
     "specs": "RTX 5080 · 32GB memory · 2TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295583",
+    "itemCode": "LPMSI00865OB"
   },
   {
     "id": "c507e57312",
@@ -102,7 +112,9 @@
     "score": 84,
     "deal": 42.3,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292497",
+    "itemCode": "LPMSI00872"
   },
   {
     "id": "42e1ecf95c",
@@ -117,7 +129,9 @@
     "score": 100,
     "deal": 35,
     "specs": "RTX 5080 · 32GB memory · 2TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295578",
+    "itemCode": "LPMSI00892"
   },
   {
     "id": "b706a93f52",
@@ -132,7 +146,9 @@
     "score": 94,
     "deal": 37.2,
     "specs": "RTX 5070 TI · 32GB memory · 2TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292684",
+    "itemCode": "LPMSI00879"
   },
   {
     "id": "f4975fc2c1",
@@ -147,7 +163,9 @@
     "score": 100,
     "deal": 35,
     "specs": "RTX 5080 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292500",
+    "itemCode": "LPMSI00874"
   },
   {
     "id": "0b6460dddb",
@@ -162,7 +180,9 @@
     "score": 84,
     "deal": 41.7,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "287024",
+    "itemCode": "LPLEN04440"
   },
   {
     "id": "a63f84f133",
@@ -177,7 +197,9 @@
     "score": 92,
     "deal": 38,
     "specs": "RTX 5070 TI · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "272367",
+    "itemCode": "LPLEN04166"
   },
   {
     "id": "9a0b15533f",
@@ -192,7 +214,9 @@
     "score": 92,
     "deal": 35.9,
     "specs": "RTX 5070 TI · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "296883",
+    "itemCode": "LPMSI00897"
   },
   {
     "id": "601dc776f3",
@@ -207,7 +231,9 @@
     "score": 100,
     "deal": 33,
     "specs": "RTX 5080 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293470",
+    "itemCode": "LPMSI00880"
   },
   {
     "id": "85447832a2",
@@ -222,7 +248,9 @@
     "score": 72,
     "deal": 44.4,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273690",
+    "itemCode": "LPACE01172"
   },
   {
     "id": "baf8d7e54c",
@@ -237,7 +265,9 @@
     "score": 92,
     "deal": 33.7,
     "specs": "RTX 5070 TI · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292499",
+    "itemCode": "LPMSI00873"
   },
   {
     "id": "4279fc3ce8",
@@ -252,7 +282,9 @@
     "score": 84,
     "deal": 35.7,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "294913",
+    "itemCode": "LPLEN04581"
   },
   {
     "id": "bfa0595c2c",
@@ -267,7 +299,9 @@
     "score": 92,
     "deal": 32.6,
     "specs": "RTX 5070 TI · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292250",
+    "itemCode": "LPASU01282"
   },
   {
     "id": "9a065efd08",
@@ -282,7 +316,9 @@
     "score": 66,
     "deal": 45.4,
     "specs": "RTX 5060 · 16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295784",
+    "itemCode": "LPLEN04594"
   },
   {
     "id": "512bdfb41c",
@@ -297,7 +333,9 @@
     "score": 72,
     "deal": 40.3,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "294911",
+    "itemCode": "LPLEN04579"
   },
   {
     "id": "9a61014b54",
@@ -312,7 +350,9 @@
     "score": 84,
     "deal": 34.5,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273745",
+    "itemCode": "LPASU01149"
   },
   {
     "id": "7ba98f4590",
@@ -327,7 +367,9 @@
     "score": 84,
     "deal": 33.3,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292496",
+    "itemCode": "LPMSI00871"
   },
   {
     "id": "54d618f4f1",
@@ -342,7 +384,9 @@
     "score": 84,
     "deal": 33.3,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292419",
+    "itemCode": "LPASU01290"
   },
   {
     "id": "2d09379ad6",
@@ -357,7 +401,9 @@
     "score": 30,
     "deal": 90,
     "specs": "32GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293654",
+    "itemCode": "LPLEN04545"
   },
   {
     "id": "57b0bf0405",
@@ -372,7 +418,9 @@
     "score": 30,
     "deal": 90,
     "specs": "32GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293416",
+    "itemCode": "LPLEN04543"
   },
   {
     "id": "027e66a7d8",
@@ -387,7 +435,9 @@
     "score": 30,
     "deal": 90,
     "specs": "32GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "289328",
+    "itemCode": "LPLEN04457"
   },
   {
     "id": "c9a0ffa607",
@@ -402,7 +452,9 @@
     "score": 48,
     "deal": 55.2,
     "specs": "Arc graphics · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "284591",
+    "itemCode": "LPMSI00854"
   },
   {
     "id": "16bbe5fe12",
@@ -417,7 +469,9 @@
     "score": 72,
     "deal": 36.1,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292382",
+    "itemCode": "LPASU01288"
   },
   {
     "id": "19b3c98422",
@@ -432,7 +486,9 @@
     "score": 84,
     "deal": 30,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293925",
+    "itemCode": "LPASU01290OB"
   },
   {
     "id": "25275e05e7",
@@ -447,7 +503,9 @@
     "score": 72,
     "deal": 34.7,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "296983",
+    "itemCode": "LPMSI00898"
   },
   {
     "id": "1bfaee1efd",
@@ -462,7 +520,9 @@
     "score": 84,
     "deal": 29.8,
     "specs": "RTX 5070 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293762",
+    "itemCode": "LPMSI00884"
   },
   {
     "id": "300c99ff56",
@@ -477,7 +537,9 @@
     "score": 72,
     "deal": 34.7,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292495",
+    "itemCode": "LPMSI00870"
   },
   {
     "id": "9018e8b6ce",
@@ -492,7 +554,9 @@
     "score": 72,
     "deal": 34.7,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292253",
+    "itemCode": "LPASU01283"
   },
   {
     "id": "ada3c22229",
@@ -507,7 +571,9 @@
     "score": 32,
     "deal": 75,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292247",
+    "itemCode": "LPASU01281"
   },
   {
     "id": "3792c34901",
@@ -522,7 +588,9 @@
     "score": 32,
     "deal": 75,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "289253",
+    "itemCode": "LPASU01249"
   },
   {
     "id": "8042a4c465",
@@ -537,7 +605,9 @@
     "score": 72,
     "deal": 31.9,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "294085",
+    "itemCode": "LPASU01304"
   },
   {
     "id": "1aa616bcc4",
@@ -552,7 +622,9 @@
     "score": 34,
     "deal": 67.6,
     "specs": "32GB memory · 2TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293277",
+    "itemCode": "LPLEN04539"
   },
   {
     "id": "91c36be731",
@@ -567,7 +639,9 @@
     "score": 72,
     "deal": 31.9,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "287022",
+    "itemCode": "LPASU01244"
   },
   {
     "id": "faa33b2780",
@@ -582,7 +656,9 @@
     "score": 72,
     "deal": 31.9,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273749",
+    "itemCode": "LPASU01152"
   },
   {
     "id": "9a09abd065",
@@ -597,7 +673,9 @@
     "score": 72,
     "deal": 27.8,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "296882",
+    "itemCode": "LPMSI00896"
   },
   {
     "id": "8aba3861ce",
@@ -612,7 +690,9 @@
     "score": 66,
     "deal": 30.3,
     "specs": "RTX 5060 · 16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "291588",
+    "itemCode": "LPLEN04491"
   },
   {
     "id": "733ee28e96",
@@ -627,7 +707,9 @@
     "score": 24,
     "deal": 83.3,
     "specs": "24GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290458",
+    "itemCode": "LPLEN04471"
   },
   {
     "id": "83537aa9c7",
@@ -642,7 +724,9 @@
     "score": 72,
     "deal": 27.8,
     "specs": "RTX 5060 · 32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "275497",
+    "itemCode": "LPGIG00317"
   },
   {
     "id": "e6f3baed72",
@@ -657,7 +741,9 @@
     "score": 32,
     "deal": 62.5,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "271051",
+    "itemCode": "LPASU01126"
   },
   {
     "id": "edb9527dac",
@@ -672,7 +758,9 @@
     "score": 24,
     "deal": 83.3,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "263586",
+    "itemCode": "LPLEN04000"
   },
   {
     "id": "5974993e3b",
@@ -687,7 +775,9 @@
     "score": 24,
     "deal": 79.1,
     "specs": "24GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292135",
+    "itemCode": "LPLEN04471OB"
   },
   {
     "id": "2f053b3285",
@@ -702,7 +792,9 @@
     "score": 32,
     "deal": 59.3,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "274978",
+    "itemCode": "LPASU01126OB"
   },
   {
     "id": "f12b95a672",
@@ -717,7 +809,9 @@
     "score": 26,
     "deal": 69.2,
     "specs": "24GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290452",
+    "itemCode": "LPHEW02826"
   },
   {
     "id": "9367b18f19",
@@ -732,7 +826,9 @@
     "score": 24,
     "deal": 70.8,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "283889",
+    "itemCode": "LPLEN04361"
   },
   {
     "id": "37afb552be",
@@ -747,7 +843,9 @@
     "score": 66,
     "deal": 24.5,
     "specs": "RTX 5060 · 16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293873",
+    "itemCode": "LPMSI00882OB"
   },
   {
     "id": "1f688c4374",
@@ -762,7 +860,9 @@
     "score": 24,
     "deal": 66.6,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "289822",
+    "itemCode": "LPLEN04466"
   },
   {
     "id": "6c970b0f4d",
@@ -777,7 +877,9 @@
     "score": 66,
     "deal": 24.2,
     "specs": "RTX 5060 · 16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273689",
+    "itemCode": "LPACE01171"
   },
   {
     "id": "6c8a310abe",
@@ -792,7 +894,9 @@
     "score": 24,
     "deal": 63.3,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292696",
+    "itemCode": "LPLEN04466OB"
   },
   {
     "id": "c6c110919e",
@@ -807,7 +911,9 @@
     "score": 32,
     "deal": 46.9,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293522",
+    "itemCode": "LPHEW02863"
   },
   {
     "id": "3f646a66b0",
@@ -822,7 +928,9 @@
     "score": 32,
     "deal": 46.8,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "297023",
+    "itemCode": "LPASU01323"
   },
   {
     "id": "4c989aeac9",
@@ -837,7 +945,9 @@
     "score": 66,
     "deal": 21.8,
     "specs": "RTX 5060 · 16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "277132",
+    "itemCode": "LPACE01171OB"
   },
   {
     "id": "803eff1df0",
@@ -852,7 +962,9 @@
     "score": 24,
     "deal": 58.3,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "289433",
+    "itemCode": "LPASU01256"
   },
   {
     "id": "50c2bca005",
@@ -867,7 +979,9 @@
     "score": 22,
     "deal": 63.6,
     "specs": "16GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "283781",
+    "itemCode": "LPLEN04354"
   },
   {
     "id": "0d465e6b7f",
@@ -882,7 +996,9 @@
     "score": 24,
     "deal": 54.1,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "297123",
+    "itemCode": "LPLEN04602"
   },
   {
     "id": "91888730f5",
@@ -897,7 +1013,9 @@
     "score": 26,
     "deal": 50,
     "specs": "24GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292260",
+    "itemCode": "LPASU01284"
   },
   {
     "id": "2cf2632b26",
@@ -912,7 +1030,9 @@
     "score": 24,
     "deal": 54.1,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290460",
+    "itemCode": "LPLEN04473"
   },
   {
     "id": "54947c7225",
@@ -927,7 +1047,9 @@
     "score": 26,
     "deal": 50,
     "specs": "16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290347",
+    "itemCode": "LPLEN04470"
   },
   {
     "id": "2f13bc3788",
@@ -942,7 +1064,9 @@
     "score": 24,
     "deal": 54.1,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "275820",
+    "itemCode": "LPHEW02634"
   },
   {
     "id": "8eb54f474c",
@@ -957,7 +1081,9 @@
     "score": 24,
     "deal": 54.1,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293394",
+    "itemCode": "LPASU01299"
   },
   {
     "id": "eac824025f",
@@ -972,7 +1098,9 @@
     "score": 26,
     "deal": 50,
     "specs": "24GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290277",
+    "itemCode": "LPHEW02824"
   },
   {
     "id": "49d9fb50e1",
@@ -987,7 +1115,9 @@
     "score": 22,
     "deal": 59,
     "specs": "16GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "262368",
+    "itemCode": "LPLEN03987"
   },
   {
     "id": "40924fe7f6",
@@ -1002,7 +1132,9 @@
     "score": 52,
     "deal": 24,
     "specs": "RTX 4050 · 16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "252362",
+    "itemCode": "LPACE01007"
   },
   {
     "id": "b557a46000",
@@ -1017,7 +1149,9 @@
     "score": 26,
     "deal": 46.1,
     "specs": "16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295876",
+    "itemCode": "LPDEL01295"
   },
   {
     "id": "5f7e80ba8d",
@@ -1032,7 +1166,9 @@
     "score": 24,
     "deal": 50,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290453",
+    "itemCode": "LPHEW02827"
   },
   {
     "id": "dd43bc2fc1",
@@ -1047,7 +1183,9 @@
     "score": 22,
     "deal": 54.5,
     "specs": "16GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "275603",
+    "itemCode": "LPHEW02623"
   },
   {
     "id": "137826f0e5",
@@ -1062,7 +1200,9 @@
     "score": 40,
     "deal": 27.5,
     "specs": "RTX 3050 · 16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273522",
+    "itemCode": "LPACE01159"
   },
   {
     "id": "68f57e8a46",
@@ -1077,7 +1217,9 @@
     "score": 32,
     "deal": 34.3,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290562",
+    "itemCode": "LPACE01204"
   },
   {
     "id": "be49115ba3",
@@ -1092,7 +1234,9 @@
     "score": 24,
     "deal": 45.8,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "290459",
+    "itemCode": "LPLEN04472"
   },
   {
     "id": "0f5494c029",
@@ -1107,7 +1251,9 @@
     "score": 32,
     "deal": 34.3,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273672",
+    "itemCode": "LPACE01169"
   },
   {
     "id": "f125e6eb56",
@@ -1122,7 +1268,9 @@
     "score": 24,
     "deal": 45.8,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "271149",
+    "itemCode": "LPHEW02552"
   },
   {
     "id": "a5d3f76bac",
@@ -1137,7 +1285,9 @@
     "score": 24,
     "deal": 41.6,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295605",
+    "itemCode": "LPLEN04590"
   },
   {
     "id": "f97726b888",
@@ -1152,7 +1302,9 @@
     "score": 24,
     "deal": 41.6,
     "specs": "24GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292368",
+    "itemCode": "LPHEW02840"
   },
   {
     "id": "c24e90fb5c",
@@ -1167,7 +1319,9 @@
     "score": 26,
     "deal": 36.5,
     "specs": "16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "281037",
+    "itemCode": "LPLEN04133OB"
   },
   {
     "id": "37cdfd56db",
@@ -1182,7 +1336,9 @@
     "score": 24,
     "deal": 39.5,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "281622",
+    "itemCode": "LPASU01132OB"
   },
   {
     "id": "e460385851",
@@ -1197,7 +1353,9 @@
     "score": 30,
     "deal": 30,
     "specs": "32GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273671",
+    "itemCode": "LPACE01168"
   },
   {
     "id": "0b2c554023",
@@ -1212,7 +1370,9 @@
     "score": 24,
     "deal": 37.5,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295606",
+    "itemCode": "LPLEN04591"
   },
   {
     "id": "f74e7085c5",
@@ -1227,7 +1387,9 @@
     "score": 24,
     "deal": 37.5,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293923",
+    "itemCode": "LPHEW02865"
   },
   {
     "id": "61e11f9a59",
@@ -1242,7 +1404,9 @@
     "score": 24,
     "deal": 37.5,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292232",
+    "itemCode": "LPLEN04519"
   },
   {
     "id": "c8f0a8232a",
@@ -1257,7 +1421,9 @@
     "score": 32,
     "deal": 28.1,
     "specs": "32GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "285778",
+    "itemCode": "LPACE01201"
   },
   {
     "id": "4ff4dddb67",
@@ -1272,7 +1438,9 @@
     "score": 30,
     "deal": 28.5,
     "specs": "32GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "280822",
+    "itemCode": "LPACE01168OB"
   },
   {
     "id": "a4283eaa48",
@@ -1287,7 +1455,9 @@
     "score": 24,
     "deal": 35.4,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295180",
+    "itemCode": "LPACE01212"
   },
   {
     "id": "bb1135040e",
@@ -1302,7 +1472,9 @@
     "score": 22,
     "deal": 36.3,
     "specs": "16GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "296763",
+    "itemCode": "LPHEW02922"
   },
   {
     "id": "be414d4802",
@@ -1317,7 +1489,9 @@
     "score": 12,
     "deal": 66.6,
     "specs": "12GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292857",
+    "itemCode": "LPASU01298"
   },
   {
     "id": "c408a84137",
@@ -1332,7 +1506,9 @@
     "score": 8,
     "deal": 62.5,
     "specs": "8GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273389",
+    "itemCode": "TBSAS00145"
   },
   {
     "id": "cc14932cde",
@@ -1347,7 +1523,9 @@
     "score": 24,
     "deal": 31.7,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "279524",
+    "itemCode": "LPASU01170OB"
   },
   {
     "id": "dac93f184a",
@@ -1362,7 +1540,9 @@
     "score": 12,
     "deal": 63.3,
     "specs": "12GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293870",
+    "itemCode": "LPASU01298OB"
   },
   {
     "id": "4fa719a996",
@@ -1377,7 +1557,9 @@
     "score": 24,
     "deal": 31.6,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293869",
+    "itemCode": "LPASU01286OB"
   },
   {
     "id": "1746cc4426",
@@ -1392,7 +1574,9 @@
     "score": 24,
     "deal": 29.2,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "274431",
+    "itemCode": "LPASU01166"
   },
   {
     "id": "6a6816e275",
@@ -1407,7 +1591,9 @@
     "score": 24,
     "deal": 29.1,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "295176",
+    "itemCode": "LPDEL01293"
   },
   {
     "id": "4e347d9939",
@@ -1422,7 +1608,9 @@
     "score": 28,
     "deal": 25,
     "specs": "32GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293712",
+    "itemCode": "LPDEL01290"
   },
   {
     "id": "e56f12b3a5",
@@ -1437,7 +1625,9 @@
     "score": 26,
     "deal": 26.9,
     "specs": "16GB memory · 1TB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "296769",
+    "itemCode": "LPACE01219"
   },
   {
     "id": "146957d943",
@@ -1452,7 +1642,9 @@
     "score": 24,
     "deal": 27.7,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "281165",
+    "itemCode": "LPASU01166OB"
   },
   {
     "id": "576533f9c8",
@@ -1467,7 +1659,9 @@
     "score": 24,
     "deal": 27,
     "specs": "16GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "276620",
+    "itemCode": "LPACE01180"
   },
   {
     "id": "4caee0f064",
@@ -1482,7 +1676,9 @@
     "score": 8,
     "deal": 72.5,
     "specs": "6GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "279942",
+    "itemCode": "TBSAS00155"
   },
   {
     "id": "2fcb036b17",
@@ -1497,7 +1693,9 @@
     "score": 8,
     "deal": 68.7,
     "specs": "6GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "283042",
+    "itemCode": "TBSAS00162"
   },
   {
     "id": "d81c2a744f",
@@ -1512,7 +1710,9 @@
     "score": 12,
     "deal": 45.8,
     "specs": "8GB memory · 512GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "273655",
+    "itemCode": "LPACE01160"
   },
   {
     "id": "536cdab487",
@@ -1527,7 +1727,9 @@
     "score": 10,
     "deal": 54.9,
     "specs": "8GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "294196",
+    "itemCode": "LPHEW02869"
   },
   {
     "id": "94de149ed9",
@@ -1542,7 +1744,9 @@
     "score": 22,
     "deal": 24,
     "specs": "16GB memory · 256GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "294457",
+    "itemCode": "LPDEL01291"
   },
   {
     "id": "ca7172b0c2",
@@ -1557,7 +1761,9 @@
     "score": 8,
     "deal": 62.4,
     "specs": "8GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292816",
+    "itemCode": "LPHEW02848"
   },
   {
     "id": "e55b3949ae",
@@ -1572,7 +1778,9 @@
     "score": 8,
     "deal": 56.1,
     "specs": "8GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292814",
+    "itemCode": "LPHEW02847"
   },
   {
     "id": "186ad17db1",
@@ -1587,7 +1795,9 @@
     "score": 8,
     "deal": 49.9,
     "specs": "8GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292918",
+    "itemCode": "LPLEN04532"
   },
   {
     "id": "a27f04342c",
@@ -1602,7 +1812,9 @@
     "score": 8,
     "deal": 47.4,
     "specs": "8GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "293876",
+    "itemCode": "LPASU01302"
   },
   {
     "id": "dcd4ab6b72",
@@ -1617,7 +1829,9 @@
     "score": 8,
     "deal": 45,
     "specs": "6GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292264",
+    "itemCode": "TBACE00136"
   },
   {
     "id": "cdac6bd7f6",
@@ -1632,7 +1846,9 @@
     "score": 8,
     "deal": 38.7,
     "specs": "8GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "281373",
+    "itemCode": "TBLEN00122"
   },
   {
     "id": "0430f67693",
@@ -1647,7 +1863,9 @@
     "score": 8,
     "deal": 33.7,
     "specs": "6GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "292261",
+    "itemCode": "TBACE00134"
   },
   {
     "id": "daf61c6111",
@@ -1662,7 +1880,9 @@
     "score": 8,
     "deal": 33.7,
     "specs": "6GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "283040",
+    "itemCode": "TBSAS00161"
   },
   {
     "id": "fcca8123cc",
@@ -1677,7 +1897,9 @@
     "score": 8,
     "deal": 28.7,
     "specs": "See the name",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "296771",
+    "itemCode": "TBACE00140"
   },
   {
     "id": "2cc2e7f8d5",
@@ -1692,7 +1914,9 @@
     "score": 8,
     "deal": 27.5,
     "specs": "4GB memory · 128GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "281507",
+    "itemCode": "TBLEN00123"
   },
   {
     "id": "233e7e6014",
@@ -1737,6 +1961,8 @@
     "score": 8,
     "deal": 13.7,
     "specs": "4GB memory · 64GB storage",
-    "updated": "2026-11-26"
+    "updated": "2026-11-26",
+    "ccId": "296516",
+    "itemCode": "TBACE00139"
   }
 ]
