@@ -1582,12 +1582,12 @@
   {
     "id": "0e4b41c8fb",
     "name": "iSmart Mini PC Intel Pentium G 7505 8GB RAM 500GB SSD Win11P",
-    "price": 399.0,
+    "price": 429.0,
     "was": 499.0,
     "brand": "iSmart",
     "kind": "business",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "290982",
     "itemCode": "DTISM00105"
   },
@@ -2086,12 +2086,12 @@
   {
     "id": "52b281a5ce",
     "name": "THINKCENTRE M70S G6 ULTRA 5 225 4.4G 16GB 512GB SSD",
-    "price": 2549.0,
+    "price": 2509.54,
     "was": null,
     "brand": "THINKCENTRE",
     "kind": "business",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "280177",
     "itemCode": "DTLEN01468"
   },

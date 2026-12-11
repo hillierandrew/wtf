@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-10",
-  "note": "Shelf prices dated 2026-12-10.",
+  "lastUpdated": "2026-12-11",
+  "note": "Shelf prices dated 2026-12-11.",
   "sound": "2026-12-10",
   "servers": "2026-11-23",
   "controllers": "2026-12-10",
@@ -9,15 +9,16 @@
   "caseAccessories": "2026-12-10",
   "cases": "2026-12-10",
   "hardDrives": "2026-12-10",
-  "ssds": "2026-12-10",
+  "ssds": "2026-12-11",
   "gpus": "2026-12-10",
-  "memory": "2026-12-10",
+  "memory": "2026-12-11",
   "cpus": "2026-12-10",
-  "sim": "2026-11-23",
-  "monitors": "2026-12-10",
+  "sim": "2026-12-11",
+  "monitors": "2026-12-11",
   "mounts": "2026-12-10",
-  "keyboardsMice": "2026-12-10",
-  "laptops": "2026-11-23",
-  "desktops": "2026-12-10",
-  "motherboards": "2026-12-10"
+  "keyboardsMice": "2026-12-11",
+  "laptops": "2026-12-11",
+  "desktops": "2026-12-11",
+  "motherboards": "2026-12-10",
+  "store": "2026-12-11"
 }

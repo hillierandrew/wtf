@@ -434,12 +434,12 @@
   {
     "id": "91cad49117",
     "name": "ADATA LEGEND 860 1TB PCIe Gen4 x4 M.2 2280 (SSD)",
-    "price": 209.99,
-    "was": 239.99,
+    "price": 239.99,
+    "was": null,
     "brand": "ADATA",
     "kind": "internal",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "274072",
     "itemCode": "SSADA00196"
   },
@@ -1683,12 +1683,12 @@
   {
     "id": "a19e57b129",
     "name": "ADATA LEGEND 860 1TB PCIe Gen4 x4 M.2 2280 (SSD)(Open Box)",
-    "price": 188.99,
-    "was": 215.99,
+    "price": 215.99,
+    "was": null,
     "brand": "ADATA",
     "kind": "internal",
     "open": true,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "280377",
     "itemCode": "SSADA00196OB"
   },
