@@ -159,7 +159,9 @@
     "brand": "DeepCool",
     "kind": "fan",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "ccId": "247826",
+    "itemCode": "CODCL00120"
   },
   {
     "id": "0f4ce2c122",
@@ -3961,7 +3963,9 @@
     "brand": "CORSAIR",
     "kind": "aio",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "ccId": "249914",
+    "itemCode": "COCOI00352"
   },
   {
     "id": "d696bcbe48",
@@ -5232,7 +5236,9 @@
     "brand": "MSI",
     "kind": "custom",
     "open": false,
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "ccId": "265475",
+    "itemCode": "COMSI00033OB"
   },
   {
     "id": "055c0facf0",
