@@ -1,5 +1,6 @@
 import { useDoorLock } from "@/components/lock";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { watchEdges } from "@/lib/edge";
 
 export type Crumb = { id: string; label: string };
 
@@ -17,6 +18,8 @@ const Ctx = createContext<Api | null>(null);
 export function HistoryRoot({ home, onLock, children }: { home: string; onLock?: () => void; children: ReactNode }) {
   const door = useDoorLock();
   const lock = onLock ?? door;
+  const slot = useRef<HTMLDivElement>(null);
+  useEffect(() => (slot.current ? watchEdges(slot.current) : undefined), []);
   const [nav, setNav] = useState<{ log: Crumb[]; at: number }>({
     log: [
       { id: "lock", label: "Lock" },
@@ -73,7 +76,7 @@ export function HistoryRoot({ home, onLock, children }: { home: string; onLock?:
   return (
     <Ctx.Provider value={api}>
       <div className="flex h-dvh max-h-dvh flex-col bg-[#f2f2f7] text-[#111]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' }}>
-        <div className="z-50 flex shrink-0 items-center gap-1.5 border-b border-black/10 bg-white px-2 pt-[max(0.4rem,env(safe-area-inset-top))] pb-2">
+        <div className="z-50 flex shrink-0 items-center gap-1.5 border-b border-black/10 bg-white pb-2 pl-[max(0.5rem,var(--sa-l))] pr-[max(0.5rem,var(--sa-r))] pt-[max(0.4rem,var(--sa-t))]">
           <button type="button" onClick={api.back} className="h-10 shrink-0 rounded-full bg-[#f2f2f7] px-3 text-[15px] font-medium">
             Back
           </button>
@@ -98,7 +101,7 @@ export function HistoryRoot({ home, onLock, children }: { home: string; onLock?:
             ))}
           </div>
         </div>
-        <div className="history-slot min-h-0 flex-1">{children}</div>
+        <div ref={slot} className="history-slot min-h-0 flex-1">{children}</div>
       </div>
     </Ctx.Provider>
   );

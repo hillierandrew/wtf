@@ -665,7 +665,7 @@ export function Builder({ onLeave, start = "play" }: { onLeave: () => void; star
         }}
       />
       {badge ? (
-        <div className="pointer-events-none fixed inset-x-0 top-4 z-40 mx-auto w-[min(100%,24rem)] px-4">
+        <div className="pointer-events-none fixed inset-x-0 top-[max(1rem,var(--sa-t))] z-40 mx-auto w-[min(100%,24rem)] px-4">
           <div className="rounded-2xl border border-accent bg-elevated px-4 py-4">
             <p className="text-base font-medium text-accent">Achievement unlocked</p>
             <p className="font-display mt-1 text-2xl leading-none">{badge}</p>
@@ -1013,7 +1013,7 @@ function Checkout({
 
   const docked = wide;
   return (
-    <aside className={`flex min-h-0 flex-col border-line bg-elevated pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${docked ? "h-full w-80 shrink-0 border-l" : open ? "h-[42%] shrink-0 border-t" : "shrink-0 border-t"}`}>
+    <aside className={`flex min-h-0 flex-col border-line bg-elevated pb-[calc(4.75rem+var(--in-b))] ${docked ? "h-full w-80 shrink-0 border-l" : open ? "h-[42%] shrink-0 border-t" : "shrink-0 border-t"}`}>
       {open ? (
         <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 pt-3 pb-3">
           {rows.map((cat) => {

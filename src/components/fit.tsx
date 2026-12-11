@@ -310,7 +310,7 @@ export function Fit({ onLock }: { onLock: () => void }) {
 
   return (
     <div className="min-h-dvh bg-bg text-fg">
-      <div className="mx-auto w-full max-w-lg px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
+      <div className="mx-auto w-full max-w-lg pl-[max(1rem,var(--in-l))] pr-[max(1rem,var(--in-r))] pb-[max(2rem,var(--in-b))] pt-[max(1rem,var(--in-t))]">
         <header className="flex items-start justify-between gap-3">
           <div>
             <p className="text-sm font-medium tracking-[0.22em] text-faint">2000</p>

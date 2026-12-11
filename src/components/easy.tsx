@@ -96,7 +96,7 @@ export function EasyPick({
     setStep("jobs");
   }
 
-  const shell = phone ? "space-y-3" : "h-full overflow-y-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4";
+  const shell = phone ? "space-y-3" : "h-full overflow-y-auto px-4 pb-[max(1.5rem,var(--in-b))] pt-4";
   const card = phone ? "rounded-2xl bg-white p-4 shadow-sm" : "rounded-3xl border border-line bg-elevated p-4";
   const muted = phone ? "text-[#8e8e93]" : "text-muted";
   const tap = phone
@@ -261,7 +261,7 @@ export function GpuPower({ look }: { look: LookMode }) {
   const [band, setBand] = useState<"all" | "light" | "normal" | "strong" | "ai">("all");
   const card = phone ? "rounded-2xl bg-white p-4 shadow-sm" : "rounded-3xl border border-line bg-elevated p-4";
   const muted = phone ? "text-[#8e8e93]" : "text-muted";
-  const shell = phone ? "space-y-3" : "h-full overflow-y-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4";
+  const shell = phone ? "space-y-3" : "h-full overflow-y-auto px-4 pb-[max(1.5rem,var(--in-b))] pt-4";
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();

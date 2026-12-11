@@ -213,7 +213,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
   return (
     <div className={`flex h-dvh w-full flex-col overflow-hidden ${night ? "bg-black text-[#f6edff]" : "bg-[#f2f2f7] text-[#1c1c1e]"}`} style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif' }}>
       <div className="mx-auto flex h-full w-full max-w-3xl flex-col">
-        <header className={`shrink-0 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur ${night ? "bg-black/90" : "bg-[#f2f2f7]/90"}`}>
+        <header className={`shrink-0 px-4 pt-[max(0.75rem,var(--in-t))] backdrop-blur ${night ? "bg-black/90" : "bg-[#f2f2f7]/90"}`}>
           <div className="flex h-11 items-center gap-2">
             {open || group ? (
               <button
@@ -444,7 +444,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
           ) : null}
         </div>
 
-        <nav className="relative z-50 grid shrink-0 grid-cols-5 border-t border-[#d1d1d6] bg-[#f8f8f8]/95 px-1 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))] backdrop-blur">
+        <nav className="relative z-50 grid shrink-0 grid-cols-5 border-t border-[#d1d1d6] bg-[#f8f8f8]/95 px-1 pt-1 pb-[max(0.4rem,var(--in-b))] backdrop-blur">
           {(
             [
               ["use", "Use", Gamepad2],

@@ -281,7 +281,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#f6f3ec] text-[#161616]">
-      <header className="shrink-0 px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <header className="shrink-0 px-4 pt-[max(0.75rem,var(--in-t))]">
         <div className="flex items-center justify-between gap-2">
           <button type="button" onClick={onClose} className="flex h-11 items-center gap-1 text-[#161616]">
             <ChevronLeft className="size-5" /> Close
@@ -404,7 +404,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
         {parts.length === 0 ? <li className="py-8 text-center text-[#333]">{query.trim() ? "Nothing matches that search." : "Nothing on the shelf fits. Go back and change the last part."}</li> : null}
       </ul>
       )}
-      <footer className="shrink-0 border-t border-[#ddd] bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <footer className="shrink-0 border-t border-[#ddd] bg-white px-4 pt-3 pb-[max(0.75rem,var(--in-b))]">
         <button type="button" onClick={() => setOpenCart((value) => !value)} className="flex w-full items-center justify-between text-left">
           <span className="text-base">{deals.length ? `${deals.length} deal${deals.length === 1 ? "" : "s"}` : `${chosen.length} parts`} in the cart</span>
           <span className="text-lg font-semibold">{money(total)}</span>

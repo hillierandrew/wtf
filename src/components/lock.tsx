@@ -1,5 +1,8 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
 import { Mushrooms } from "@/components/mushrooms";
+import { startEdge } from "@/lib/edge";
+
+startEdge();
 
 const CODE = "1234";
 const WEB = "6969";
@@ -273,9 +276,9 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
   const fill = "hsl(var(--mush, 280) 42% 14% / 0.82)";
 
   return (
-    <div ref={host} className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-white px-4 py-8 text-black" style={{ ["--mush" as string]: "40", filter: "invert(1) hue-rotate(180deg)" }}>
+    <div ref={host} className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-white pb-[max(2rem,var(--sa-b))] pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] pt-[max(2rem,var(--sa-t))] text-black" style={{ ["--mush" as string]: "40", filter: "invert(1) hue-rotate(180deg)" }}>
       <Mushrooms host={host} />
-      <button type="button" onClick={() => setShowPad((v) => !v)} className="absolute right-4 top-4 z-20 rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-black shadow">
+      <button type="button" onClick={() => setShowPad((v) => !v)} className="absolute right-[max(1rem,var(--sa-r))] top-[max(1rem,var(--sa-t))] z-20 rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-black shadow">
         {showPad ? "Hide keypad" : "Show keypad"}
       </button>
       <div className={`relative z-10 w-full max-w-sm rounded-[2rem] border-2 p-5 backdrop-blur-md ${state === "denied" ? "lock-shake" : ""}`} style={{ borderColor: edge, background: "hsl(var(--mush, 280) 40% 8% / 0.55)", boxShadow: "0 0 36px hsl(var(--mush, 280) 90% 50% / 0.45)" }}>

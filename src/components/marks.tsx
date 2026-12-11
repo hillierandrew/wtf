@@ -27,7 +27,7 @@ function Sheet({ title, lines, onClose }: { title: string; lines: string[]; onCl
   const note = lines.filter((line) => line.startsWith("TLDR:"));
   const body = lines.filter((line) => !line.startsWith("TLDR:"));
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-4 sm:items-center" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 edge-dialog sm:items-center" onClick={onClose}>
       <div role="dialog" className="max-h-[80dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 text-left text-[#161616] shadow-xl" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-base font-semibold">{title}</p>

@@ -31,7 +31,7 @@ export function RankBadge({ score, lines }: { score: number; lines: string[] }) 
         {rank.name} {rank.score}
       </button>
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 edge-dialog sm:items-center" onClick={() => setOpen(false)}>
           <div role="dialog" aria-label="How this score was made" className="w-full max-w-sm rounded-2xl bg-white p-4 text-left text-[#111] shadow-xl" onClick={(event) => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <p className="text-sm font-semibold">

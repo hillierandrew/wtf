@@ -476,7 +476,7 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
 
   return (
     <div className="flex h-full min-h-0 w-full flex-col bg-[#f6f3ee] text-[#161616]">
-      <header className="shrink-0 border-b border-black/10 bg-[#f6f3ee] px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
+      <header className="shrink-0 border-b border-black/10 bg-[#f6f3ee] px-4 pt-[max(0.75rem,var(--in-t))] pb-3">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"

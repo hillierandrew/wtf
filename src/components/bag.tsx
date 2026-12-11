@@ -96,7 +96,7 @@ export function BagDock({ lift = false }: { lift?: boolean }) {
   }, [open, text, lines.length]);
 
   return (
-    <div className={`bag-dock pointer-events-none fixed inset-x-0 z-30 flex justify-end px-3 ${lift ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0 pb-[max(0.5rem,env(safe-area-inset-bottom))]"}`}>
+    <div className={`bag-dock pointer-events-none fixed inset-x-0 z-30 flex justify-end pl-[max(0.75rem,var(--sa-l))] pr-[max(0.75rem,var(--sa-r))] ${lift ? "bottom-[calc(4.75rem+var(--sa-b))]" : "bottom-0 pb-[max(0.5rem,var(--sa-b))]"}`}>
       <div className={`pointer-events-auto rounded-3xl bg-[#111] text-white shadow-2xl ${open ? "w-full max-w-sm" : "w-max max-w-[16rem]"}`}>
         <button type="button" onClick={() => setOpen(!open)} className="flex h-14 w-full items-center justify-between px-4 text-left">
           <span>Cart · {lines.length}</span>

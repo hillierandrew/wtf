@@ -506,7 +506,7 @@ function StoreBody({ onLock }: { onLock: () => void }) {
       )}
 
       {scoreCard ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" onClick={() => setScoreId(null)}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 edge-dialog sm:items-center" onClick={() => setScoreId(null)}>
           <div role="dialog" aria-label="How this score was made" className="w-full max-w-sm rounded-2xl bg-white p-4 shadow-xl" onClick={(event) => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <p className="text-sm font-semibold">How this score was made</p>

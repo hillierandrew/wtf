@@ -81,12 +81,90 @@
   min-height: 0 !important;
 }
 
+/*
+ * Rounded corners, Dynamic Island and home indicator.
+ * --sa-* is the room each screen edge needs: the real env() inset, or a --fit-* floor that src/lib/edge.ts
+ * turns up when the page fills a phone's whole screen but env() reads 0 (the drew.wtf frame, full-screen web views).
+ * --in-* is what is still left for a screen to deal with itself; the history bar and slot below take it
+ * for everything they hold, so it is 0 inside them.
+ * Without a touch phone every one of these is 0, so desktops are unchanged.
+ */
+:root {
+  --fit-t: 0px;
+  --fit-b: 0px;
+  --fit-l: 0px;
+  --fit-r: 0px;
+  --sa-t: max(env(safe-area-inset-top, 0px), var(--fit-t));
+  --sa-b: max(env(safe-area-inset-bottom, 0px), var(--fit-b));
+  --sa-l: max(env(safe-area-inset-left, 0px), var(--fit-l));
+  --sa-r: max(env(safe-area-inset-right, 0px), var(--fit-r));
+  --in-t: var(--sa-t);
+  --in-b: var(--sa-b);
+  --in-l: var(--sa-l);
+  --in-r: var(--sa-r);
+}
+
+@media (pointer: coarse) and (max-width: 600px) and (orientation: portrait) {
+  :root {
+    --fit-b: 20px;
+  }
+}
+
+@media (pointer: coarse) and (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --fit-t: 12px;
+    --fit-b: 16px;
+    --fit-l: 20px;
+    --fit-r: 20px;
+  }
+}
+
+/* The page fills a phone's whole screen (set by edge.ts): iPhone Pro Max island 62, home bar 34, corner radius 62. */
+@media (orientation: portrait) {
+  html[data-edge="full"] {
+    --fit-t: 62px;
+    --fit-b: 34px;
+    --fit-l: 0px;
+    --fit-r: 0px;
+  }
+}
+
+@media (orientation: landscape) {
+  html[data-edge="full"] {
+    --fit-t: 12px;
+    --fit-b: 24px;
+    --fit-l: 62px;
+    --fit-r: 62px;
+  }
+}
+
 .safe-bottom {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.75rem, var(--in-b));
 }
 
 .safe-top {
-  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-top: max(0.75rem, var(--in-t));
+}
+
+/* A screen that is not inside the history slot keeps its own edges clear. */
+.edge-in {
+  padding-left: var(--in-l);
+  padding-right: var(--in-r);
+  padding-bottom: var(--in-b);
+}
+
+/* Full-screen overlays and sheets: at least 1rem from every edge, and clear of the corners and cut-outs. */
+.edge-dialog {
+  padding: max(1rem, var(--sa-t)) max(1rem, var(--sa-r)) max(1rem, var(--sa-b)) max(1rem, var(--sa-l));
+}
+
+.edge-side-pad {
+  padding-left: var(--sa-l);
+  padding-right: var(--sa-r);
+}
+
+.edge-box {
+  padding: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l);
 }
 
 .tabular {
@@ -166,11 +244,24 @@
 }
 
 .history-slot {
+  --in-t: 0px;
+  --in-b: 0px;
+  --in-l: 0px;
+  --in-r: 0px;
   display: flex;
   min-height: 0;
   flex: 1;
   flex-direction: column;
   overflow: hidden;
+  padding: 0 var(--sa-r) var(--sa-b) var(--sa-l);
+  background-color: var(--edge-side, #f2f2f7);
+  background-image:
+    linear-gradient(var(--edge-bottom, var(--edge-side, #f2f2f7)), var(--edge-bottom, var(--edge-side, #f2f2f7))),
+    linear-gradient(var(--edge-side, #f2f2f7), var(--edge-side, #f2f2f7)),
+    linear-gradient(var(--edge-right, var(--edge-side, #f2f2f7)), var(--edge-right, var(--edge-side, #f2f2f7)));
+  background-position: bottom, left, right;
+  background-repeat: no-repeat;
+  background-size: 100% var(--sa-b), var(--sa-l) 100%, var(--sa-r) 100%;
 }
 
 .history-slot > * {

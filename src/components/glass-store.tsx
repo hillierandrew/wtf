@@ -395,8 +395,8 @@ function GlassBody({ onLock }: { onLock: () => void }) {
       </div>
 
       {picked ? (
-        <div className="fixed inset-0 z-40 flex items-end bg-black/40" onClick={() => leaveTo((id) => id.startsWith("pick:"), () => setPicked(null))}>
-          <div className="max-h-[85dvh] w-full overflow-y-auto rounded-t-[28px] bg-[#f2f2f7] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+        <div className="edge-side-pad fixed inset-0 z-40 flex items-end bg-black/40" onClick={() => leaveTo((id) => id.startsWith("pick:"), () => setPicked(null))}>
+          <div className="max-h-[85dvh] w-full overflow-y-auto rounded-t-[28px] bg-[#f2f2f7] px-4 pb-[max(1.25rem,var(--sa-b))] pt-2 shadow-2xl" onClick={(event) => event.stopPropagation()}>
             <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#c7c7cc]" />
             <p className="text-[13px] font-medium uppercase tracking-wide text-[#8e8e93]">{picked.brand}</p>
             <p className="mt-1 text-[22px] font-semibold leading-tight">{picked.name}</p>

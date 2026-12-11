@@ -226,8 +226,8 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
   const checksFor = (id: string) => checks.filter((c) => c.ids.includes(id) && c.status !== "ok");
 
   return (
-    <div className="store-2222 flex h-dvh min-h-0 flex-col overflow-hidden bg-bg text-fg">
-      <header className="s2222-head shrink-0 border-b border-line px-4 pt-3">
+    <div className="store-2222 edge-in flex h-dvh min-h-0 flex-col overflow-hidden bg-bg text-fg">
+      <header className="s2222-head shrink-0 ml-[calc(var(--in-l)*-1)] mr-[calc(var(--in-r)*-1)] border-b border-line pl-[calc(var(--in-l)+1rem)] pr-[calc(var(--in-r)+1rem)] pt-[max(0.75rem,var(--in-t))]">
         <div className="flex items-center justify-between gap-3">
           <button type="button" onClick={onLock} className="text-base text-muted" data-testid="lock">
             Lock
@@ -519,7 +519,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
       {picker ? <PickerPanel picker={picker} lines={lines} onPick={pick} onClose={() => setPicker(null)} /> : null}
 
       {manual != null ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Copy">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 edge-dialog sm:items-center" role="dialog" aria-label="Copy">
           <div className="w-full max-w-lg rounded-3xl border border-line bg-elevated p-4">
             <p className="text-base font-semibold">Copy this</p>
             <p className="text-sm text-muted">This browser didn't allow automatic copying. Select the text and copy it.</p>
@@ -532,7 +532,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
       ) : null}
 
       {note ? (
-        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 lg:bottom-6" role="status">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(5rem+var(--sa-b))] z-50 flex justify-center pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] lg:bottom-6" role="status">
           <span className="rounded-full bg-fg px-4 py-2 text-sm text-bg shadow">{note}</span>
         </div>
       ) : null}
@@ -633,7 +633,7 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
   const pickedIds = new Set(lines.map((line) => line.id));
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-center bg-black/40 lg:items-center lg:p-6" role="dialog" aria-modal="true" aria-label={"Choose " + slot.label} data-testid="picker">
+    <div className="edge-box fixed inset-0 z-40 flex justify-center bg-black/40 lg:items-center lg:p-6" role="dialog" aria-modal="true" aria-label={"Choose " + slot.label} data-testid="picker">
       <div className="flex h-full w-full max-w-3xl flex-col overflow-hidden bg-bg lg:h-[90dvh] lg:rounded-3xl lg:border lg:border-line">
         <div className="shrink-0 border-b border-line px-4 py-3">
           <div className="flex items-center justify-between gap-3">
