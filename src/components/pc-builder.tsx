@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CodeLabel, useShowCodes } from "@/components/item-code";
 import { Prices } from "@/components/prices";
+import { copyToClipboard } from "@/lib/codes";
 import {
   addPart,
   buildText,
@@ -184,12 +185,10 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
   }
 
   async function copy(text: string, done: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setNote(done);
-    } catch {
-      setManual(text);
-    }
+    // drew.wtf shows the site inside a cross-origin frame, where the clipboard API is blocked by permissions policy.
+    // copyToClipboard falls back to a hidden textarea + execCommand("copy"), which still works there.
+    if (await copyToClipboard(text)) setNote(done);
+    else setManual(text);
   }
 
   async function share() {
