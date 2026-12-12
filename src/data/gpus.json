@@ -531,12 +531,12 @@
   {
     "id": "39f719ab24",
     "name": "INTEL ARC PRO B70 32GB GDDR6",
-    "price": 2799.99,
-    "was": null,
+    "price": 2499.99,
+    "was": 2799.99,
     "brand": "Intel",
     "kind": "intel",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "287504",
     "itemCode": "VCINT00107"
   },
@@ -1793,12 +1793,12 @@
   {
     "id": "8edf682f5c",
     "name": "INTEL ARC PRO B70 32GB GDDR6(Open Box)",
-    "price": 2519.99,
-    "was": null,
+    "price": 2249.99,
+    "was": 2519.99,
     "brand": "INTEL",
     "kind": "intel",
     "open": true,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "289315",
     "itemCode": "VCINT00107OB"
   },

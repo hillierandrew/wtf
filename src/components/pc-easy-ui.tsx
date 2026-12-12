@@ -1,4 +1,5 @@
 import { QrButton } from "@/components/qr-button";
+import { OntarioStock, PriceInfo } from "@/components/price-info";
 import { useMemo, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
 import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
@@ -258,7 +259,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
                   ))}
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3">
-                  <span className="text-2xl font-semibold tabular-nums">{priceLabel(item)}</span>
+                  <span className="text-2xl font-semibold tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo> <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="font-normal" /></span>
                   <button type="button" onClick={() => pick_(item)} className="min-h-12 rounded-2xl bg-accent px-6 text-lg font-semibold text-accent-fg" data-testid="rec-pick" disabled={current?.id === item.id}>
                     {current?.id === item.id ? "Picked ✓" : "Pick this"}
                   </button>
@@ -283,7 +284,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
                   <div className="min-w-0 flex-1">
                     <p className="leading-snug">{item.name}</p>
                     <CodeLabel code={item.itemCode} className="block text-xs text-muted" />
-                    <p className="text-sm font-semibold tabular-nums">{priceLabel(item)}</p>
+                    <p className="text-sm font-semibold tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo></p>
                   </div>
                   <button type="button" onClick={() => pick_(item)} className="min-h-11 shrink-0 rounded-xl border-2 border-accent px-4 font-semibold">
                     Pick

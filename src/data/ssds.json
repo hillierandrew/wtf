@@ -170,12 +170,12 @@
   {
     "id": "45ba2894ce",
     "name": "Samsung 9100 PRO Series - 4TB M.2 NVMe 2.0 PCIe Gen5. x4 SSD",
-    "price": 1849.99,
-    "was": null,
+    "price": 1569.99,
+    "was": 1849.99,
     "brand": "Samsung",
     "kind": "internal",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "269820",
     "itemCode": "SSSAS00247"
   },
@@ -963,12 +963,12 @@
   {
     "id": "74ecc25723",
     "name": "Samsung 990 Pro 4TB M.2 NVMe PCIe 4.0 Solid State Drive",
-    "price": 1499.99,
-    "was": null,
+    "price": 1279.99,
+    "was": 1499.99,
     "brand": "Samsung",
     "kind": "internal",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "246630",
     "itemCode": "SSSAS00134"
   },
@@ -1011,12 +1011,12 @@
   {
     "id": "e9c23e8a22",
     "name": "Samsung 870 EVO 1TB SATA III Solid State Drive",
-    "price": 469.99,
-    "was": 554.99,
+    "price": 554.99,
+    "was": null,
     "brand": "Samsung",
     "kind": "internal",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "188066",
     "itemCode": "SSSAS00106"
   },

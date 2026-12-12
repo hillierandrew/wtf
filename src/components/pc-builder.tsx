@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { OntarioStock, PriceInfo } from "@/components/price-info";
 import { CodeLabel, useShowCodes } from "@/components/item-code";
 import { Prices } from "@/components/prices";
 import { copyToClipboard } from "@/lib/codes";
@@ -343,7 +344,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                                   ) : null}
                                   <div className="mt-3 flex flex-wrap items-center gap-2">
                                     <span className="mr-auto text-lg font-semibold tabular-nums" data-price={item.missingPrice ? "" : String(item.price)} data-qty={line.qty}>
-                                      {priceLabel(item)}
+                                      <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>
                                       {line.qty > 1 && !item.missingPrice ? <span className="ml-1 text-sm font-normal text-muted">× {line.qty} = {money((Math.round(item.price * 100) * line.qty) / 100)}</span> : null}
                                     </span>
                                     {slot.multi ? (
@@ -717,7 +718,7 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
                       <p className="text-sm leading-snug">{p.item.name}</p>
                       <CodeLabel code={p.item.itemCode} className="block text-xs text-muted" />
                     </div>
-                    <span className="shrink-0 text-sm font-semibold tabular-nums">{money(p.item.price)}</span>
+                    <span className="shrink-0 text-sm font-semibold tabular-nums"><PriceInfo ccId={p.item.ccId} name={p.item.name} price={p.item.price}>{money(p.item.price)}</PriceInfo></span>
                     <button type="button" onClick={() => onPick(SHELF_BY_ID.get(p.item.id)!)} className="h-10 shrink-0 rounded-full bg-accent px-4 text-sm font-medium text-accent-fg" data-testid="rec-add">
                       {picker.replace ? "Swap in" : "Add"}
                     </button>
@@ -756,7 +757,7 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
                     </p>
                   ) : null}
                   <div className="mt-2 flex items-center justify-between gap-3">
-                    <span className="text-lg font-semibold tabular-nums">{priceLabel(item)}</span>
+                    <span className="text-lg font-semibold tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo> <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="font-normal" /></span>
                     <button type="button" onClick={() => onPick(item)} disabled={isCurrent} className={"h-10 shrink-0 rounded-full px-4 text-sm font-medium disabled:opacity-40 " + (isPicked ? "border border-line" : "bg-accent text-accent-fg")} data-testid="pick">
                       {isCurrent ? "Current" : picker.replace ? "Swap in" : isPicked ? (slot.multi ? "Add one more" : "Picked") : "Add"}
                     </button>

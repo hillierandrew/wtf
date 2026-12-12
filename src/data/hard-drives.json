@@ -26,12 +26,12 @@
   {
     "id": "0e0cb1b694",
     "name": "SEAGATE IronWolf 12TB SATA6Gb/s 256MB Desktop Hard Drives",
-    "price": 669.99,
+    "price": 649.99,
     "was": 699.99,
     "brand": "Seagate",
     "kind": "internal",
     "open": false,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "137535",
     "itemCode": "HDSEA00163"
   },
@@ -1314,12 +1314,12 @@
   {
     "id": "a729b25181",
     "name": "SEAGATE IronWolf 12TB SATA6Gb/s 256MB Desktop Hard Drives(Open Box)",
-    "price": 602.99,
+    "price": 584.99,
     "was": 629.99,
     "brand": "SEAGATE",
     "kind": "internal",
     "open": true,
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "ccId": "223757",
     "itemCode": "HDSEA00163OB"
   },

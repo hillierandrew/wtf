@@ -18,8 +18,8 @@
   {
     "id": "1e6bb6ffb4",
     "name": "MOZA KS Steering Wheel",
-    "price": 259.0,
-    "was": 319.0,
+    "price": 319.0,
+    "was": null,
     "brand": "MOZA",
     "game": "racing",
     "slot": "rim",
@@ -1377,8 +1377,8 @@
   {
     "id": "333328a9a3",
     "name": "SONY PlayStation 5 DualSense Edge\u00ae Wireless Controller - Black",
-    "price": 229.99,
-    "was": 269.99,
+    "price": 269.99,
+    "was": null,
     "brand": "Sony",
     "game": "pads",
     "slot": "pad",
@@ -1386,7 +1386,8 @@
     "base": false,
     "open": false,
     "ccId": "268235",
-    "itemCode": "GTSON00007"
+    "itemCode": "GTSON00007",
+    "updated": "2026-12-11"
   },
   {
     "id": "d81da3635a",
@@ -2062,8 +2063,8 @@
   {
     "id": "a20d149c1a",
     "name": "RAZER BlackShark V2 X Wired Gaming Headset for PS5/PC - Quartz Pink",
-    "price": 79.99,
-    "was": null,
+    "price": 59.99,
+    "was": 79.99,
     "brand": "Razer",
     "game": "extras",
     "slot": "headset",
@@ -2118,8 +2119,8 @@
   {
     "id": "0ebe387045",
     "name": "Lenovo - Legion Go S 8\" 120Hz Gaming Handheld - Nebula Nocturne",
-    "price": 2149.94,
-    "was": null,
+    "price": 1499.99,
+    "was": 2149.94,
     "brand": "Lenovo",
     "game": "consoles",
     "slot": "console",
@@ -2127,7 +2128,8 @@
     "base": false,
     "open": false,
     "ccId": "293743",
-    "itemCode": "GOLEN00005"
+    "itemCode": "GOLEN00005",
+    "updated": "2026-12-11"
   },
   {
     "id": "b46540bd9a",
@@ -2146,8 +2148,8 @@
   {
     "id": "5e7a220862",
     "name": "SCUF OMEGA Wireless Preconfigured Controller for PS5 / PC - Black",
-    "price": 269.99,
-    "was": 299.99,
+    "price": 299.99,
+    "was": null,
     "brand": "SCUF",
     "game": "pads",
     "slot": "pad",

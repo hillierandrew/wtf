@@ -1,4 +1,5 @@
 import { CodeLabel, useShowCodes } from "@/components/item-code";
+import { OntarioStock, PriceInfo } from "@/components/price-info";
 import { useEffect, useMemo, useState } from "react";
 import { rankFrom } from "@/lib/catalog";
 import { compareStock, stockFacts, stockSummary, sortsFor, STOCK, type PriceSort, type StockItem } from "@/lib/stock";
@@ -239,7 +240,8 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
             </button>
             <p className="mt-2 text-sm text-muted">{current.brand}</p>
             <h2 className="text-2xl font-semibold leading-tight">{current.name}</h2>
-            <p className="mt-3 text-3xl font-semibold">{moneyLabelSafe(current)}</p>
+            <p className="mt-3 text-3xl font-semibold"><PriceInfo ccId={current.ccId} name={current.name} price={current.price} was={current.was}>{moneyLabelSafe(current)}</PriceInfo></p>
+            <OntarioStock ccId={current.ccId} name={current.name} price={current.price} className="mt-2" />
             <p className="mt-1 text-sm text-muted">{current.powerNote}</p>
             <p className="mt-2 text-sm">{current.deal.say}</p>
             <dl className="mt-3 space-y-1 text-sm">
@@ -284,7 +286,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
                       <CodeLabel code={item.itemCode} className="block text-xs text-muted" />
                     </td>
                     <td className="px-3 py-2">{item.title}{item.availability ? " · " + item.kind : ""}</td>
-                    <td className="px-3 py-2 tabular-nums">{moneyLabelSafe(item)}</td>
+                    <td className="px-3 py-2 tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price} was={item.was}>{moneyLabelSafe(item)}</PriceInfo><OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="mt-1" /></td>
                     <td className="px-3 py-2">{item.unitAmount == null ? "—" : `${moneyLabel(item.unitAmount)} ${item.unitLabel}`}</td>
                     <td className="px-3 py-2">{item.power == null ? "—" : `${rankFrom(item.power).name} ${item.power}`}</td>
                     <td className="px-3 py-2">{item.deal.name}</td>
@@ -303,7 +305,8 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
                   <span className="mt-1 block text-lg font-medium leading-snug">{item.name}</span>
                   <CodeLabel code={item.itemCode} className="mt-1 block text-xs text-muted" />
                   <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                    <span className="font-semibold">{moneyLabelSafe(item)}</span>
+                    <PriceInfo ccId={item.ccId} name={item.name} price={item.price} was={item.was} className="font-semibold">{moneyLabelSafe(item)}</PriceInfo>
+                    <OntarioStock ccId={item.ccId} name={item.name} price={item.price} />
                     {item.unitAmount != null ? <span>{moneyLabel(item.unitAmount)} {item.unitLabel}</span> : null}
                     <span>{item.power == null ? "No power score" : `${rankFrom(item.power).name} ${item.power}`}</span>
                     <span>{item.deal.name}</span>
