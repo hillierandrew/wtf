@@ -184,8 +184,8 @@ function Floor({ onLock }: { onLock: () => void }) {
           </label>
         </div>
       ) : null}
-      {ask === "desktop" ? <Offers rows={threeOf(deskRows)} empty={`Nothing under ${money(budget)}. Move the budget up.`} say={(kind) => scriptLine(kind, person.say)} add={(row) => partBag(row.part, `6666. ${scriptLine(row.kind, person.title)} Budget ${money(budget)}. Score ${row.score}. Desktop.`)} marks={(row) => deskMarks(row.part)} /> : null}
-      {ask === "laptop" ? <Offers rows={threeOf(lapRows)} empty={`No laptop under ${money(budget)}. Move the budget up.`} say={(kind) => scriptLine(kind, person.say)} add={(row) => lapBag(row.item, `6666. ${scriptLine(row.kind, person.title)} Budget ${money(budget)}. Laptop.`)} marks={(row) => laptopMarks(row.item)} priceNote={(row) => `${money(row.price / Math.max(1, row.score))} / point · ${releaseYear(row.item.name)}`} /> : null}
+      {ask === "desktop" ? <Offers rows={threeOf(deskRows)} empty={`Nothing under ${money(budget)}. Move the budget up.`} say={(kind) => scriptLine(kind, person.say)} add={(row) => partBag(row.part, `${DOOR_CODES.MIND}. ${scriptLine(row.kind, person.title)} Budget ${money(budget)}. Score ${row.score}. Desktop.`)} marks={(row) => deskMarks(row.part)} /> : null}
+      {ask === "laptop" ? <Offers rows={threeOf(lapRows)} empty={`No laptop under ${money(budget)}. Move the budget up.`} say={(kind) => scriptLine(kind, person.say)} add={(row) => lapBag(row.item, `${DOOR_CODES.MIND}. ${scriptLine(row.kind, person.title)} Budget ${money(budget)}. Laptop.`)} marks={(row) => laptopMarks(row.item)} priceNote={(row) => `${money(row.price / Math.max(1, row.score))} / point · ${releaseYear(row.item.name)}`} /> : null}
       {ask === "keys" ? <KeyScript onAll={() => go("keys", "Keyboards")} /> : null}
       {ask === "sim" ? <div className="mx-4 mt-4"><Packs /></div> : null}
 
