@@ -79,7 +79,7 @@ export function Bundles({ onLeave }: { onLeave: () => void }) {
                 </ol>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {specTags(deal.name).map((tag) => (
-                    <span key={tag} className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px]">{tag}</span>
+                    <span key={tag} className="rounded-full bg-[#272b30] px-2 py-0.5 text-[11px]">{tag}</span>
                   ))}
                 </div>
                 <AddButton line={line} />

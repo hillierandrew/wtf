@@ -139,7 +139,7 @@ export function Five({ onClose }: { onClose: () => void }) {
       {done && result ? (
         <div className="mt-4 rounded-3xl border border-line bg-elevated p-4">
           <p className="text-2xl font-medium leading-snug">{result.why}</p>
-          {result.over ? <p className="mt-3 rounded-2xl bg-[#fff1cc] px-4 py-3 text-base text-[#5a3b00]">{result.over}</p> : null}
+          {result.over ? <p className="mt-3 rounded-2xl bg-[#3b1214] px-4 py-3 text-base text-[#fdba74]">{result.over}</p> : null}
           <p className="mt-3 text-3xl font-semibold">{money(result.lines.reduce((sum, line) => sum + line.price, 0))}</p>
           <ol className="mt-3 space-y-2 text-base">
             {result.lines.map((line, index) => (

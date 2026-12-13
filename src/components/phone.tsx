@@ -140,7 +140,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
   useEffect(() => {
     const tag = document.querySelector('meta[name="theme-color"]');
     const previous = tag?.getAttribute("content");
-    tag?.setAttribute("content", "#f2f2f7");
+    tag?.setAttribute("content", "#16181b");
     return () => {
       if (previous) tag?.setAttribute("content", previous);
     };
@@ -212,24 +212,24 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
   if (group === "keys") return <KeyboardShop onLeave={() => setGroup(null)} />;
 
   return (
-    <div className={`flex h-dvh w-full flex-col overflow-hidden ${night ? "bg-black text-[#f6edff]" : "bg-[#f2f2f7] text-[#1c1c1e]"}`} style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif' }}>
+    <div className={`flex h-dvh w-full flex-col overflow-hidden ${"bg-[#16181b] text-[#ececec]"}`} style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif' }}>
       <div className="mx-auto flex h-full w-full max-w-3xl flex-col">
-        <header className={`shrink-0 px-4 pt-[max(0.75rem,var(--in-t))] backdrop-blur ${night ? "bg-black/90" : "bg-[#f2f2f7]/90"}`}>
+        <header className={`shrink-0 px-4 pt-[max(0.75rem,var(--in-t))] backdrop-blur ${"bg-[#16181b]/90"}`}>
           <div className="flex h-11 items-center gap-2">
             {open || group ? (
               <button
                 type="button"
                 onClick={() => (open ? setOpenId(null) : setGroup(null))}
-                className={`flex h-9 items-center gap-0.5 rounded-full pr-2 text-[17px] ${night ? "text-[#c4b5fd]" : "text-[#007aff]"}`}
+                className={`flex h-9 items-center gap-0.5 rounded-full pr-2 text-[17px] ${"text-[#4ade80]"}`}
               >
                 <ChevronLeft className="size-5" strokeWidth={2.25} />
                 Back
               </button>
             ) : (
-              <p className="text-[13px] font-medium tracking-wide text-[#8e8e93]">Parts</p>
+              <p className="text-[13px] font-medium tracking-wide text-[#a7adb4]">Parts</p>
             )}
             <div className="ml-auto flex items-center gap-1">
-              <button type="button" onClick={onLock} aria-label="Lock" className="flex size-9 items-center justify-center rounded-full text-[#8e8e93]">
+              <button type="button" onClick={onLock} aria-label="Lock" className="flex size-9 items-center justify-center rounded-full text-[#a7adb4]">
                 <Lock className="size-4" />
               </button>
             </div>
@@ -240,44 +240,44 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-24">
           {open ? (
             <article className="pt-2">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#8e8e93]">{open.brand}</p>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#a7adb4]">{open.brand}</p>
               <h2 className="mt-1 text-[28px] font-semibold leading-tight tracking-tight">{open.name.replace(/\(open box\)/i, "").trim()}</h2>
               <p className="mt-4 text-[40px] font-semibold leading-none tracking-tight">{money(open.price)}</p>
               {open.was ? (
-                <p className="mt-2 text-[17px] text-[#8e8e93]">
+                <p className="mt-2 text-[17px] text-[#a7adb4]">
                   <span className="line-through">{money(open.was)}</span>
-                  <span className="ml-2 font-medium text-[#ff3b30]">Save {money(open.was - open.price)}</span>
+                  <span className="ml-2 font-medium text-[#ff7a45]">Save {money(open.was - open.price)}</span>
                 </p>
               ) : null}
-              {open.member ? <p className="mt-1 text-[15px] text-[#8e8e93]">Member price {money(open.member)}</p> : null}
+              {open.member ? <p className="mt-1 text-[15px] text-[#a7adb4]">Member price {money(open.member)}</p> : null}
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium shadow-sm">{open.kind}</span>
-                {open.open ? <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">Open box</span> : null}
-                <span className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm">{groupMeta(open.group)?.title}</span>
-                <CodeLabel code={open.itemCode} className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#8e8e93] shadow-sm" />
+                <span className="rounded-full bg-[#1f2226] px-3 py-1 text-[13px] font-medium shadow-sm">{open.kind}</span>
+                {open.open ? <span className="rounded-full bg-[#1f2226] px-3 py-1 text-[13px] font-medium text-[#a7adb4] shadow-sm">Open box</span> : null}
+                <span className="rounded-full bg-[#1f2226] px-3 py-1 text-[13px] font-medium text-[#a7adb4] shadow-sm">{groupMeta(open.group)?.title}</span>
+                <CodeLabel code={open.itemCode} className="rounded-full bg-[#1f2226] px-3 py-1 text-[13px] font-medium text-[#a7adb4] shadow-sm" />
               </div>
               {open.group === "laptops" || open.group === "desktops" ? <PhoneMarks item={open} /> : null}
               <button
                 type="button"
                 onClick={() => toggleSave(open.id)}
-                className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#007aff] text-[17px] font-semibold text-white active:opacity-80"
+                className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#15803d] text-[17px] font-semibold text-white active:opacity-80"
               >
                 <Heart className={`size-4 ${saved.has(open.id) ? "fill-white" : ""}`} />
                 {saved.has(open.id) ? "Saved" : "Save"}
               </button>
-              <p className="mt-6 text-center text-[13px] leading-relaxed text-[#8e8e93]">Price checked November 23, 2026. The number on the shelf, not a checkout.</p>
+              <p className="mt-6 text-center text-[13px] leading-relaxed text-[#a7adb4]">Price checked November 23, 2026. The number on the shelf, not a checkout.</p>
             </article>
           ) : null}
 
           {!open && tab === "use" ? (
             <div className="space-y-3">
-              <button type="button" onClick={() => setFive(true)} className="min-h-20 w-full rounded-2xl bg-[#1c1c1e] px-4 py-4 text-left text-white">
+              <button type="button" onClick={() => setFive(true)} className="min-h-20 w-full rounded-2xl bg-[#3a4047] px-4 py-4 text-left text-white">
                 <span className="block text-[22px] font-semibold">Five minutes</span>
                 <span className="mt-1 block text-[15px] text-white/70">What it is for, the games, the budget, and the desk.</span>
               </button>
-              <button type="button" onClick={() => { path?.note("prices", "Prices"); setPrices(true); }} className="min-h-16 w-full rounded-2xl bg-white px-4 py-3 text-left shadow-sm">
+              <button type="button" onClick={() => { path?.note("prices", "Prices"); setPrices(true); }} className="min-h-16 w-full rounded-2xl bg-[#1f2226] px-4 py-3 text-left shadow-sm">
                 <span className="block text-[22px] font-semibold">Prices</span>
-                <span className="mt-1 block text-[15px] text-[#8e8e93]">Every category in one search.</span>
+                <span className="mt-1 block text-[15px] text-[#a7adb4]">Every category in one search.</span>
               </button>
               <EasyPick
                 look="phone"
@@ -291,7 +291,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
           {!open && tab === "power" ? <GpuPower look="phone" /> : null}
           {!open && tab === "build" ? (
             <div className="space-y-3">
-              <button type="button" onClick={() => setWalk(true)} className="h-14 w-full rounded-2xl bg-[#1c1c1e] text-left px-4 text-[17px] font-semibold text-white">
+              <button type="button" onClick={() => setWalk(true)} className="h-14 w-full rounded-2xl bg-[#3a4047] text-left px-4 text-[17px] font-semibold text-white">
                 Walk the shelf
                 <span className="mt-0.5 block text-[13px] font-normal text-white/70">Start with a chip or a graphics card.</span>
               </button>
@@ -301,32 +301,32 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
 
           {!open && !group && tab === "shop" ? (
             <div className="space-y-6">
-              <button type="button" onClick={() => goTab("search")} className="flex h-11 w-full items-center gap-2 rounded-xl bg-[#e3e3e8] px-3 text-left text-[17px] text-[#8e8e93]">
+              <button type="button" onClick={() => goTab("search")} className="flex h-11 w-full items-center gap-2 rounded-xl bg-[#272b30] px-3 text-left text-[17px] text-[#a7adb4]">
                 <Search className="size-4" />
                 Search
               </button>
-              <button type="button" onClick={() => openGroup("keys")} className="flex min-h-16 w-full items-center justify-between rounded-2xl bg-white px-4 text-left shadow-sm">
+              <button type="button" onClick={() => openGroup("keys")} className="flex min-h-16 w-full items-center justify-between rounded-2xl bg-[#1f2226] px-4 text-left shadow-sm">
                 <span>
                   <span className="block text-[17px] font-medium">Keyboards</span>
-                  <span className="mt-0.5 block text-[13px] text-[#8e8e93]">Quiet, soft, or loud.</span>
+                  <span className="mt-0.5 block text-[13px] text-[#a7adb4]">Quiet, soft, or loud.</span>
                 </span>
-                <ChevronLeft className="size-4 rotate-180 text-[#c7c7cc]" />
+                <ChevronLeft className="size-4 rotate-180 text-[#8b9199]" />
               </button>
-              <button type="button" onClick={() => openGroup("sim")} className="flex min-h-16 w-full items-center justify-between rounded-2xl bg-white px-4 text-left shadow-sm">
+              <button type="button" onClick={() => openGroup("sim")} className="flex min-h-16 w-full items-center justify-between rounded-2xl bg-[#1f2226] px-4 text-left shadow-sm">
                 <span>
                   <span className="block text-[17px] font-medium">Racing rig</span>
-                  <span className="mt-0.5 block text-[13px] text-[#8e8e93]">Forza, iRacing, three screens, a stand.</span>
+                  <span className="mt-0.5 block text-[13px] text-[#a7adb4]">Forza, iRacing, three screens, a stand.</span>
                 </span>
-                <ChevronLeft className="size-4 rotate-180 text-[#c7c7cc]" />
+                <ChevronLeft className="size-4 rotate-180 text-[#8b9199]" />
               </button>
-              <button type="button" onClick={() => goTab("deals")} className="flex h-12 w-full items-center justify-between rounded-2xl bg-white px-4 text-left shadow-sm">
+              <button type="button" onClick={() => goTab("deals")} className="flex h-12 w-full items-center justify-between rounded-2xl bg-[#1f2226] px-4 text-left shadow-sm">
                 <span className="text-[17px] font-medium">Deals</span>
-                <ChevronLeft className="size-4 rotate-180 text-[#c7c7cc]" />
+                <ChevronLeft className="size-4 rotate-180 text-[#8b9199]" />
               </button>
               {PHONE_SECTIONS.map((section) => (
                 <section key={section.title}>
-                  <h2 className="mb-2 px-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#8e8e93]">{section.title}</h2>
-                  <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
+                  <h2 className="mb-2 px-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#a7adb4]">{section.title}</h2>
+                  <div className="overflow-hidden rounded-2xl bg-[#1f2226] shadow-sm">
                     {section.ids.map((id, index) => {
                       const info = groupMeta(id);
                       const rows = PHONE_ITEMS.filter((item) => item.group === id);
@@ -337,20 +337,20 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                           key={id}
                           type="button"
                           onClick={() => openGroup(id)}
-                          className={`flex w-full items-center gap-3 px-4 py-3 text-left active:bg-[#f2f2f7] ${index ? "border-t border-[#e5e5ea]" : ""}`}
+                          className={`flex w-full items-center gap-3 px-4 py-3 text-left active:bg-[#272b30] ${index ? "border-t border-[#33383e]" : ""}`}
                         >
                           <span className="min-w-0 flex-1">
                             <span className="block text-[17px] font-medium">{info.title}</span>
-                            <span className="mt-0.5 block text-[13px] text-[#8e8e93]">{rows.length} · from {money(from)}</span>
+                            <span className="mt-0.5 block text-[13px] text-[#a7adb4]">{rows.length} · from {money(from)}</span>
                           </span>
-                          <ChevronLeft className="size-4 rotate-180 text-[#c7c7cc]" />
+                          <ChevronLeft className="size-4 rotate-180 text-[#8b9199]" />
                         </button>
                       );
                     })}
                   </div>
                 </section>
               ))}
-              <p className="pb-2 text-center text-[12px] text-[#8e8e93]">{PHONE_ITEMS.length.toLocaleString("en-CA")} prices</p>
+              <p className="pb-2 text-center text-[12px] text-[#a7adb4]">{PHONE_ITEMS.length.toLocaleString("en-CA")} prices</p>
             </div>
           ) : null}
 
@@ -358,12 +358,12 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
 
           {!open && group !== "keys" && group !== "sim" && tab !== "use" && tab !== "build" && tab !== "power" && (group || tab !== "shop") ? (
             <div>
-              <div className="sticky top-0 z-10 -mx-4 mb-3 grid grid-cols-2 gap-2 bg-[#f2f2f7]/95 px-4 py-2 backdrop-blur">
-                <label className="flex h-10 items-center rounded-xl bg-[#e3e3e8] px-3">
-                  <Search className="mr-2 size-4 shrink-0 text-[#8e8e93]" />
+              <div className="sticky top-0 z-10 -mx-4 mb-3 grid grid-cols-2 gap-2 bg-[#16181b]/95 px-4 py-2 backdrop-blur">
+                <label className="flex h-10 items-center rounded-xl bg-[#272b30] px-3">
+                  <Search className="mr-2 size-4 shrink-0 text-[#a7adb4]" />
                   <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search" className="h-full w-full bg-transparent text-[16px] outline-none" />
                 </label>
-                <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="h-10 rounded-xl bg-[#e3e3e8] px-3 text-[16px] outline-none">
+                <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="h-10 rounded-xl bg-[#272b30] px-3 text-[16px] outline-none">
                   <option value="low">Price, low</option>
                   <option value="high">Price, high</option>
                   <option value="light">Light first</option>
@@ -372,7 +372,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                   <option value="name">Name</option>
                 </select>
                 {group ? (
-                  <select value={kind} onChange={(event) => setKind(event.target.value)} className="h-10 rounded-xl bg-[#e3e3e8] px-3 text-[16px] outline-none">
+                  <select value={kind} onChange={(event) => setKind(event.target.value)} className="h-10 rounded-xl bg-[#272b30] px-3 text-[16px] outline-none">
                     <option value="all">All types</option>
                     {kinds.map((name) => (
                       <option key={name} value={name}>
@@ -381,9 +381,9 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                     ))}
                   </select>
                 ) : (
-                  <span className="flex h-10 items-center px-1 text-[13px] text-[#8e8e93]">{listed.length} items</span>
+                  <span className="flex h-10 items-center px-1 text-[13px] text-[#a7adb4]">{listed.length} items</span>
                 )}
-                <button type="button" onClick={() => setHideOpen((value) => !value)} className={`h-10 rounded-xl px-3 text-left text-[15px] ${hideOpen ? "bg-[#1c1c1e] text-white" : "bg-[#e3e3e8] text-[#1c1c1e]"}`}>
+                <button type="button" onClick={() => setHideOpen((value) => !value)} className={`h-10 rounded-xl px-3 text-left text-[15px] ${hideOpen ? "bg-[#3a4047] text-white" : "bg-[#272b30] text-[#ececec]"}`}>
                   {hideOpen ? "Open box hidden" : "Open box shown"}
                 </button>
               </div>
@@ -394,19 +394,19 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                   lineFor={(item, how) => (listed.find((row) => row.id === item.id)?.group === "laptops" ? lapBag(item, how) : partBag(item, how))}
                 />
               ) : null}
-              {shown.filter((item) => !(tab === "search" && query.trim() && (item.group === "laptops" || item.group === "desktops"))).length === 0 && !(tab === "search" && query.trim()) ? <p className="rounded-2xl bg-white px-4 py-8 text-center text-[17px] text-[#8e8e93]">{tab === "search" && !query.trim() ? "Search a name or a brand." : "Nothing in this list."}</p> : null}
-              <ul className="overflow-hidden rounded-2xl bg-white shadow-sm">
+              {shown.filter((item) => !(tab === "search" && query.trim() && (item.group === "laptops" || item.group === "desktops"))).length === 0 && !(tab === "search" && query.trim()) ? <p className="rounded-2xl bg-[#1f2226] px-4 py-8 text-center text-[17px] text-[#a7adb4]">{tab === "search" && !query.trim() ? "Search a name or a brand." : "Nothing in this list."}</p> : null}
+              <ul className="overflow-hidden rounded-2xl bg-[#1f2226] shadow-sm">
                 {shown.filter((item) => !(tab === "search" && query.trim() && (item.group === "laptops" || item.group === "desktops"))).map((item, index) => (
-                  <li key={item.id} className={index ? "border-t border-[#e5e5ea]" : ""}>
+                  <li key={item.id} className={index ? "border-t border-[#33383e]" : ""}>
                     <div className="flex items-start gap-2 px-3 py-3">
                       <button type="button" onClick={() => { setOpenId(item.id); path?.note(`item:${item.id}`, item.name.slice(0, 22)); }} className="min-w-0 flex-1 text-left">
-                        <span className="block text-[12px] font-medium uppercase tracking-wide text-[#8e8e93]">{item.brand}</span>
+                        <span className="block text-[12px] font-medium uppercase tracking-wide text-[#a7adb4]">{item.brand}</span>
                         <span className="mt-0.5 block text-[16px] font-medium leading-snug">{item.name.replace(/\(open box\)/i, "").trim()}</span>
-                        <span className="mt-1 block text-[13px] text-[#8e8e93]">
+                        <span className="mt-1 block text-[13px] text-[#a7adb4]">
                           {item.kind}
                           {item.open ? " · Open box" : ""}
                         </span>
-                        <CodeLabel code={item.itemCode} className="mt-0.5 block text-[12px] text-[#8e8e93]" />
+                        <CodeLabel code={item.itemCode} className="mt-0.5 block text-[12px] text-[#a7adb4]" />
                         <span className="mt-1 flex flex-wrap gap-1">
                           {(item.group === "laptops" ? laptopFace(item.name, "", item.kind) : []).slice(0, 6).map((tag) => {
                             const paint = tagPaint(tag);
@@ -420,11 +420,11 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                       </button>
                       <div className="flex shrink-0 flex-col items-end gap-1">
                         <span className="text-[16px] font-semibold" style={{ color: item.group === "laptops" ? dealFrom(item.price, phoneScore(item)).fg : undefined }}>{money(item.price)}</span>
-                        {item.group === "laptops" ? <span className="max-w-[9.5rem] text-right text-[12px] font-semibold leading-snug" style={{ color: dealFrom(item.price, phoneScore(item)).fg }}>{money(item.price / Math.max(1, phoneScore(item)))} per point of speed · {releaseYear(item.name)}</span> : <span className="text-[12px] text-[#8e8e93]">Pay this once</span>}
-                        {item.was ? <span className="text-[12px] text-[#ff3b30] line-through">{money(item.was)}</span> : null}
-                        <AddButton line={phoneLine(item)} className="h-8 rounded-full bg-[#f2f2f7] px-3 text-[13px]" />
+                        {item.group === "laptops" ? <span className="max-w-[9.5rem] text-right text-[12px] font-semibold leading-snug" style={{ color: dealFrom(item.price, phoneScore(item)).fg }}>{money(item.price / Math.max(1, phoneScore(item)))} per point of speed · {releaseYear(item.name)}</span> : <span className="text-[12px] text-[#a7adb4]">Pay this once</span>}
+                        {item.was ? <span className="text-[12px] text-[#ff7a45] line-through">{money(item.was)}</span> : null}
+                        <AddButton line={phoneLine(item)} className="h-8 rounded-full bg-[#272b30] px-3 text-[13px]" />
                         <button type="button" aria-label={saved.has(item.id) ? "Unsave" : "Save"} onClick={() => toggleSave(item.id)} className="flex size-8 items-center justify-center">
-                          <Heart className={`size-4 ${saved.has(item.id) ? "fill-[#ff3b30] text-[#ff3b30]" : "text-[#c7c7cc]"}`} />
+                          <Heart className={`size-4 ${saved.has(item.id) ? "fill-[#ff7a45] text-[#ff7a45]" : "text-[#8b9199]"}`} />
                         </button>
                       </div>
                     </div>
@@ -437,7 +437,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
                 ))}
               </ul>
               {shown.length < listed.length ? (
-                <button type="button" onClick={() => setLimit((value) => value + 48)} className="mt-3 h-11 w-full rounded-2xl bg-white text-[17px] font-medium text-[#007aff] shadow-sm">
+                <button type="button" onClick={() => setLimit((value) => value + 48)} className="mt-3 h-11 w-full rounded-2xl bg-[#1f2226] text-[17px] font-medium text-[#4ade80] shadow-sm">
                   Show more
                 </button>
               ) : null}
@@ -445,7 +445,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
           ) : null}
         </div>
 
-        <nav className="relative z-50 grid shrink-0 grid-cols-5 border-t border-[#d1d1d6] bg-[#f8f8f8]/95 px-1 pt-1 pb-[max(0.4rem,var(--in-b))] backdrop-blur">
+        <nav className="relative z-50 grid shrink-0 grid-cols-5 border-t border-[#33383e] bg-[#1f2226]/95 px-1 pt-1 pb-[max(0.4rem,var(--in-b))] backdrop-blur">
           {(
             [
               ["use", "Use", Gamepad2],
@@ -457,7 +457,7 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
           ).map(([id, label, Icon]) => {
             const on = tab === id && !group && !open;
             return (
-              <button key={id} type="button" onClick={() => goTab(id)} className={`flex min-h-12 flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium ${on ? "text-[#007aff]" : "text-[#8e8e93]"}`}>
+              <button key={id} type="button" onClick={() => goTab(id)} className={`flex min-h-12 flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium ${on ? "text-[#4ade80]" : "text-[#a7adb4]"}`}>
                 <Icon className={`size-5 ${id === "saved" && saved.size ? "fill-current" : ""}`} strokeWidth={1.75} />
                 {label}
               </button>
@@ -471,8 +471,8 @@ function PhoneBody({ onLock }: { onLock: () => void }) {
 
 function Menu({ label, value, onChange, children }: { label: string; value: string; onChange: (value: string) => void; children: React.ReactNode }) {
   return (
-    <label className="flex h-12 min-w-0 items-center gap-2 rounded-xl bg-[#e3e3e8] px-3">
-      <span className="shrink-0 text-[13px] text-[#8e8e93]">{label}</span>
+    <label className="flex h-12 min-w-0 items-center gap-2 rounded-xl bg-[#272b30] px-3">
+      <span className="shrink-0 text-[13px] text-[#a7adb4]">{label}</span>
       <select value={value} onChange={(event) => onChange(event.target.value)} className="h-full min-w-0 flex-1 truncate bg-transparent text-[16px] outline-none">
         {children}
       </select>
@@ -520,7 +520,7 @@ function PhoneBuild({ build, onChange }: { build: Build; onChange: (next: Build)
 
   return (
     <div className="space-y-3">
-      <p className="px-1 text-[15px] leading-snug text-[#8e8e93]">Pick each part. Ones that do not fit stay out of the list.</p>
+      <p className="px-1 text-[15px] leading-snug text-[#a7adb4]">Pick each part. Ones that do not fit stay out of the list.</p>
       <div className="grid grid-cols-2 gap-2">
         <Menu label="Part" value={slot} onChange={(value) => setSlot(value as Category)}>
           {SLOTS.map((cat) => (
@@ -539,15 +539,15 @@ function PhoneBuild({ build, onChange }: { build: Build; onChange: (next: Build)
           <option value="4500">Under $4,500</option>
         </Menu>
       </div>
-      <button type="button" onClick={() => onChange(suggest(Number(budget)))} className="h-11 w-full rounded-2xl bg-[#1c1c1e] text-[16px] font-semibold text-white">
+      <button type="button" onClick={() => onChange(suggest(Number(budget)))} className="h-11 w-full rounded-2xl bg-[#3a4047] text-[16px] font-semibold text-white">
         Make one for me
       </button>
-      <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
+      <div className="rounded-2xl bg-[#1f2226] px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between">
-          <p className="text-[13px] text-[#8e8e93]">{missing.length ? `Still need ${missing.map((cat) => CAT_LABEL[cat].toLowerCase()).join(", ")}` : "This computer can turn on."}</p>
+          <p className="text-[13px] text-[#a7adb4]">{missing.length ? `Still need ${missing.map((cat) => CAT_LABEL[cat].toLowerCase()).join(", ")}` : "This computer can turn on."}</p>
           <p className="text-[20px] font-semibold">{money(spendOf(build))}</p>
         </div>
-        <CopyList title="Computer" names={SLOTS.flatMap((cat) => { const part = build[cat]; return part ? [part.name] : []; })} items={SLOTS.flatMap((cat) => { const part = build[cat]; return part ? [part] : []; })} className="mt-3 h-11 w-full rounded-xl bg-[#1c1c1e] text-[16px] font-medium text-white" />
+        <CopyList title="Computer" names={SLOTS.flatMap((cat) => { const part = build[cat]; return part ? [part.name] : []; })} items={SLOTS.flatMap((cat) => { const part = build[cat]; return part ? [part] : []; })} className="mt-3 h-11 w-full rounded-xl bg-[#3a4047] text-[16px] font-medium text-white" />
         {chosen ? (
           <button
             type="button"
@@ -556,18 +556,18 @@ function PhoneBuild({ build, onChange }: { build: Build; onChange: (next: Build)
               delete next[slot];
               onChange(next);
             }}
-            className="mt-2 text-[15px] text-[#ff3b30]"
+            className="mt-2 text-[15px] text-[#ff7a45]"
           >
             Remove {CAT_LABEL[slot].toLowerCase()}
           </button>
         ) : null}
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <label className="flex h-11 items-center gap-2 rounded-xl bg-[#e3e3e8] px-3">
-          <Search className="size-4 text-[#8e8e93]" />
+        <label className="flex h-11 items-center gap-2 rounded-xl bg-[#272b30] px-3">
+          <Search className="size-4 text-[#a7adb4]" />
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search" className="h-full w-full bg-transparent text-[16px] outline-none" />
         </label>
-        <select value={brand} onChange={(event) => setBrand(event.target.value)} className="h-11 rounded-xl bg-[#e3e3e8] px-3 text-[16px] outline-none">
+        <select value={brand} onChange={(event) => setBrand(event.target.value)} className="h-11 rounded-xl bg-[#272b30] px-3 text-[16px] outline-none">
           <option value="all">Every brand</option>
           {brands.map((name) => (
             <option key={name} value={name}>
@@ -576,26 +576,26 @@ function PhoneBuild({ build, onChange }: { build: Build; onChange: (next: Build)
           ))}
         </select>
       </div>
-      <ul className="overflow-hidden rounded-2xl bg-white shadow-sm">
+      <ul className="overflow-hidden rounded-2xl bg-[#1f2226] shadow-sm">
         {shown.slice(0, limit).map((part, index) => {
           const on = chosen?.id === part.id;
           return (
-            <li key={part.id} className={index ? "border-t border-[#e5e5ea]" : ""}>
-              <button type="button" onClick={() => take(part)} className={`flex w-full items-start justify-between gap-3 px-4 py-3 text-left ${on ? "bg-[#eef5ff]" : ""}`}>
+            <li key={part.id} className={index ? "border-t border-[#33383e]" : ""}>
+              <button type="button" onClick={() => take(part)} className={`flex w-full items-start justify-between gap-3 px-4 py-3 text-left ${on ? "bg-[#14301f]" : ""}`}>
                 <span className="min-w-0">
-                  <span className="block text-[12px] uppercase tracking-wide text-[#8e8e93]">{part.brand}</span>
+                  <span className="block text-[12px] uppercase tracking-wide text-[#a7adb4]">{part.brand}</span>
                   <span className="mt-0.5 block text-[16px] leading-snug">{shortName(part)}</span>
-                  <ItemCode name={part.name} className="mt-0.5 block text-[13px] text-[#8e8e93]" />
+                  <ItemCode name={part.name} className="mt-0.5 block text-[13px] text-[#a7adb4]" />
                 </span>
                 <span className="shrink-0 font-semibold">{money(part.price)}</span>
               </button>
             </li>
           );
         })}
-        {shown.length === 0 ? <li className="px-4 py-6 text-center text-[16px] text-[#8e8e93]">Nothing here fits.</li> : null}
+        {shown.length === 0 ? <li className="px-4 py-6 text-center text-[16px] text-[#a7adb4]">Nothing here fits.</li> : null}
       </ul>
       {shown.length > limit ? (
-        <button type="button" onClick={() => setLimit((value) => value + 24)} className="h-11 w-full rounded-2xl bg-white text-[17px] font-medium text-[#007aff] shadow-sm">
+        <button type="button" onClick={() => setLimit((value) => value + 24)} className="h-11 w-full rounded-2xl bg-[#1f2226] text-[17px] font-medium text-[#4ade80] shadow-sm">
           Show more
         </button>
       ) : null}

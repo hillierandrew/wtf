@@ -81,8 +81,8 @@ const BUNDLE_GROUPS: { title: string; line: string; test: (part: Part) => boolea
 
 function glow(score: number) {
   const name = rankFrom(score).name;
-  if (name === "Crystal") return "ring-2 ring-cyan-300 shadow-[0_0_18px_rgba(125,211,252,0.85)]";
-  if (name === "Gold") return "ring-2 ring-amber-300 shadow-[0_0_16px_rgba(246,217,138,0.9)]";
+  if (name === "Crystal") return "ring-2 ring-green-300 shadow-[0_0_18px_rgba(134,239,172,0.7)]";
+  if (name === "Gold") return "ring-2 ring-red-400 shadow-[0_0_16px_rgba(248,113,113,0.7)]";
   return "";
 }
 
@@ -157,7 +157,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     if (!openCart || !lines.length) return;
     let stop = false;
-    QRCode.toDataURL(text, { margin: 1, width: 240, color: { dark: "#1a0a24", light: "#fff7ed" } })
+    QRCode.toDataURL(text, { margin: 1, width: 240, color: { dark: "#000000", light: "#ffffff" } })
       .then((url) => {
         if (!stop) setQr(url);
       })
@@ -239,16 +239,16 @@ export function Counter({ onClose }: { onClose: () => void }) {
 
   if (!from) {
     return (
-      <div className="flex h-full flex-col overflow-y-auto bg-[#f6f3ec] px-4 pb-28 pt-4 text-[#161616]">
+      <div className="flex h-full flex-col overflow-y-auto bg-[#1f2226] px-4 pb-28 pt-4 text-[#ececec]">
         <button type="button" onClick={onClose} className="flex h-11 items-center gap-1 text-base">
           <ChevronLeft className="size-5" /> Back
         </button>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0f6b4c]">Build</p>
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#86efac]">Build</p>
         <h1 className="mt-1 text-4xl font-semibold leading-none">Where do we start?</h1>
-        <p className="mt-3 max-w-xl text-lg text-[#333]">One choice. After that, only parts that fit stay on the screen.</p>
+        <p className="mt-3 max-w-xl text-lg text-[#d1d5d9]">One choice. After that, only parts that fit stay on the screen.</p>
         <ol className="mt-5 space-y-3">
           <li>
-            <button type="button" onClick={() => { setBuild({}); setDeals([]); setLoose({}); setSort("price-asc"); setFrom("bundle"); setStep(0); }} className="flex min-h-28 w-full gap-4 rounded-3xl bg-[#161616] px-5 py-4 text-left text-white">
+            <button type="button" onClick={() => { setBuild({}); setDeals([]); setLoose({}); setSort("price-asc"); setFrom("bundle"); setStep(0); }} className="flex min-h-28 w-full gap-4 rounded-3xl bg-[#15803d] px-5 py-4 text-left text-white">
               <span className="text-3xl font-semibold leading-none">1</span>
               <span>
                 <span className="block text-2xl font-semibold">Start with a bundle</span>
@@ -257,20 +257,20 @@ export function Counter({ onClose }: { onClose: () => void }) {
             </button>
           </li>
           <li>
-            <button type="button" onClick={() => { setBuild({}); setDeals([]); setLoose({}); setFrom("cpu"); setStep(0); }} className="flex min-h-28 w-full gap-4 rounded-3xl border-2 border-[#161616] bg-white px-5 py-4 text-left">
+            <button type="button" onClick={() => { setBuild({}); setDeals([]); setLoose({}); setFrom("cpu"); setStep(0); }} className="flex min-h-28 w-full gap-4 rounded-3xl border-2 border-[#aeb4bb] bg-[#1f2226] px-5 py-4 text-left">
               <span className="text-3xl font-semibold leading-none">2</span>
               <span>
                 <span className="block text-2xl font-semibold">Start with the chip</span>
-                <span className="mt-1 block text-base text-[#333]">They named AMD or Intel. The board has to match. Then memory, then the graphics card.</span>
+                <span className="mt-1 block text-base text-[#d1d5d9]">They named AMD or Intel. The board has to match. Then memory, then the graphics card.</span>
               </span>
             </button>
           </li>
           <li>
-            <button type="button" onClick={() => { setBuild({}); setDeals([]); setLoose({}); setFrom("gpu"); setStep(0); }} className="flex min-h-28 w-full gap-4 rounded-3xl bg-[#e7f6ee] px-5 py-4 text-left">
-              <span className="text-3xl font-semibold leading-none text-[#0f6b4c]">3</span>
+            <button type="button" onClick={() => { setBuild({}); setDeals([]); setLoose({}); setFrom("gpu"); setStep(0); }} className="flex min-h-28 w-full gap-4 rounded-3xl bg-[#14301f] px-5 py-4 text-left">
+              <span className="text-3xl font-semibold leading-none text-[#86efac]">3</span>
               <span>
                 <span className="block text-2xl font-semibold">Start with the graphics card</span>
-                <span className="mt-1 block text-base text-[#333]">They named a game or a card. The power supply has to be big enough to run it.</span>
+                <span className="mt-1 block text-base text-[#d1d5d9]">They named a game or a card. The power supply has to be big enough to run it.</span>
               </span>
             </button>
           </li>
@@ -280,23 +280,23 @@ export function Counter({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#f6f3ec] text-[#161616]">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#1f2226] text-[#ececec]">
       <header className="shrink-0 px-4 pt-[max(0.75rem,var(--in-t))]">
         <div className="flex items-center justify-between gap-2">
-          <button type="button" onClick={onClose} className="flex h-11 items-center gap-1 text-[#161616]">
+          <button type="button" onClick={onClose} className="flex h-11 items-center gap-1 text-[#ececec]">
             <ChevronLeft className="size-5" /> Close
           </button>
-          <p className="text-sm text-[#333]">{step + 1} of {order.length}</p>
+          <p className="text-sm text-[#d1d5d9]">{step + 1} of {order.length}</p>
         </div>
         <h1 className="mt-1 text-3xl font-semibold leading-none">{CAT_LABEL[cat]}</h1>
-        <p className="mt-2 text-sm leading-snug text-[#333]">{SAY[cat]}</p>
-        <label className="mt-3 block text-sm text-[#161616]">
+        <p className="mt-2 text-sm leading-snug text-[#d1d5d9]">{SAY[cat]}</p>
+        <label className="mt-3 block text-sm text-[#ececec]">
           Budget {money(budget)}
-          <input type="range" min={400} max={4500} step={50} value={budget} onChange={(event) => setBudget(Number(event.target.value))} className="mt-1 h-8 w-full accent-[#161616]" />
+          <input type="range" min={400} max={4500} step={50} value={budget} onChange={(event) => setBudget(Number(event.target.value))} className="mt-1 h-8 w-full accent-[#22c55e]" />
         </label>
         <div className="mt-2 flex gap-2 overflow-x-auto pb-2">
           {order.map((item, index) => (
-            <button key={item} type="button" onClick={() => jump(index)} className={`h-10 shrink-0 rounded-full px-3 text-sm ${index === step ? "bg-[#161616] text-white" : build[item] || (item === "bundle" && deals.length) || covered.has(item) ? "bg-[#d9f5d6] text-[#145214]" : "bg-white text-[#161616] border border-[#ddd]"}`}>
+            <button key={item} type="button" onClick={() => jump(index)} className={`h-10 shrink-0 rounded-full px-3 text-sm ${index === step ? "bg-[#15803d] text-white" : build[item] || (item === "bundle" && deals.length) || covered.has(item) ? "bg-[#14301f] text-[#86efac]" : "bg-[#1f2226] text-[#ececec] border border-[#3a3f46]"}`}>
               {CAT_LABEL[item]}
             </button>
           ))}
@@ -310,44 +310,44 @@ export function Counter({ onClose }: { onClose: () => void }) {
               ["price-desc", "Price high"],
             ] as const
           ).map(([id, label]) => (
-            <button key={id} type="button" onClick={() => setSort(id)} className={`h-10 rounded-full px-3 text-sm ${sort === id ? "bg-[#161616] text-white" : "bg-white text-[#161616] border border-[#ddd]"}`}>
+            <button key={id} type="button" onClick={() => setSort(id)} className={`h-10 rounded-full px-3 text-sm ${sort === id ? "bg-[#15803d] text-white" : "bg-[#1f2226] text-[#ececec] border border-[#3a3f46]"}`}>
               {label}
             </button>
           ))}
-          <button type="button" onClick={() => setGrid((value) => !value)} className="h-10 rounded-full border border-[#ddd] bg-white px-3 text-sm">
+          <button type="button" onClick={() => setGrid((value) => !value)} className="h-10 rounded-full border border-[#3a3f46] bg-[#1f2226] px-3 text-sm">
             {grid ? "List" : "Grid"}
           </button>
         </div>
-        <input value={query} onChange={(event) => { setQuery(event.target.value); setLimit(40); }} placeholder="Search this shelf" className="mb-2 h-11 w-full rounded-full border border-[#ddd] bg-white px-4 text-base outline-none" />
+        <input value={query} onChange={(event) => { setQuery(event.target.value); setLimit(40); }} placeholder="Search this shelf" className="mb-2 h-11 w-full rounded-full border border-[#3a3f46] bg-[#1f2226] px-4 text-base outline-none" />
       </header>
       {cat === "bundle" ? (
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-3">
-          {deals.length ? <p className="rounded-2xl bg-[#e7f6ee] px-3 py-2 text-sm text-[#145214]">{deals.length} deal{deals.length === 1 ? "" : "s"} picked. A deal only stacks when it is a different piece. Then press Next for the case.</p> : null}
-          {parts.length === 0 ? <p className="py-8 text-center text-[#333]">{query.trim() ? "Nothing matches that search." : "No bundles on the shelf."}</p> : null}
+          {deals.length ? <p className="rounded-2xl bg-[#14301f] px-3 py-2 text-sm text-[#86efac]">{deals.length} deal{deals.length === 1 ? "" : "s"} picked. A deal only stacks when it is a different piece. Then press Next for the case.</p> : null}
+          {parts.length === 0 ? <p className="py-8 text-center text-[#d1d5d9]">{query.trim() ? "Nothing matches that search." : "No bundles on the shelf."}</p> : null}
           {BUNDLE_GROUPS.map((group) => {
             const rows = parts.filter(group.test);
             if (!rows.length) return null;
             return (
               <section key={group.title}>
                 <h2 className="text-lg font-semibold">{group.title}</h2>
-                <p className="mt-1 text-sm text-[#333]">{group.line}</p>
+                <p className="mt-1 text-sm text-[#d1d5d9]">{group.line}</p>
                 <ul className="mt-2 space-y-2">
                   {rows.map((part) => {
                     const on = deals.some((deal) => deal.id === part.id);
                     const save = saveOf(part);
                     const bits = includedParts(part);
                     return (
-                      <li key={part.id} className={`rounded-2xl border bg-white ${on ? "border-[#161616]" : "border-[#ddd]"}`}>
+                      <li key={part.id} className={`rounded-2xl border bg-[#1f2226] ${on ? "border-[#aeb4bb]" : "border-[#3a3f46]"}`}>
                         <button type="button" onClick={() => take(part)} className="flex w-full items-start justify-between gap-3 px-3 py-3 text-left">
                           <span className="min-w-0">
                             <span className="block text-base font-medium leading-snug">{part.name}</span>
                             <ItemCode name={part.name} />
-                            <span className="mt-1 block text-sm text-[#333]">{bits.map((piece) => piece.name).join(" + ")}</span>
-                            {save > 1 ? <span className="mt-1 block text-sm font-semibold text-[#145214]">Save {money(save)} versus the pieces apart</span> : null}
+                            <span className="mt-1 block text-sm text-[#d1d5d9]">{bits.map((piece) => piece.name).join(" + ")}</span>
+                            {save > 1 ? <span className="mt-1 block text-sm font-semibold text-[#86efac]">Save {money(save)} versus the pieces apart</span> : null}
                           </span>
                           <span className="shrink-0 text-right">
                             <span className="block text-base font-semibold">{money(part.price)}</span>
-                            {splitBudget && part.price > room ? <span className="block text-xs text-[#9b3a32]">Over budget</span> : null}
+                            {splitBudget && part.price > room ? <span className="block text-xs text-[#ff8a5c]">Over budget</span> : null}
                             <span className="block text-xs">{on ? "Picked" : "Pick"}</span>
                           </span>
                         </button>
@@ -361,31 +361,31 @@ export function Counter({ onClose }: { onClose: () => void }) {
         </div>
       ) : covered.has(cat) ? (
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-3">
-          <p className="rounded-2xl bg-[#e7f6ee] px-4 py-6 text-base text-[#145214]">Already in the deal. Do not add a second {CAT_LABEL[cat].toLowerCase()}. Press Next.</p>
+          <p className="rounded-2xl bg-[#14301f] px-4 py-6 text-base text-[#86efac]">Already in the deal. Do not add a second {CAT_LABEL[cat].toLowerCase()}. Press Next.</p>
         </div>
       ) : (
       <ul className={`min-h-0 flex-1 overflow-y-auto px-4 pb-3 ${grid ? "grid grid-cols-2 content-start gap-2" : "space-y-2"}`}>
-        {stockCooler ? <li className={grid ? "col-span-2 rounded-2xl bg-[#e7f6ee] px-4 py-3 text-sm text-[#145214]" : "rounded-2xl bg-[#e7f6ee] px-4 py-3 text-sm text-[#145214]"}>This chip comes with a cooler. Skip this step, or pick a bigger one.</li> : null}
+        {stockCooler ? <li className={grid ? "col-span-2 rounded-2xl bg-[#14301f] px-4 py-3 text-sm text-[#86efac]" : "rounded-2xl bg-[#14301f] px-4 py-3 text-sm text-[#86efac]"}>This chip comes with a cooler. Skip this step, or pick a bigger one.</li> : null}
         {shown.map((part) => {
           const score = partScore(part);
           const on = build[cat]?.id === part.id || loose[cat]?.id === part.id;
           const over = splitBudget && part.price > room;
           return (
-            <li key={part.id} className={`rounded-2xl border border-[#ddd] bg-white ${glow(score)} ${on ? "outline outline-2 outline-[#161616]" : ""}`}>
+            <li key={part.id} className={`rounded-2xl border border-[#3a3f46] bg-[#1f2226] ${glow(score)} ${on ? "outline outline-2 outline-[#aeb4bb]" : ""}`}>
               <button type="button" onClick={() => take(part)} className="flex w-full items-start justify-between gap-3 px-3 py-3 text-left">
                 <span className="min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wide text-[#555]">{part.brand}</span>
+                  <span className="block text-[11px] uppercase tracking-wide text-[#b3b8be]">{part.brand}</span>
                   <span className="mt-0.5 block text-base leading-snug">{part.name}</span>
                   <ItemCode name={part.name} />
                   <span className="mt-1 flex flex-wrap gap-1">
                     {tagsOf(part).slice(0, 4).map((tag) => (
-                      <span key={tag} className="rounded-full bg-[#efeae2] px-2 py-0.5 text-[11px] text-[#161616]">{tag}</span>
+                      <span key={tag} className="rounded-full bg-[#272b30] px-2 py-0.5 text-[11px] text-[#ececec]">{tag}</span>
                     ))}
                   </span>
                 </span>
                 <span className="shrink-0 text-right text-sm font-semibold">
                   {money(part.price)}
-                  {over ? <span className="mt-1 block text-xs font-medium text-[#9b3a32]">Over budget</span> : null}
+                  {over ? <span className="mt-1 block text-xs font-medium text-[#ff8a5c]">Over budget</span> : null}
                 </span>
               </button>
               <div className="px-3 pb-3">
@@ -396,15 +396,15 @@ export function Counter({ onClose }: { onClose: () => void }) {
         })}
         {parts.length > shown.length ? (
           <li className={grid ? "col-span-2" : ""}>
-            <button type="button" onClick={() => setLimit((value) => value + 40)} className="h-12 w-full rounded-full border border-[#161616] bg-white text-base">
+            <button type="button" onClick={() => setLimit((value) => value + 40)} className="h-12 w-full rounded-full border border-[#aeb4bb] bg-[#1f2226] text-base">
               Show more ({parts.length - shown.length} left)
             </button>
           </li>
         ) : null}
-        {parts.length === 0 ? <li className="py-8 text-center text-[#333]">{query.trim() ? "Nothing matches that search." : "Nothing on the shelf fits. Go back and change the last part."}</li> : null}
+        {parts.length === 0 ? <li className="py-8 text-center text-[#d1d5d9]">{query.trim() ? "Nothing matches that search." : "Nothing on the shelf fits. Go back and change the last part."}</li> : null}
       </ul>
       )}
-      <footer className="shrink-0 border-t border-[#ddd] bg-white px-4 pt-3 pb-[max(0.75rem,var(--in-b))]">
+      <footer className="shrink-0 border-t border-[#3a3f46] bg-[#1f2226] px-4 pt-3 pb-[max(0.75rem,var(--in-b))]">
         <button type="button" onClick={() => setOpenCart((value) => !value)} className="flex w-full items-center justify-between text-left">
           <span className="text-base">{deals.length ? `${deals.length} deal${deals.length === 1 ? "" : "s"}` : `${chosen.length} parts`} in the cart</span>
           <span className="text-lg font-semibold">{money(total)}</span>
@@ -415,7 +415,7 @@ export function Counter({ onClose }: { onClose: () => void }) {
               {deals.map((deal, index) => (
                 <li key={deal.id} className="flex items-start gap-2">
                   <span className="min-w-0 flex-1">{index + 1}. {deal.name} — {money(deal.price)}{saveOf(deal) > 1 ? ` · save ${money(saveOf(deal))}` : ""}</span>
-                  <button type="button" onClick={() => drop(deal)} className="shrink-0 rounded-full border border-[#161616] px-2 py-1 text-xs">
+                  <button type="button" onClick={() => drop(deal)} className="shrink-0 rounded-full border border-[#aeb4bb] px-2 py-1 text-xs">
                     Remove
                   </button>
                 </li>
@@ -423,25 +423,25 @@ export function Counter({ onClose }: { onClose: () => void }) {
               {extras.map((part, index) => (
                 <li key={part.id} className="flex items-start gap-2">
                   <span className="min-w-0 flex-1">{deals.length + index + 1}. {partLine(part)}</span>
-                  <button type="button" onClick={() => drop(part)} className="shrink-0 rounded-full border border-[#161616] px-2 py-1 text-xs">
+                  <button type="button" onClick={() => drop(part)} className="shrink-0 rounded-full border border-[#aeb4bb] px-2 py-1 text-xs">
                     Remove
                   </button>
                 </li>
               ))}
             </ol>
-            {qr ? <img src={qr} alt="QR code for this parts list" className="mx-auto mt-2 size-40 rounded-xl bg-[#fff7ed] p-2" /> : null}
-            <button type="button" onClick={copy} className="h-11 w-full rounded-full bg-[#161616] text-base font-semibold text-white">
+            {qr ? <img src={qr} alt="QR code for this parts list" className="mx-auto mt-2 size-40 rounded-xl bg-white p-2" /> : null}
+            <button type="button" onClick={copy} className="h-11 w-full rounded-full bg-[#15803d] text-base font-semibold text-white">
               {copied ? "Copied" : "Copy build"}
             </button>
-            <QrButton text={itemCodesText([...deals, ...extras])} className="mt-2 h-11 w-full rounded-full border border-[#161616] bg-white text-base font-semibold text-[#161616]" />
-            {ideas.length ? <p className="text-sm text-[#333]">Still easy to add: {ideas.map((item) => CAT_LABEL[item].toLowerCase()).join(", ")}.</p> : <p className="text-sm text-[#333]">That is a whole computer. A keyboard is the next thing they will ask for.</p>}
+            <QrButton text={itemCodesText([...deals, ...extras])} className="mt-2 h-11 w-full rounded-full border border-[#aeb4bb] bg-[#1f2226] text-base font-semibold text-[#ececec]" />
+            {ideas.length ? <p className="text-sm text-[#d1d5d9]">Still easy to add: {ideas.map((item) => CAT_LABEL[item].toLowerCase()).join(", ")}.</p> : <p className="text-sm text-[#d1d5d9]">That is a whole computer. A keyboard is the next thing they will ask for.</p>}
           </div>
         ) : null}
         <div className="mt-3 flex gap-2">
-          <button type="button" onClick={() => setStep((value) => Math.max(0, value - 1))} className="flex h-12 flex-1 items-center justify-center gap-1 rounded-full border border-[#161616]">
+          <button type="button" onClick={() => setStep((value) => Math.max(0, value - 1))} className="flex h-12 flex-1 items-center justify-center gap-1 rounded-full border border-[#aeb4bb]">
             <ChevronLeft className="size-4" /> Back
           </button>
-          <button type="button" onClick={() => setStep((value) => Math.min(order.length - 1, value + 1))} className="flex h-12 flex-1 items-center justify-center gap-1 rounded-full bg-[#161616] font-semibold text-white">
+          <button type="button" onClick={() => setStep((value) => Math.min(order.length - 1, value + 1))} className="flex h-12 flex-1 items-center justify-center gap-1 rounded-full bg-[#15803d] font-semibold text-white">
             Next <ChevronRight className="size-4" />
           </button>
         </div>

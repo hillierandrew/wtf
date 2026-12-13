@@ -110,40 +110,40 @@ function SwitchShelf() {
       <div className="flex items-end justify-between gap-3">
         <div>
           <h2 className="text-[22px] font-semibold leading-none">Loose switches</h2>
-          <p className="mt-1 text-[14px] text-[#333]">No keyboard in the box. Quietest first.</p>
+          <p className="mt-1 text-[14px] text-[#d1d5d9]">No keyboard in the box. Quietest first.</p>
         </div>
-        <p className="shrink-0 text-[13px] text-[#333]">{rows.length}</p>
+        <p className="shrink-0 text-[13px] text-[#d1d5d9]">{rows.length}</p>
       </div>
-      <label className="mt-3 flex h-12 items-center gap-3 rounded-xl border border-[#161616] bg-white px-3">
+      <label className="mt-3 flex h-12 items-center gap-3 rounded-xl border border-[#aeb4bb] bg-[#1f2226] px-3">
         <span className="shrink-0 text-[15px] font-semibold">Sort</span>
-        <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="h-full w-full bg-white text-[16px] outline-none">
+        <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="h-full w-full bg-[#1f2226] text-[16px] outline-none">
           <option value="quiet">Quiet to loud</option>
           <option value="loud">Loud to quiet</option>
           <option value="low">Price, low to high</option>
           <option value="high">Price, high to low</option>
         </select>
       </label>
-      <button type="button" aria-pressed={hideOpen} onClick={() => setHideOpen((value) => !value)} className="mt-2 h-10 rounded-full border border-[#ccc] bg-white px-3 text-sm">
+      <button type="button" aria-pressed={hideOpen} onClick={() => setHideOpen((value) => !value)} className="mt-2 h-10 rounded-full border border-[#3a3f46] bg-[#1f2226] px-3 text-sm">
         {hideOpen ? "Open box hidden" : "Hide open box"}
       </button>
       <ul className="mt-3 space-y-2">
         {rows.map((item) => (
-          <li key={item.id} className="rounded-2xl border border-[#ddd] bg-white px-3 py-3">
+          <li key={item.id} className="rounded-2xl border border-[#3a3f46] bg-[#1f2226] px-3 py-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[12px] font-medium uppercase tracking-wide text-[#555]">{item.brand}</p>
+                <p className="text-[12px] font-medium uppercase tracking-wide text-[#b3b8be]">{item.brand}</p>
                 <p className="mt-0.5 text-[16px] font-medium leading-snug">{item.name}</p>
-                <p className="mt-1 text-[13px] text-[#333]">
+                <p className="mt-1 text-[13px] text-[#d1d5d9]">
                   {FEEL_LABEL[item.feel]} · {volumeOf(item)}
                   {item.open ? " · Open box" : ""}
                 </p>
               </div>
               <div className="shrink-0 text-right">
                 <p className="text-[16px] font-semibold">{money(item.price)}</p>
-                {item.was ? <p className="text-[12px] text-[#555] line-through">{money(item.was)}</p> : null}
+                {item.was ? <p className="text-[12px] text-[#b3b8be] line-through">{money(item.was)}</p> : null}
               </div>
             </div>
-            <AddButton line={keyBag(item, `Loose switch. ${item.feel}. ${volumeOf(item)}. ${money(item.price)}.`)} className="mt-2 h-11 w-full rounded-full border border-[#161616] bg-white text-sm font-medium" />
+            <AddButton line={keyBag(item, `Loose switch. ${item.feel}. ${volumeOf(item)}. ${money(item.price)}.`)} className="mt-2 h-11 w-full rounded-full border border-[#aeb4bb] bg-[#1f2226] text-sm font-medium" />
           </li>
         ))}
       </ul>
@@ -215,18 +215,18 @@ function keyTags(item: KeyItem) {
   const hot = /hot-?swap|hotswap/i.test(item.name);
   const fixed = item.feel === "optical" || item.feel === "membrane" || item.feel === "magnetic" || /solder|proprietary|huntsman|omnipoint/i.test(item.name);
   const tags: { label: string; className: string }[] = [];
-  if (item.feel === "linear") tags.push({ label: "Linear", className: "text-sky-800" });
-  if (item.feel === "tactile") tags.push({ label: "Tactile", className: "text-amber-900" });
-  if (item.feel === "clicky") tags.push({ label: "Clicky", className: "text-red-800" });
-  if (item.feel === "silent") tags.push({ label: "Silent", className: "text-emerald-800" });
-  if (item.feel === "magnetic") tags.push({ label: "Magnetic", className: "text-teal-800" });
-  if (item.feel === "optical") tags.push({ label: "Optical", className: "text-orange-800" });
-  if (item.feel === "membrane") tags.push({ label: "Membrane", className: "text-stone-600" });
-  if ((item.shelf === "board" || item.shelf === "switch") && item.feel !== "membrane" && item.feel !== "unknown" && item.feel !== "bare") tags.push({ label: "Mechanical", className: "text-sky-950" });
-  if (hot) tags.push({ label: "Hot-swap", className: "text-green-800" });
-  else if (fixed) tags.push({ label: "Fixed switches", className: "text-rose-900" });
-  if (item.light === "none") tags.push({ label: "No backlight", className: "text-stone-700" });
-  if (item.light === "rgb" || item.light === "backlight") tags.push({ label: "Backlit", className: "text-blue-800" });
+  if (item.feel === "linear") tags.push({ label: "Linear", className: "text-green-300" });
+  if (item.feel === "tactile") tags.push({ label: "Tactile", className: "text-orange-300" });
+  if (item.feel === "clicky") tags.push({ label: "Clicky", className: "text-red-300" });
+  if (item.feel === "silent") tags.push({ label: "Silent", className: "text-green-300" });
+  if (item.feel === "magnetic") tags.push({ label: "Magnetic", className: "text-green-300" });
+  if (item.feel === "optical") tags.push({ label: "Optical", className: "text-orange-300" });
+  if (item.feel === "membrane") tags.push({ label: "Membrane", className: "text-[#b3b8be]" });
+  if ((item.shelf === "board" || item.shelf === "switch") && item.feel !== "membrane" && item.feel !== "unknown" && item.feel !== "bare") tags.push({ label: "Mechanical", className: "text-green-200" });
+  if (hot) tags.push({ label: "Hot-swap", className: "text-green-300" });
+  else if (fixed) tags.push({ label: "Fixed switches", className: "text-red-300" });
+  if (item.light === "none") tags.push({ label: "No backlight", className: "text-[#d1d5d9]" });
+  if (item.light === "rgb" || item.light === "backlight") tags.push({ label: "Backlit", className: "text-green-300" });
   return tags;
 }
 
@@ -307,7 +307,7 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
   const boards = preset.shelf === "board" || preset.shelf === "sound" || preset.shelf === "combo";
 
   function chip(on: boolean) {
-    return `min-h-11 rounded-full border px-3 text-sm ${on ? "border-[#161616] bg-[#161616] text-white" : "border-[#ccc] bg-white text-[#161616]"}`;
+    return `min-h-11 rounded-full border px-3 text-sm ${on ? "border-[#22c55e] bg-[#15803d] text-white" : "border-[#3a3f46] bg-[#1f2226] text-[#ececec]"}`;
   }
 
   function pick<T extends string>(current: T, value: T, empty: T, set: (next: T) => void) {
@@ -316,24 +316,24 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
 
   const home = (
     <div className="space-y-6 pb-8">
-      <p className="text-[16px] leading-snug text-[#333]">The switches are on this page. A finished keyboard already has them inside.</p>
+      <p className="text-[16px] leading-snug text-[#d1d5d9]">The switches are on this page. A finished keyboard already has them inside.</p>
       <SwitchShelf />
       <div className="grid gap-2">
         {DOORS.map((item) => (
-          <button key={item.id} type="button" onClick={() => openPreset(item)} className="min-h-24 rounded-2xl border border-[#161616] bg-white px-4 py-3 text-left">
+          <button key={item.id} type="button" onClick={() => openPreset(item)} className="min-h-24 rounded-2xl border border-[#aeb4bb] bg-[#1f2226] px-4 py-3 text-left">
             <span className="block text-[24px] font-medium leading-none">{item.title}</span>
-            <span className="mt-2 block text-[15px] text-[#333]">{counts[item.id]} on the shelf. {item.line}</span>
+            <span className="mt-2 block text-[15px] text-[#d1d5d9]">{counts[item.id]} on the shelf. {item.line}</span>
           </button>
         ))}
       </div>
       {ENTHUSIAST.map((group) => (
         <section key={group.title}>
-          <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#333]">Enthusiast · {group.title}</h2>
+          <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#d1d5d9]">Enthusiast · {group.title}</h2>
           <div className="grid gap-2 sm:grid-cols-2">
             {group.items.map((item) => (
-              <button key={item.id} type="button" onClick={() => openPreset(item)} className="min-h-16 rounded-2xl border border-[#ddd] bg-white px-3 py-3 text-left">
+              <button key={item.id} type="button" onClick={() => openPreset(item)} className="min-h-16 rounded-2xl border border-[#3a3f46] bg-[#1f2226] px-3 py-3 text-left">
                 <span className="block text-[17px] font-medium">{item.title}</span>
-                <span className="mt-1 block text-[13px] text-[#333]">{counts[item.id]} · {item.line}</span>
+                <span className="mt-1 block text-[13px] text-[#d1d5d9]">{counts[item.id]} · {item.line}</span>
               </button>
             ))}
           </div>
@@ -345,14 +345,14 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
   const list = (
     <div className="pb-36">
       <h2 className="text-[28px] font-semibold leading-none">{preset.title}</h2>
-      <p className="mt-2 text-[15px] leading-snug text-[#333]">{preset.line}</p>
-      <label className="mt-3 flex h-12 items-center gap-2 rounded-xl border border-[#ccc] bg-white px-3">
-        <Search className="size-4 text-[#333]" />
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search this shelf" className="h-full w-full bg-white text-[16px] text-[#161616] outline-none" />
+      <p className="mt-2 text-[15px] leading-snug text-[#d1d5d9]">{preset.line}</p>
+      <label className="mt-3 flex h-12 items-center gap-2 rounded-xl border border-[#3a3f46] bg-[#1f2226] px-3">
+        <Search className="size-4 text-[#d1d5d9]" />
+        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search this shelf" className="h-full w-full bg-[#1f2226] text-[16px] text-[#ececec] outline-none" />
       </label>
-      <label className="mt-3 flex h-12 items-center gap-3 rounded-xl border border-[#161616] bg-white px-3">
+      <label className="mt-3 flex h-12 items-center gap-3 rounded-xl border border-[#aeb4bb] bg-[#1f2226] px-3">
         <span className="shrink-0 text-[15px] font-semibold">Sort</span>
-        <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="h-full w-full bg-white text-[16px] text-[#161616] outline-none">
+        <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="h-full w-full bg-[#1f2226] text-[16px] text-[#ececec] outline-none">
           <option value="quiet">Quiet to loud</option>
           <option value="loud">Loud to quiet</option>
           <option value="low">Price, low to high</option>
@@ -427,26 +427,26 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
           </div>
         </div>
       ) : null}
-      <p className="mt-3 text-[13px] text-[#333]">{shown.length} shown, {sort === "high" ? "dearest first" : sort === "quiet" ? "quiet to loud" : sort === "loud" ? "loud to quiet" : "cheapest first"}. Tap a filter again to turn it off.</p>
-      {shown.length === 0 ? <p className="mt-3 rounded-2xl border border-[#ccc] bg-white px-4 py-8 text-center text-[17px]">Nothing matches. Turn a filter off.</p> : null}
+      <p className="mt-3 text-[13px] text-[#d1d5d9]">{shown.length} shown, {sort === "high" ? "dearest first" : sort === "quiet" ? "quiet to loud" : sort === "loud" ? "loud to quiet" : "cheapest first"}. Tap a filter again to turn it off.</p>
+      {shown.length === 0 ? <p className="mt-3 rounded-2xl border border-[#3a3f46] bg-[#1f2226] px-4 py-8 text-center text-[17px]">Nothing matches. Turn a filter off.</p> : null}
       <ul className="mt-2 space-y-2">
         {shown.slice(0, limit).map((item) => {
           const open = openId === item.id;
           const heard = item.shelf === "board" || item.shelf === "switch" || item.shelf === "combo";
           return (
             <li key={item.id}>
-              <button type="button" aria-expanded={open} onClick={() => setOpenId(open ? null : item.id)} className="w-full rounded-2xl border border-[#ddd] bg-white px-3 py-3 text-left">
+              <button type="button" aria-expanded={open} onClick={() => setOpenId(open ? null : item.id)} className="w-full rounded-2xl border border-[#3a3f46] bg-[#1f2226] px-3 py-3 text-left">
                 <span className="flex items-start justify-between gap-3">
                   <span className="min-w-0">
-                    <span className="block text-[12px] font-medium uppercase tracking-wide text-[#555]">{item.brand}</span>
-                    <span className="mt-0.5 block text-[16px] font-medium leading-snug text-[#161616]">{item.name}</span>
+                    <span className="block text-[12px] font-medium uppercase tracking-wide text-[#b3b8be]">{item.brand}</span>
+                    <span className="mt-0.5 block text-[16px] font-medium leading-snug text-[#ececec]">{item.name}</span>
                   </span>
-                  <span className="shrink-0 text-right text-[16px] font-semibold text-[#161616]">
+                  <span className="shrink-0 text-right text-[16px] font-semibold text-[#ececec]">
                     {money(item.price)}
-                    {item.was ? <span className="mt-0.5 block text-[12px] font-normal text-[#555] line-through">{money(item.was)}</span> : null}
+                    {item.was ? <span className="mt-0.5 block text-[12px] font-normal text-[#b3b8be] line-through">{money(item.was)}</span> : null}
                   </span>
                 </span>
-                <span className="mt-2 block text-[13px] text-[#333]">
+                <span className="mt-2 block text-[13px] text-[#d1d5d9]">
                   {item.shelf === "board" || item.shelf === "combo" ? `${LAYOUT_LABEL[item.layout]} · ${LIGHT_LABEL[item.light]} · ` : ""}
                   {heard ? `${FEEL_LABEL[item.feel]} · ${volumeOf(item)}` : "Keycaps"}
                   {item.light === "none" ? " · No backlight" : item.light === "rgb" || item.light === "backlight" ? " · Backlit" : ""}
@@ -457,17 +457,17 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
                     <span key={tag.label} className={`text-[13px] font-semibold ${tag.className}`}>{tag.label}</span>
                   ))}
                 </span>
-                <CodeLabel code={item.itemCode} className="mt-1 block text-[12px] text-[#555]" />
-                <span className="mt-2 block text-[14px] leading-snug text-[#333]">{open ? story(item) : "More detail"}</span>
-                {open ? <span className="mt-2 block text-[14px] leading-snug text-[#161616]">{item.sound || "That is the whole note on this one."}</span> : null}
+                <CodeLabel code={item.itemCode} className="mt-1 block text-[12px] text-[#b3b8be]" />
+                <span className="mt-2 block text-[14px] leading-snug text-[#d1d5d9]">{open ? story(item) : "More detail"}</span>
+                {open ? <span className="mt-2 block text-[14px] leading-snug text-[#ececec]">{item.sound || "That is the whole note on this one."}</span> : null}
               </button>
-              <AddButton line={keyBag(item, `Keyboard shop. ${item.feel}. Budget ${money(item.price)}. ${item.estimated ? `About ${item.estimated} dB.` : "No dB on this one."}`)} className="mt-2 h-11 w-full rounded-full border border-[#ccc] bg-white text-sm" />
+              <AddButton line={keyBag(item, `Keyboard shop. ${item.feel}. Budget ${money(item.price)}. ${item.estimated ? `About ${item.estimated} dB.` : "No dB on this one."}`)} className="mt-2 h-11 w-full rounded-full border border-[#3a3f46] bg-[#1f2226] text-sm" />
             </li>
           );
         })}
       </ul>
       {shown.length > limit ? (
-        <button type="button" onClick={() => setLimit((value) => value + 24)} className="mt-3 h-12 w-full rounded-2xl border border-[#161616] bg-white text-[16px] font-medium">
+        <button type="button" onClick={() => setLimit((value) => value + 24)} className="mt-3 h-12 w-full rounded-2xl border border-[#aeb4bb] bg-[#1f2226] text-[16px] font-medium">
           Show more
         </button>
       ) : null}
@@ -475,13 +475,13 @@ export function KeyboardShop({ onLeave }: { look?: Look; onLeave?: () => void })
   );
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col bg-[#f6f3ee] text-[#161616]">
-      <header className="shrink-0 border-b border-black/10 bg-[#f6f3ee] px-4 pt-[max(0.75rem,var(--in-t))] pb-3">
+    <div className="flex h-full min-h-0 w-full flex-col bg-[#1f2226] text-[#ececec]">
+      <header className="shrink-0 border-b border-white/10 bg-[#1f2226] px-4 pt-[max(0.75rem,var(--in-t))] pb-3">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => (view === "list" ? setView("home") : onLeave?.())}
-            className="flex h-11 items-center gap-1 rounded-full border border-[#161616] bg-white px-3 text-[16px] text-[#161616]"
+            className="flex h-11 items-center gap-1 rounded-full border border-[#aeb4bb] bg-[#1f2226] px-3 text-[16px] text-[#ececec]"
           >
             <ChevronLeft className="size-5" />
             {view === "list" ? "Shelves" : "Back"}

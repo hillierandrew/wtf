@@ -13,7 +13,7 @@ const WHY: Record<string, string> = {
 export function RankBadge({ score, lines }: { score: number; lines: string[] }) {
   const [open, setOpen] = useState(false);
   if (score < 1) {
-    return <span className="inline-flex items-center rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700">No computer score</span>;
+    return <span className="inline-flex items-center rounded-full bg-[#272b30] px-2 py-0.5 text-xs font-medium text-[#d1d5d9]">No computer score</span>;
   }
   const rank = rankFrom(score);
   return (
@@ -31,18 +31,18 @@ export function RankBadge({ score, lines }: { score: number; lines: string[] }) 
         {rank.name} {rank.score}
       </button>
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 edge-dialog sm:items-center" onClick={() => setOpen(false)}>
-          <div role="dialog" aria-label="How this score was made" className="w-full max-w-sm rounded-2xl bg-white p-4 text-left text-[#111] shadow-xl" onClick={(event) => event.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 edge-dialog sm:items-center" onClick={() => setOpen(false)}>
+          <div role="dialog" aria-label="How this score was made" className="w-full max-w-sm rounded-2xl bg-[#1f2226] p-4 text-left text-[#ececec] shadow-xl" onClick={(event) => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <p className="text-sm font-semibold">
                 {rank.name} {rank.score}
               </p>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="flex size-8 items-center justify-center rounded-full bg-neutral-100">
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="flex size-8 items-center justify-center rounded-full bg-[#272b30]">
                 <X className="size-4" />
               </button>
             </div>
             <p className="mt-2 text-sm leading-snug">{WHY[rank.name]}</p>
-            <ul className="mt-3 space-y-2 text-sm leading-snug text-neutral-700">
+            <ul className="mt-3 space-y-2 text-sm leading-snug text-[#d1d5d9]">
               {lines.map((line) => (
                 <li key={line}>{line}</li>
               ))}

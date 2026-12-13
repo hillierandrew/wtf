@@ -97,12 +97,12 @@ export function EasyPick({
   }
 
   const shell = phone ? "space-y-3" : "h-full overflow-y-auto px-4 pb-[max(1.5rem,var(--in-b))] pt-4";
-  const card = phone ? "rounded-2xl bg-white p-4 shadow-sm" : "rounded-3xl border border-line bg-elevated p-4";
-  const muted = phone ? "text-[#8e8e93]" : "text-muted";
+  const card = phone ? "rounded-2xl bg-[#1f2226] p-4 shadow-sm" : "rounded-3xl border border-line bg-elevated p-4";
+  const muted = phone ? "text-[#a7adb4]" : "text-muted";
   const tap = phone
-    ? "min-h-16 w-full rounded-2xl bg-white px-4 py-3 text-left shadow-sm active:opacity-80"
+    ? "min-h-16 w-full rounded-2xl bg-[#1f2226] px-4 py-3 text-left shadow-sm active:opacity-80"
     : "press min-h-20 w-full rounded-3xl border border-line bg-elevated px-4 py-4 text-left";
-  const go = phone ? "mt-3 h-14 w-full rounded-2xl bg-[#007aff] text-[17px] font-semibold text-white" : "mt-3 h-14 w-full rounded-2xl bg-accent text-lg text-accent-fg";
+  const go = phone ? "mt-3 h-14 w-full rounded-2xl bg-[#15803d] text-[17px] font-semibold text-white" : "mt-3 h-14 w-full rounded-2xl bg-accent text-lg text-accent-fg";
 
   return (
     <div className={shell}>
@@ -122,7 +122,7 @@ export function EasyPick({
 
       {step === "list" && kind ? (
         <div className="space-y-3">
-          <button type="button" onClick={back} className={`h-11 rounded-full px-4 text-base ${phone ? "bg-white text-[#007aff] shadow-sm" : "border border-line"}`}>
+          <button type="button" onClick={back} className={`h-11 rounded-full px-4 text-base ${phone ? "bg-[#1f2226] text-[#4ade80] shadow-sm" : "border border-line"}`}>
             Back
           </button>
           {kind === "game" ? (
@@ -134,7 +134,7 @@ export function EasyPick({
                     key={item.id}
                     type="button"
                     onClick={() => setSetting(item.id)}
-                    className={`h-12 rounded-2xl text-base font-medium ${setting === item.id ? (phone ? "bg-[#007aff] text-white" : "bg-accent text-accent-fg") : phone ? "bg-white shadow-sm" : "border border-line bg-elevated"}`}
+                    className={`h-12 rounded-2xl text-base font-medium ${setting === item.id ? (phone ? "bg-[#15803d] text-white" : "bg-accent text-accent-fg") : phone ? "bg-[#1f2226] shadow-sm" : "border border-line bg-elevated"}`}
                   >
                     {item.label}
                   </button>
@@ -198,7 +198,7 @@ function Result({
 
   return (
     <div className="space-y-3">
-      <button type="button" onClick={onBack} className={`h-11 rounded-full px-4 text-base ${phone ? "bg-white text-[#007aff] shadow-sm" : "border border-line"}`}>
+      <button type="button" onClick={onBack} className={`h-11 rounded-full px-4 text-base ${phone ? "bg-[#1f2226] text-[#4ade80] shadow-sm" : "border border-line"}`}>
         Back
       </button>
       <section className={card}>
@@ -206,7 +206,7 @@ function Result({
         <p className="mt-1 text-base leading-snug">{need.line}</p>
         <ul className="mt-3">
           {parts.map((part) => (
-            <li key={part.id} className={`flex items-start justify-between gap-3 border-t py-2 text-base ${phone ? "border-[#e5e5ea]" : "border-line"}`}>
+            <li key={part.id} className={`flex items-start justify-between gap-3 border-t py-2 text-base ${phone ? "border-[#33383e]" : "border-line"}`}>
               <span className="min-w-0">
                 <span className={`block text-xs ${muted}`}>{CAT_LABEL[part.cat]}</span>
                 <span className="block leading-snug">{shortName(part)}</span>
@@ -219,7 +219,7 @@ function Result({
           {made.gpu ? "This graphics card" : "No graphics card"}. Minimum power supply {power.min}W. Comfortable is {power.comfortable}W.
         </p>
         <p className="mt-2 text-3xl font-semibold tracking-tight">{money(spendOf(made))}</p>
-        <CopyList title={need.label} names={buildRawNames(made)} items={buildRefs(made)} className={`mt-3 h-11 w-full rounded-xl text-base font-medium ${phone ? "bg-[#1c1c1e] text-white" : "border border-line"}`} />
+        <CopyList title={need.label} names={buildRawNames(made)} items={buildRefs(made)} className={`mt-3 h-11 w-full rounded-xl text-base font-medium ${phone ? "bg-[#3a4047] text-white" : "border border-line"}`} />
         <button type="button" onClick={onUse} className={go}>
           Use this computer
         </button>
@@ -229,7 +229,7 @@ function Result({
         {boxes.length === 0 ? <p className={`mt-2 text-base ${muted}`}>Nothing on the shelf fits.</p> : null}
         <ul>
           {boxes.map((part) => (
-            <li key={part.id} className={`flex items-start justify-between gap-3 border-t py-3 text-base ${phone ? "border-[#e5e5ea]" : "border-line"}`}>
+            <li key={part.id} className={`flex items-start justify-between gap-3 border-t py-3 text-base ${phone ? "border-[#33383e]" : "border-line"}`}>
               <span className="min-w-0 leading-snug">{part.name}<ItemCode name={part.name} className="mt-0.5 block text-sm opacity-60" /></span>
               <span className="shrink-0 font-semibold">{money(part.price)}</span>
             </li>
@@ -241,7 +241,7 @@ function Result({
         {laps.length === 0 ? <p className={`mt-2 text-base ${muted}`}>No laptop on the shelf runs that.</p> : null}
         <ul>
           {laps.map((item) => (
-            <li key={item.id} className={`flex items-start justify-between gap-3 border-t py-3 text-base ${phone ? "border-[#e5e5ea]" : "border-line"}`}>
+            <li key={item.id} className={`flex items-start justify-between gap-3 border-t py-3 text-base ${phone ? "border-[#33383e]" : "border-line"}`}>
               <span className="min-w-0">
                 <span className={`block text-xs ${muted}`}>{item.brand}</span>
                 <span className="block leading-snug">{item.name.replace(" (Open box)", "")}</span>
@@ -259,8 +259,8 @@ export function GpuPower({ look }: { look: LookMode }) {
   const phone = look === "phone";
   const [query, setQuery] = useState("");
   const [band, setBand] = useState<"all" | "light" | "normal" | "strong" | "ai">("all");
-  const card = phone ? "rounded-2xl bg-white p-4 shadow-sm" : "rounded-3xl border border-line bg-elevated p-4";
-  const muted = phone ? "text-[#8e8e93]" : "text-muted";
+  const card = phone ? "rounded-2xl bg-[#1f2226] p-4 shadow-sm" : "rounded-3xl border border-line bg-elevated p-4";
+  const muted = phone ? "text-[#a7adb4]" : "text-muted";
   const shell = phone ? "space-y-3" : "h-full overflow-y-auto px-4 pb-[max(1.5rem,var(--in-b))] pt-4";
 
   const rows = useMemo(() => {
@@ -301,7 +301,7 @@ export function GpuPower({ look }: { look: LookMode }) {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search a card, like 5070"
-        className={`h-12 w-full rounded-2xl px-4 text-base outline-none ${phone ? "bg-white shadow-sm" : "border border-line bg-elevated"}`}
+        className={`h-12 w-full rounded-2xl px-4 text-base outline-none ${phone ? "bg-[#1f2226] shadow-sm" : "border border-line bg-elevated"}`}
       />
       <div className="flex gap-2 overflow-x-auto pb-1">
         {chips.map(([id, label]) => (
@@ -309,7 +309,7 @@ export function GpuPower({ look }: { look: LookMode }) {
             key={id}
             type="button"
             onClick={() => setBand(id)}
-            className={`h-11 shrink-0 rounded-full px-4 text-base ${band === id ? (phone ? "bg-[#007aff] text-white" : "bg-accent text-accent-fg") : phone ? "bg-white shadow-sm" : "border border-line bg-elevated"}`}
+            className={`h-11 shrink-0 rounded-full px-4 text-base ${band === id ? (phone ? "bg-[#15803d] text-white" : "bg-accent text-accent-fg") : phone ? "bg-[#1f2226] shadow-sm" : "border border-line bg-elevated"}`}
           >
             {label}
           </button>
@@ -324,11 +324,11 @@ export function GpuPower({ look }: { look: LookMode }) {
             </div>
             <p className={`mt-1 text-sm leading-snug ${muted}`}>Cheapest on the shelf. The card itself is about {row.power.card}W.</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <div className={`rounded-2xl px-3 py-3 ${phone ? "bg-[#f2f2f7]" : "bg-subtle"}`}>
+              <div className={`rounded-2xl px-3 py-3 ${phone ? "bg-[#272b30]" : "bg-subtle"}`}>
                 <p className={`text-xs ${muted}`}>Minimum</p>
                 <p className="text-2xl font-semibold">{row.power.min}W</p>
               </div>
-              <div className={`rounded-2xl px-3 py-3 ${phone ? "bg-[#e8f2ff]" : "bg-subtle"}`}>
+              <div className={`rounded-2xl px-3 py-3 ${phone ? "bg-[#14301f]" : "bg-subtle"}`}>
                 <p className={`text-xs ${muted}`}>Comfortable</p>
                 <p className="text-2xl font-semibold">{row.power.comfortable}W</p>
               </div>

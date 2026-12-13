@@ -325,28 +325,28 @@ function StoreBody({ onLock }: { onLock: () => void }) {
   if (panel === "prices") return <Prices onClose={() => { if (path?.log[path.at]?.id === "prices") path.back(); else setPanel("shop"); }} />;
 
   return (
-    <div className="h-full overflow-y-auto bg-[#fafafa] text-[#111] antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' }}>
-      <header className="sticky top-0 z-20 border-b border-black/5 bg-white/80 backdrop-blur-xl">
+    <div className="h-full overflow-y-auto bg-[#1f2226] text-[#ececec] antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' }}>
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#1f2226]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="size-5 text-amber-500" />
+            <Sparkles className="size-5 text-orange-400" />
             <span className="text-lg font-semibold tracking-tight">AI Store</span>
           </div>
-          <button type="button" onClick={onLock} className="flex size-9 items-center justify-center rounded-full text-neutral-400 hover:bg-neutral-100" aria-label="Lock">
+          <button type="button" onClick={onLock} className="flex size-9 items-center justify-center rounded-full text-[#8b9199] hover:bg-[#272b30]" aria-label="Lock">
             <Lock className="size-4" />
           </button>
         </div>
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none]">
-          <button type="button" onClick={() => { path?.note("five", "Five minutes"); setFive(true); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-black px-4 text-sm font-medium text-white">Five minutes</button>
-          <button type="button" onClick={() => { path?.note("build", "Build"); setPanel("build"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Build with them</button>
-          <button type="button" onClick={() => { path?.note("keys", "Keyboards"); setPanel("keys"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Keyboards</button>
-          <button type="button" onClick={() => { path?.note("sim", "Sims"); setPanel("sim"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Sims</button>
-          <button type="button" onClick={() => { path?.note("deals", "Bundles"); setPanel("deals"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Bundles</button>
-          <button type="button" onClick={() => { path?.note("prices", "Prices"); setPanel("prices"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Prices</button>
+          <button type="button" onClick={() => { path?.note("five", "Five minutes"); setFive(true); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-[#15803d] px-4 text-sm font-medium text-white">Five minutes</button>
+          <button type="button" onClick={() => { path?.note("build", "Build"); setPanel("build"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-[#272b30] px-4 text-sm font-medium">Build with them</button>
+          <button type="button" onClick={() => { path?.note("keys", "Keyboards"); setPanel("keys"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-[#272b30] px-4 text-sm font-medium">Keyboards</button>
+          <button type="button" onClick={() => { path?.note("sim", "Sims"); setPanel("sim"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-[#272b30] px-4 text-sm font-medium">Sims</button>
+          <button type="button" onClick={() => { path?.note("deals", "Bundles"); setPanel("deals"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-[#272b30] px-4 text-sm font-medium">Bundles</button>
+          <button type="button" onClick={() => { path?.note("prices", "Prices"); setPanel("prices"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-[#272b30] px-4 text-sm font-medium">Prices</button>
         </div>
       </header>
 
-      <div className="sticky top-[57px] z-10 border-b border-black/5 bg-white/90 backdrop-blur">
+      <div className="sticky top-[57px] z-10 border-b border-white/10 bg-[#1f2226]/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2">
           {(
             [
@@ -356,7 +356,7 @@ function StoreBody({ onLock }: { onLock: () => void }) {
               ["parts", "Parts"],
             ] as const
           ).map(([id, label]) => (
-            <button key={id} type="button" onClick={() => go(id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium ${view === id ? "bg-black text-white" : "text-neutral-600 hover:bg-neutral-100"}`}>
+            <button key={id} type="button" onClick={() => go(id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium ${view === id ? "bg-[#15803d] text-white" : "text-[#b3b8be] hover:bg-[#272b30]"}`}>
               {label}
             </button>
           ))}
@@ -372,7 +372,7 @@ function StoreBody({ onLock }: { onLock: () => void }) {
                   setMore(24);
                   path?.note(`cat:${cat}`, SHORT[cat]);
                 }}
-                className={`shrink-0 rounded-full px-3 py-2 text-sm font-medium ${partCat === cat ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-700"}`}
+                className={`shrink-0 rounded-full px-3 py-2 text-sm font-medium ${partCat === cat ? "bg-[#15803d] text-white" : "bg-[#272b30] text-[#d1d5d9]"}`}
               >
                 {SHORT[cat]}
               </button>
@@ -384,14 +384,14 @@ function StoreBody({ onLock }: { onLock: () => void }) {
       {view === "ai" ? (
         <section className="mx-auto max-w-6xl px-4 py-8">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">AI pre-builds</h1>
-          <p className="mt-2 max-w-xl text-neutral-500">Each name is a different machine from the shelf. Not the same list twice.</p>
+          <p className="mt-2 max-w-xl text-[#a7adb4]">Each name is a different machine from the shelf. Not the same list twice.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ideas.map((idea) => (
-              <article key={idea.id} className={`rounded-3xl bg-white p-5 text-left shadow-sm ring-1 ${spot === idea.id ? "ring-black" : "ring-black/5"}`}>
+              <article key={idea.id} className={`rounded-3xl bg-[#1f2226] p-5 text-left shadow-sm ring-1 ${spot === idea.id ? "ring-white/20" : "ring-white/10"}`}>
                 <button type="button" onClick={() => setSpot(idea.id)} className="w-full text-left">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">AI · {idea.card.shelf}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-orange-400">AI · {idea.card.shelf}</p>
                   <h3 className="mt-2 text-xl font-semibold">{idea.name}</h3>
-                  <p className="mt-1 text-sm text-neutral-500">{idea.line}</p>
+                  <p className="mt-1 text-sm text-[#a7adb4]">{idea.line}</p>
                   <p className="mt-4 text-sm font-medium leading-snug">{idea.card.name}</p>
                   <p className="mt-1 text-2xl font-bold">{money(idea.card.price)}</p>
                   <RuleLine how={idea.name} who={idea.line} budget={money(idea.card.price)} score={String(Math.round(idea.card.score))} />
@@ -400,20 +400,20 @@ function StoreBody({ onLock }: { onLock: () => void }) {
                   <button type="button" onClick={() => setScoreId(idea.card.id)} className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: rankFrom(idea.card.score).bg, color: rankFrom(idea.card.score).fg }}>
                     {rankFrom(idea.card.score).name} {Math.round(idea.card.score)}
                   </button>
-                  <button type="button" onClick={() => go(idea.where)} className="text-sm font-medium text-blue-600">
+                  <button type="button" onClick={() => go(idea.where)} className="text-sm font-medium text-green-400">
                     See the shelf
                   </button>
                 </div>
-                <CopyList title={idea.name} names={[idea.card.name]} items={[idea.card]} className="mt-3 h-10 w-full rounded-full bg-neutral-100 text-sm font-medium" />
+                <CopyList title={idea.name} names={[idea.card.name]} items={[idea.card]} className="mt-3 h-10 w-full rounded-full bg-[#272b30] text-sm font-medium" />
               </article>
             ))}
           </div>
           {spotCard ? (
-            <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">{spotCard.name}</p>
+            <div className="mt-4 rounded-3xl bg-[#1f2226] p-5 shadow-sm ring-1 ring-white/10">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#8b9199]">{spotCard.name}</p>
               <p className="mt-2 text-lg font-semibold">{spotCard.card.name}</p>
-              <p className="mt-1 text-sm text-neutral-500">{spotCard.line}</p>
-              <p className="mt-3 text-sm text-neutral-600">{money(spotCard.card.price)} · {money(ppp(spotCard.card))} per point</p>
+              <p className="mt-1 text-sm text-[#a7adb4]">{spotCard.line}</p>
+              <p className="mt-3 text-sm text-[#b3b8be]">{money(spotCard.card.price)} · {money(ppp(spotCard.card))} per point</p>
             </div>
           ) : null}
         </section>
@@ -422,29 +422,29 @@ function StoreBody({ onLock }: { onLock: () => void }) {
           <div className="mx-auto max-w-6xl px-4 py-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative min-w-[200px] flex-1">
-                <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" />
-                <input value={query} onChange={(event) => { setQuery(event.target.value); setMore(24); }} placeholder={view === "laptops" ? "Try OLED, 16 inch, 32GB, school, 2025" : view === "parts" ? `Search ${SHORT[partCat].toLowerCase()}` : "Search"} className="w-full rounded-2xl border border-black/10 bg-white py-2.5 pl-9 pr-4 text-sm outline-none ring-blue-500/20 focus:ring-2" />
+                <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8b9199]" />
+                <input value={query} onChange={(event) => { setQuery(event.target.value); setMore(24); }} placeholder={view === "laptops" ? "Try OLED, 16 inch, 32GB, school, 2025" : view === "parts" ? `Search ${SHORT[partCat].toLowerCase()}` : "Search"} className="w-full rounded-2xl border border-white/10 bg-[#1f2226] py-2.5 pl-9 pr-4 text-sm outline-none ring-green-500/20 focus:ring-2" />
               </div>
-              <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="rounded-2xl border border-black/10 bg-white px-3 py-2.5 text-sm">
+              <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="rounded-2xl border border-white/10 bg-[#1f2226] px-3 py-2.5 text-sm">
                 <option value="ppp">Best price / performance</option>
                 <option value="score">Score high</option>
                 <option value="score-asc">Score low</option>
                 <option value="price-asc">Price low to high</option>
                 <option value="price-desc">Price high to low</option>
               </select>
-              <button type="button" onClick={() => setGrid((value) => !value)} className="rounded-2xl border border-black/10 bg-white px-3 py-2.5 text-sm">{grid ? "List" : "Grid"}</button>
+              <button type="button" onClick={() => setGrid((value) => !value)} className="rounded-2xl border border-white/10 bg-[#1f2226] px-3 py-2.5 text-sm">{grid ? "List" : "Grid"}</button>
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={openBox} onChange={(event) => setOpenBox(event.target.checked)} />
                 Open box
               </label>
             </div>
-            <p className="mt-3 text-sm text-neutral-500">
+            <p className="mt-3 text-sm text-[#a7adb4]">
               {shown.length} {view === "parts" ? SHORT[partCat].toLowerCase() : view}
             </p>
           </div>
           <main className="mx-auto max-w-6xl px-4 pb-16">
               {page.length === 0 ? (
-              <p className="py-20 text-center text-neutral-400">Nothing in this shelf matches.</p>
+              <p className="py-20 text-center text-[#8b9199]">Nothing in this shelf matches.</p>
             ) : query.trim() && (view === "desktops" || view === "laptops") ? (
               <ThreeSearch
                 rows={shown}
@@ -457,12 +457,12 @@ function StoreBody({ onLock }: { onLock: () => void }) {
                   const rank = rankFrom(item.score);
                   const value = ppp(item);
                   return (
-                    <article key={item.id} className="flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+                    <article key={item.id} className="flex flex-col rounded-3xl bg-[#1f2226] p-5 shadow-sm ring-1 ring-white/10">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-xs font-medium uppercase tracking-wider text-neutral-400">{item.brand} · {item.shelf}</p>
+                          <p className="text-xs font-medium uppercase tracking-wider text-[#8b9199]">{item.brand} · {item.shelf}</p>
                           <h3 className="mt-1 text-base font-semibold leading-snug">{item.name}</h3>
-                          <ItemCode name={item.name} className="mt-1 block text-xs text-neutral-500" />
+                          <ItemCode name={item.name} className="mt-1 block text-xs text-[#a7adb4]" />
                         </div>
                         <button type="button" onClick={() => setScoreId(item.id)} className="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: rank.bg, color: rank.fg }} aria-label={`${rank.name} score ${Math.round(item.score)}. See how it was scored.`}>
                           {rank.name}
@@ -470,11 +470,11 @@ function StoreBody({ onLock }: { onLock: () => void }) {
                       </div>
                       <div className="mt-3 flex items-baseline gap-2">
                         <span className="text-2xl font-bold" style={{ color: item.where === "laptops" ? dealFrom(item.price, item.score).fg : undefined }}>{money(item.price)}</span>
-                        {item.was ? <span className="text-sm text-neutral-400 line-through">{money(item.was)}</span> : null}
+                        {item.was ? <span className="text-sm text-[#8b9199] line-through">{money(item.was)}</span> : null}
                         {item.where === "laptops" ? <span className="text-sm font-semibold" style={{ color: dealFrom(item.price, item.score).fg }}>{money(ppp(item))} per point of speed</span> : null}
                       </div>
-                      <p className="mt-1 text-xs text-neutral-500">Pay this once. Not a monthly price.</p>
-                      <button type="button" onClick={() => setScoreId(item.id)} className="mt-2 text-left text-xs text-neutral-500">
+                      <p className="mt-1 text-xs text-[#a7adb4]">Pay this once. Not a monthly price.</p>
+                      <button type="button" onClick={() => setScoreId(item.id)} className="mt-2 text-left text-xs text-[#a7adb4]">
                         Score {Math.round(item.score)}. {money(value)} per point of speed. Lower is a better deal.
                       </button>
                       {item.tags.length > 0 ? (
@@ -498,7 +498,7 @@ function StoreBody({ onLock }: { onLock: () => void }) {
               </div>
             )}
             {more < shown.length ? (
-              <button type="button" onClick={() => setMore((count) => count + 24)} className="mx-auto mt-6 block rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white">
+              <button type="button" onClick={() => setMore((count) => count + 24)} className="mx-auto mt-6 block rounded-full bg-[#15803d] px-5 py-2.5 text-sm font-medium text-white">
                 Show more
               </button>
             ) : null}
@@ -507,19 +507,19 @@ function StoreBody({ onLock }: { onLock: () => void }) {
       )}
 
       {scoreCard ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 edge-dialog sm:items-center" onClick={() => setScoreId(null)}>
-          <div role="dialog" aria-label="How this score was made" className="w-full max-w-sm rounded-2xl bg-white p-4 shadow-xl" onClick={(event) => event.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 edge-dialog sm:items-center" onClick={() => setScoreId(null)}>
+          <div role="dialog" aria-label="How this score was made" className="w-full max-w-sm rounded-2xl bg-[#1f2226] p-4 shadow-xl" onClick={(event) => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <p className="text-sm font-semibold">How this score was made</p>
-              <button type="button" onClick={() => setScoreId(null)} aria-label="Close" className="flex size-8 items-center justify-center rounded-full bg-neutral-100">
+              <button type="button" onClick={() => setScoreId(null)} aria-label="Close" className="flex size-8 items-center justify-center rounded-full bg-[#272b30]">
                 <X className="size-4" />
               </button>
             </div>
             <p className="mt-2 text-sm font-semibold">
               {rankFrom(scoreCard.score).name} {Math.round(scoreCard.score)}. {rankFrom(scoreCard.score).name === "Crystal" ? "90 or higher." : rankFrom(scoreCard.score).name === "Gold" ? "75 to 89." : rankFrom(scoreCard.score).name === "Silver" ? "55 to 74." : rankFrom(scoreCard.score).name === "Bronze" ? "35 to 54." : "Under 35."}
             </p>
-            <p className="mt-1 text-sm leading-snug text-neutral-600">{scoreCard.name}</p>
-            <ul className="mt-3 space-y-2 text-sm leading-snug text-neutral-700">
+            <p className="mt-1 text-sm leading-snug text-[#b3b8be]">{scoreCard.name}</p>
+            <ul className="mt-3 space-y-2 text-sm leading-snug text-[#d1d5d9]">
               {scoreCard.why.map((line) => (
                 <li key={line}>{line}</li>
               ))}

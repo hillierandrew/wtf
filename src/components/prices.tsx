@@ -283,7 +283,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
                       <button type="button" onClick={() => setOpenId(item.id)} className="text-left font-medium">
                         {item.name}
                       </button>
-                      {item.stale ? <span className="ml-2 text-xs text-red-700">Stale</span> : null}
+                      {item.stale ? <span className="ml-2 text-xs text-red-300">Stale</span> : null}
                       <CodeLabel code={item.itemCode} className="block text-xs text-muted" />
                     </td>
                     <td className="px-3 py-2">{item.title}{item.availability ? " · " + item.kind : ""}</td>

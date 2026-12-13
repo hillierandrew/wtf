@@ -189,11 +189,11 @@ export type Rank = { name: "Crystal" | "Gold" | "Silver" | "Bronze" | "Brown"; s
 
 export function rankFrom(score: number): Rank {
   const n = Math.max(0, Math.min(100, Math.round(score)));
-  if (n >= 90) return { name: "Crystal", score: n, bg: "#d7f6ff", fg: "#083844" };
-  if (n >= 75) return { name: "Gold", score: n, bg: "#f6d98a", fg: "#3a2804" };
-  if (n >= 55) return { name: "Silver", score: n, bg: "#e7e7e7", fg: "#242424" };
-  if (n >= 35) return { name: "Bronze", score: n, bg: "#e8b48a", fg: "#3a220f" };
-  return { name: "Brown", score: n, bg: "#c4a07a", fg: "#2a160c" };
+  if (n >= 90) return { name: "Crystal", score: n, bg: "#0f3d2a", fg: "#bbf7d0" };
+  if (n >= 75) return { name: "Gold", score: n, bg: "#4a1a1a", fg: "#fecaca" };
+  if (n >= 55) return { name: "Silver", score: n, bg: "#343a40", fg: "#e5e7eb" };
+  if (n >= 35) return { name: "Bronze", score: n, bg: "#4a2a17", fg: "#fdba74" };
+  return { name: "Brown", score: n, bg: "#3b2a20", fg: "#e2c3a4" };
 }
 
 function bundleBlob(part: Part): string {
@@ -708,10 +708,10 @@ export function explainLaptop(item: { name?: string; price: number; gpu: number;
 
 export function dealFrom(price: number, score: number) {
   const per = price / Math.max(1, score);
-  if (per <= 14) return { name: "Steal" as const, per, bg: "#d9f5d6", fg: "#145214", ring: "#1f7a34", say: "Hand them this if the budget is the whole conversation." };
-  if (per <= 22) return { name: "Fair" as const, per, bg: "#d7ecff", fg: "#0b3558", ring: "#1d4ed8", say: "A normal price for this much computer." };
-  if (per <= 32) return { name: "Full" as const, per, bg: "#fff1cc", fg: "#5a3b00", ring: "#b45309", say: "You are paying the sticker. It is not a bargain." };
-  return { name: "Stretch" as const, per, bg: "#ffe0e0", fg: "#6b1420", ring: "#be123c", say: "The computer is fine. The price is the part to talk about." };
+  if (per <= 14) return { name: "Steal" as const, per, bg: "#14532d", fg: "#bbf7d0", ring: "#22c55e", say: "Hand them this if the budget is the whole conversation." };
+  if (per <= 22) return { name: "Fair" as const, per, bg: "#26352e", fg: "#c4e3d2", ring: "#6b9c82", say: "A normal price for this much computer." };
+  if (per <= 32) return { name: "Full" as const, per, bg: "#3b2110", fg: "#fdba74", ring: "#ea580c", say: "You are paying the sticker. It is not a bargain." };
+  return { name: "Stretch" as const, per, bg: "#3b1214", fg: "#fca5a5", ring: "#ef4444", say: "The computer is fine. The price is the part to talk about." };
 }
 
 export function dealLines(price: number, score: number, room: number): string[] {

@@ -5,11 +5,11 @@ import { laptopWeight, releaseYear, specTags } from "@/lib/facts";
 import { chipPower, gameSplit, memoryGb, type GameCall } from "@/lib/games";
 
 const RING: Record<string, string> = {
-  Crystal: "#0891b2",
-  Gold: "#d97706",
-  Silver: "#52525b",
-  Bronze: "#c2410c",
-  Brown: "#78350f",
+  Crystal: "#22c55e",
+  Gold: "#ef4444",
+  Silver: "#9ca3af",
+  Bronze: "#ea580c",
+  Brown: "#a8795a",
 };
 
 const APPS = [
@@ -27,11 +27,11 @@ function Sheet({ title, lines, onClose }: { title: string; lines: string[]; onCl
   const note = lines.filter((line) => line.startsWith("TLDR:"));
   const body = lines.filter((line) => !line.startsWith("TLDR:"));
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 edge-dialog sm:items-center" onClick={onClose}>
-      <div role="dialog" className="max-h-[80dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 text-left text-[#161616] shadow-xl" onClick={(event) => event.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 edge-dialog sm:items-center" onClick={onClose}>
+      <div role="dialog" className="max-h-[80dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-[#1f2226] p-4 text-left text-[#ececec] shadow-xl" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-base font-semibold">{title}</p>
-          <button type="button" onClick={onClose} aria-label="Close" className="flex size-10 items-center justify-center rounded-full bg-[#f2f2f2]">
+          <button type="button" onClick={onClose} aria-label="Close" className="flex size-10 items-center justify-center rounded-full bg-[#272b30]">
             <X className="size-4" />
           </button>
         </div>
@@ -40,7 +40,7 @@ function Sheet({ title, lines, onClose }: { title: string; lines: string[]; onCl
             <li key={line}>{line}</li>
           ))}
         </ul>
-        {note[0] ? <p className="mt-4 rounded-xl bg-[#161616] p-3 text-sm leading-snug text-white">{note[0].replace("TLDR: ", "")}</p> : null}
+        {note[0] ? <p className="mt-4 rounded-xl bg-[#15803d] p-3 text-sm leading-snug text-white">{note[0].replace("TLDR: ", "")}</p> : null}
       </div>
     </div>
   );
@@ -48,18 +48,18 @@ function Sheet({ title, lines, onClose }: { title: string; lines: string[]; onCl
 
 export function GameSummary({ name, specs, kind, gpu }: { name: string; specs?: string; kind?: string; gpu?: number }) {
   const split = gameSplit({ name, specs, kind, gpu });
-  if (split.blocked && !split.yes.length && !split.low.length) return <p className="mt-2 text-sm leading-snug text-[#333]">{split.blocked}</p>;
+  if (split.blocked && !split.yes.length && !split.low.length) return <p className="mt-2 text-sm leading-snug text-[#d1d5d9]">{split.blocked}</p>;
   return (
     <div className="mt-2 text-sm leading-snug">
-      {split.blocked ? <p className="text-[#333]">{split.blocked}</p> : null}
-      <p><span className="font-semibold text-[#145214]">Yes.</span> {split.yes.join(", ") || "None."}</p>
-      {split.low.length ? <p><span className="font-semibold text-[#5a3b00]">Low.</span> {split.low.join(", ")}.</p> : null}
-      {split.no.length ? <p><span className="font-semibold text-[#6b1420]">No.</span> {split.no.join(", ")}.</p> : null}
+      {split.blocked ? <p className="text-[#d1d5d9]">{split.blocked}</p> : null}
+      <p><span className="font-semibold text-[#86efac]">Yes.</span> {split.yes.join(", ") || "None."}</p>
+      {split.low.length ? <p><span className="font-semibold text-[#fdba74]">Low.</span> {split.low.join(", ")}.</p> : null}
+      {split.no.length ? <p><span className="font-semibold text-[#ff8a5c]">No.</span> {split.no.join(", ")}.</p> : null}
     </div>
   );
 }
 
-const CALL_COLOR: Record<GameCall, string> = { Yes: "text-[#145214]", Low: "text-[#5a3b00]", No: "text-[#6b1420]" };
+const CALL_COLOR: Record<GameCall, string> = { Yes: "text-[#86efac]", Low: "text-[#fdba74]", No: "text-[#ff8a5c]" };
 
 export function Marks({
   name,
@@ -101,10 +101,10 @@ export function Marks({
         <button type="button" onClick={() => setWhich("deal")} className="min-h-10 rounded-full px-3 text-sm font-semibold" style={{ background: deal.bg, color: deal.fg, boxShadow: `0 0 0 3px ${deal.ring}` }}>
           {deal.name} {money(deal.per)}/pt
         </button>
-        <button type="button" onClick={() => setWhich(which === "games" ? "" : "games")} className={`min-h-10 rounded-full border px-3 text-sm ${which === "games" ? "border-[#161616] bg-[#161616] text-white" : "border-[#ccc] bg-white text-[#161616]"}`}>
+        <button type="button" onClick={() => setWhich(which === "games" ? "" : "games")} className={`min-h-10 rounded-full border px-3 text-sm ${which === "games" ? "border-[#22c55e] bg-[#15803d] text-white" : "border-[#3a3f46] bg-[#1f2226] text-[#ececec]"}`}>
           Games
         </button>
-        <button type="button" onClick={() => setWhich(which === "apps" ? "" : "apps")} className={`min-h-10 rounded-full border px-3 text-sm ${which === "apps" ? "border-[#161616] bg-[#161616] text-white" : "border-[#ccc] bg-white text-[#161616]"}`}>
+        <button type="button" onClick={() => setWhich(which === "apps" ? "" : "apps")} className={`min-h-10 rounded-full border px-3 text-sm ${which === "apps" ? "border-[#22c55e] bg-[#15803d] text-white" : "border-[#3a3f46] bg-[#1f2226] text-[#ececec]"}`}>
           Apps
         </button>
       </div>
@@ -112,7 +112,7 @@ export function Marks({
       {tags.length ? (
         <div className="mt-2 flex flex-wrap gap-1">
           {tags.map((tag) => (
-            <span key={tag} className="rounded-full bg-[#f2f2f2] px-2 py-0.5 text-[11px] text-[#333]">{tag}</span>
+            <span key={tag} className="rounded-full bg-[#272b30] px-2 py-0.5 text-[11px] text-[#d1d5d9]">{tag}</span>
           ))}
         </div>
       ) : null}
@@ -133,7 +133,7 @@ export function Marks({
           {APPS.map((app) => {
             const ok = chip >= app.need && (ram <= 0 || ram >= app.ram);
             return (
-              <li key={app.name} className={ok ? "text-[#145214]" : "text-[#6b1420]"}>
+              <li key={app.name} className={ok ? "text-[#86efac]" : "text-[#ff8a5c]"}>
                 {ok ? "Fine" : "Tight"} · {app.name}
               </li>
             );

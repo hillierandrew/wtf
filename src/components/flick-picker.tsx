@@ -128,7 +128,7 @@ export function FlickPicker<T>({
                 type="button"
                 onClick={() => pick(c.item, i)}
                 disabled={picked}
-                className={"mt-2 flex min-h-[56px] w-full items-center justify-center rounded-2xl px-4 text-lg font-extrabold shadow-[0_4px_0_rgba(0,0,0,0.3)] active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,0.3)] disabled:opacity-50 " + (active ? "bg-[#f8d000] text-[#01155a]" : "bg-[#1b4ac5] text-white")}
+                className={"mt-2 flex min-h-[56px] w-full items-center justify-center rounded-2xl px-4 text-lg font-extrabold shadow-[0_4px_0_rgba(0,0,0,0.3)] active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,0.3)] disabled:opacity-50 " + (active ? "bg-[#dc2626] text-white" : "bg-[#15803d] text-white")}
                 data-testid={testid + "-pick"}
               >
                 {picked ? "Picked ✓" : active ? pickLabel(c.item, i) : "Show this one"}
@@ -143,7 +143,7 @@ export function FlickPicker<T>({
           <span className="text-base font-extrabold tabular-nums" data-testid={testid + "-counter"} aria-live="polite">{at + 1} / {cards.length}</span>
           {cards.length <= 12 ? (
             <span className="mt-1 flex gap-1" aria-hidden="true">
-              {cards.map((c, i) => <span key={c.key} className={"h-1.5 rounded-full transition-all " + (i === at ? "w-4 bg-[#1b4ac5]" : "w-1.5 bg-line")} />)}
+              {cards.map((c, i) => <span key={c.key} className={"h-1.5 rounded-full transition-all " + (i === at ? "w-4 bg-[#16a34a]" : "w-1.5 bg-line")} />)}
             </span>
           ) : (
             <span className="text-xs text-muted">swipe for more</span>

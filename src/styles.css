@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #f6f1e7;
-  --color-elevated: #fffdf8;
-  --color-subtle: #efe6d6;
-  --color-fg: #1c1612;
-  --color-muted: #4e463c;
-  --color-faint: #6f675c;
-  --color-line: #d4c8b4;
-  --color-accent: #b8431f;
-  --color-accent-fg: #fffdf8;
-  --color-danger: #9b3a32;
-  --color-ok: #2f6b4f;
+  --color-bg: #16181b;
+  --color-elevated: #1f2226;
+  --color-subtle: #272b30;
+  --color-fg: #ececec;
+  --color-muted: #a7adb4;
+  --color-faint: #8b9199;
+  --color-line: #33383e;
+  --color-accent: #22c55e;
+  --color-accent-fg: #052e16;
+  --color-danger: #ff8a5c;
+  --color-ok: #4ade80;
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --radius-sm: 0.5rem;
@@ -24,6 +24,7 @@
   html,
   body {
     height: 100%;
+    color-scheme: dark;
     background: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
@@ -35,23 +36,10 @@
 
   body {
     background:
-      radial-gradient(900px 420px at 50% -12%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 70%),
+      radial-gradient(900px 420px at 50% -12%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 70%),
       var(--color-bg);
   }
 
-  html[data-theme="night"] {
-    --color-bg: #12100e;
-    --color-elevated: #1c1916;
-    --color-subtle: #2a241e;
-    --color-fg: #f6f1e7;
-    --color-muted: #c8bfb2;
-    --color-faint: #8f867b;
-    --color-line: #3a332c;
-    --color-accent: #e38b62;
-    --color-accent-fg: #1a120e;
-    --color-danger: #f0a8a2;
-    --color-ok: #8dceb0;
-  }
 
   input,
   select,
@@ -254,11 +242,11 @@
   flex-direction: column;
   overflow: hidden;
   padding: 0 var(--sa-r) var(--sa-b) var(--sa-l);
-  background-color: var(--edge-side, #f2f2f7);
+  background-color: var(--edge-side, #16181b);
   background-image:
-    linear-gradient(var(--edge-bottom, var(--edge-side, #f2f2f7)), var(--edge-bottom, var(--edge-side, #f2f2f7))),
-    linear-gradient(var(--edge-side, #f2f2f7), var(--edge-side, #f2f2f7)),
-    linear-gradient(var(--edge-right, var(--edge-side, #f2f2f7)), var(--edge-right, var(--edge-side, #f2f2f7)));
+    linear-gradient(var(--edge-bottom, var(--edge-side, #16181b)), var(--edge-bottom, var(--edge-side, #16181b))),
+    linear-gradient(var(--edge-side, #16181b), var(--edge-side, #16181b)),
+    linear-gradient(var(--edge-right, var(--edge-side, #16181b)), var(--edge-right, var(--edge-side, #16181b)));
   background-position: bottom, left, right;
   background-repeat: no-repeat;
   background-size: 100% var(--sa-b), var(--sa-l) 100%, var(--sa-r) 100%;
@@ -300,71 +288,53 @@
   }
 }
 
-/* Store 2222 (PC builder) colours: a navy, royal blue and yellow scheme.
-   Navy #01155a (header), deep navy #00205c, royal blue #1b4ac5 (links, accents), yellow #f8d000 (highlights), pale blues #eef2fc / #e3e9f8.
+/* Store 2222 (PC builder) colours (PRI-16): dark gray with a deep green header and red highlights.
+   Green scale: #0f3d2a deep, #14532d, #15803d buttons, #22c55e accent, #86efac text. Red scale: #3b1214 note, #dc2626 buttons, #ef4444 edges, #fca5a5 text.
+   Warning (won't fit, fix it): orange-red #c2410c fill / #ff8a5c text, always with an icon, so it never reads as the red primary button.
    Only the 2222 screens carry the store-2222 class, so every other store keeps its own colours. */
 .store-2222 {
-  --color-bg: #eef2fc;
-  --color-elevated: #ffffff;
-  --color-subtle: #e3e9f8;
-  --color-fg: #00163f;
-  --color-muted: #2b3556;
-  --color-faint: #515151;
-  --color-line: #c3cfee;
-  --color-accent: #1b4ac5;
-  --color-accent-fg: #01155a;
-  --color-danger: #9b3a32;
-  --color-ok: #2f6b4f;
+  --color-bg: #16181b;
+  --color-elevated: #1f2226;
+  --color-subtle: #272b30;
+  --color-fg: #ececec;
+  --color-muted: #b3b8be;
+  --color-faint: #8b9199;
+  --color-line: #3a3f46;
+  --color-accent: #f87171;
+  --color-accent-fg: #ffffff;
+  --color-danger: #ff8a5c;
+  --color-ok: #4ade80;
   background: var(--color-bg);
   color: var(--color-fg);
 }
-html[data-theme="night"] .store-2222 {
-  --color-bg: #00112f;
-  --color-elevated: #01155a;
-  --color-subtle: #0a2470;
-  --color-fg: #f2f5ff;
-  --color-muted: #c3cff0;
-  --color-faint: #9fb0de;
-  --color-line: #2a3f86;
-  --color-accent: #f8d000;
-  --color-accent-fg: #01155a;
-  --color-danger: #f0a8a2;
-  --color-ok: #8dceb0;
-}
 .store-2222 .bg-accent {
-  background-color: #f8d000;
+  background-color: #dc2626;
 }
 .store-2222 :focus-visible {
-  outline-color: #1b4ac5;
-}
-html[data-theme="night"] .store-2222 :focus-visible {
-  outline-color: #f8d000;
+  outline-color: #86efac;
 }
 .store-2222 ::selection {
-  background: #f8d00055;
+  background: #ef444455;
   color: var(--color-fg);
 }
 .store-2222 .s2222-head {
-  background: #01155a;
-  border-color: #01155a;
+  background: #0f3d2a;
+  border-color: #14532d;
   color: #ffffff;
 }
 .store-2222 .s2222-head .text-muted {
-  color: #cbd6f5;
+  color: #b7e4c7;
 }
 .store-2222 .s2222-head h1 {
-  color: #f8d000;
+  color: #fca5a5;
 }
 .store-2222 .s2222-head [role="tab"][aria-selected="true"] {
-  color: #00163f;
-  border-color: #f8d000;
-  border-top: 3px solid #f8d000;
-}
-html[data-theme="night"] .store-2222 .s2222-head [role="tab"][aria-selected="true"] {
-  color: #f2f5ff;
+  color: #ececec;
+  border-color: #ef4444;
+  border-top: 3px solid #ef4444;
 }
 .store-2222 .s2222-head [role="tab"][aria-selected="false"] {
-  color: #cbd6f5;
+  color: #b7e4c7;
 }
 
 /* schroom.exe ASCII art behind the door keypad: CRT scanlines, glass glare and vignette from the uploaded file */
@@ -383,7 +353,9 @@ html[data-theme="night"] .store-2222 .s2222-head [role="tab"][aria-selected="tru
 html {
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
-  background-color: #050309;
+  background-color: #16181b;
+  color-scheme: dark;
+  scrollbar-color: #4a5058 #16181b;
 }
 
 button,
@@ -468,4 +440,51 @@ button:not(:disabled):active,
     margin-top: 0.5rem;
     font-size: 0.8rem;
   }
+}
+
+/* Dark form controls (PRI-16): placeholders, iOS autofill, select menus, disabled states, scrollbars. */
+::placeholder {
+  color: #8b9199;
+  opacity: 1;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #ececec;
+  caret-color: #ececec;
+  -webkit-box-shadow: 0 0 0 1000px #1f2226 inset;
+  box-shadow: 0 0 0 1000px #1f2226 inset;
+  transition: background-color 9999s ease-out 0s;
+}
+select,
+option,
+optgroup {
+  background-color: #1f2226;
+  color: #ececec;
+}
+input,
+textarea,
+select {
+  color-scheme: dark;
+}
+:disabled {
+  cursor: not-allowed;
+}
+* {
+  scrollbar-color: #4a5058 transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a5058;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }

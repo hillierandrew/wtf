@@ -39,15 +39,15 @@ export function Packs() {
       {GROUPS.map((group) => (
         <section key={group.title}>
           <h3 className="text-2xl font-semibold">{group.title}</h3>
-          <p className="mt-1 text-sm text-[#333]">{group.line}</p>
+          <p className="mt-1 text-sm text-[#d1d5d9]">{group.line}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {group.packs.map((pack) => {
               const lines = pack.lines();
               const total = lines.reduce((sum, line) => sum + line.price, 0);
               return (
-                <article key={pack.id} className="rounded-3xl border border-[#161616] bg-white p-4 text-[#161616]">
+                <article key={pack.id} className="rounded-3xl border border-[#aeb4bb] bg-[#1f2226] p-4 text-[#ececec]">
                   <h4 className="text-xl font-medium">{pack.title}</h4>
-                  <p className="mt-1 text-sm text-[#333]">{pack.line}</p>
+                  <p className="mt-1 text-sm text-[#d1d5d9]">{pack.line}</p>
                   <p className="mt-2 text-xl font-semibold">{money(total)}</p>
                   <ol className="mt-2 space-y-1 text-sm">
                     {lines.map((line, index) => (
@@ -66,10 +66,10 @@ export function Packs() {
       ))}
       <section>
         <h3 className="text-2xl font-semibold">Not a sim</h3>
-        <p className="mt-1 text-sm text-[#333]">They just want a computer on a desk.</p>
-        <article className="mt-3 rounded-3xl border border-[#161616] bg-white p-4 text-[#161616]">
+        <p className="mt-1 text-sm text-[#d1d5d9]">They just want a computer on a desk.</p>
+        <article className="mt-3 rounded-3xl border border-[#aeb4bb] bg-[#1f2226] p-4 text-[#ececec]">
           <h4 className="text-xl font-medium">Whole desk</h4>
-          <p className="mt-1 text-sm text-[#333]">Computer, monitor, quiet keyboard, and a mouse.</p>
+          <p className="mt-1 text-sm text-[#d1d5d9]">Computer, monitor, quiet keyboard, and a mouse.</p>
           <p className="mt-2 text-xl font-semibold">{money(deskTotal)}</p>
           <ol className="mt-2 space-y-1 text-sm">
             {desk.map((line, index) => (

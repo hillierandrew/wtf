@@ -201,18 +201,18 @@ function GlassBody({ onLock }: { onLock: () => void }) {
   if (panel === "prices") return <Prices onClose={() => leaveTo((id) => id === "prices", () => setPanel("shop"))} />;
 
   return (
-    <div className="h-full overflow-y-auto bg-[#f2f2f7] text-[#1c1c1e]">
+    <div className="h-full overflow-y-auto bg-[#16181b] text-[#ececec]">
       <div className="mx-auto flex w-full max-w-3xl flex-col px-4 pb-28 pt-3">
         <header className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wide text-[#8e8e93]">{DOOR_CODES.SHOW}</p>
+            <p className="text-[13px] font-semibold uppercase tracking-wide text-[#a7adb4]">{DOOR_CODES.SHOW}</p>
             <h1 className="text-[34px] font-semibold leading-none tracking-tight">Store</h1>
           </div>
-          <button type="button" onClick={onLock} className="mb-1 text-[17px] font-medium text-[#007aff]">
+          <button type="button" onClick={onLock} className="mb-1 text-[17px] font-medium text-[#4ade80]">
             Lock
           </button>
         </header>
-        <p className="mt-2 text-[17px] leading-snug text-[#8e8e93]">What do you need today? Or tap a shelf.</p>
+        <p className="mt-2 text-[17px] leading-snug text-[#a7adb4]">What do you need today? Or tap a shelf.</p>
         <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
           {(
             [
@@ -224,7 +224,7 @@ function GlassBody({ onLock }: { onLock: () => void }) {
               ["prices", "Prices", () => { path?.note("prices", "Prices"); setPanel("prices"); }],
             ] as const
           ).map(([id, label, go]) => (
-            <button key={id} type="button" onClick={() => { blip(); go(); }} className="h-9 shrink-0 rounded-full bg-white px-4 text-[15px] font-medium text-[#007aff] shadow-sm">
+            <button key={id} type="button" onClick={() => { blip(); go(); }} className="h-9 shrink-0 rounded-full bg-[#1f2226] px-4 text-[15px] font-medium text-[#4ade80] shadow-sm">
               {label}
             </button>
           ))}
@@ -233,100 +233,100 @@ function GlassBody({ onLock }: { onLock: () => void }) {
         {guide !== "results" && !shelf ? (
           <div className="mt-5">
             {guide === "start" && (
-              <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
+              <div className="rounded-2xl bg-[#1f2226] p-6 text-center shadow-sm">
                 <h2 className="text-2xl font-semibold">Welcome to the Store</h2>
-                <p className="mt-2 text-[#8e8e93]">What are you looking for today?</p>
+                <p className="mt-2 text-[#a7adb4]">What are you looking for today?</p>
                 <div className="mt-6 flex flex-col gap-3">
-                  <button onClick={() => { blip(); setGuide("purpose"); }} className="h-14 rounded-2xl bg-[#007aff] text-lg font-medium text-white">A laptop</button>
-                  <button onClick={() => { blip(); setShelf("laptop"); setGuide("results"); }} className="h-14 rounded-2xl bg-neutral-100 text-lg font-medium">Browse all laptops</button>
-                  <button onClick={() => { blip(); setGuide("results"); }} className="h-14 rounded-2xl bg-neutral-100 text-lg font-medium">Something else</button>
+                  <button onClick={() => { blip(); setGuide("purpose"); }} className="h-14 rounded-2xl bg-[#15803d] text-lg font-medium text-white">A laptop</button>
+                  <button onClick={() => { blip(); setShelf("laptop"); setGuide("results"); }} className="h-14 rounded-2xl bg-[#272b30] text-lg font-medium">Browse all laptops</button>
+                  <button onClick={() => { blip(); setGuide("results"); }} className="h-14 rounded-2xl bg-[#272b30] text-lg font-medium">Something else</button>
                 </div>
               </div>
             )}
             {guide === "purpose" && (
-              <div className="rounded-2xl bg-white p-6">
+              <div className="rounded-2xl bg-[#1f2226] p-6">
                 <h2 className="text-xl font-semibold">What will you use it for?</h2>
                 <div className="mt-4 grid gap-2">
                   {["school", "work", "games", "create", "everyday"].map((p) => (
-                    <button key={p} onClick={() => { blip(); setAnswers({...answers, purpose: p}); setGuide("storage"); }} className="h-12 rounded-xl bg-neutral-100 text-left px-4 capitalize">{p}</button>
+                    <button key={p} onClick={() => { blip(); setAnswers({...answers, purpose: p}); setGuide("storage"); }} className="h-12 rounded-xl bg-[#272b30] text-left px-4 capitalize">{p}</button>
                   ))}
                 </div>
               </div>
             )}
             {guide === "storage" && (
-              <div className="rounded-2xl bg-white p-6">
+              <div className="rounded-2xl bg-[#1f2226] p-6">
                 <h2 className="text-xl font-semibold">How much space do you want?</h2>
-                <p className="mt-1 text-sm text-[#8e8e93]">For files, photos, games.</p>
+                <p className="mt-1 text-sm text-[#a7adb4]">For files, photos, games.</p>
                 <div className="mt-4 grid gap-2">
                   {[["256", "256 GB or more"], ["512", "512 GB or more"], ["1tb", "1 TB or more"]].map(([id, label]) => (
-                    <button key={id} onClick={() => { blip(); setAnswers({...answers, storage: id}); setGuide("ram"); }} className="h-12 rounded-xl bg-neutral-100 text-left px-4">{label}</button>
+                    <button key={id} onClick={() => { blip(); setAnswers({...answers, storage: id}); setGuide("ram"); }} className="h-12 rounded-xl bg-[#272b30] text-left px-4">{label}</button>
                   ))}
                 </div>
               </div>
             )}
             {guide === "ram" && (
-              <div className="rounded-2xl bg-white p-6">
+              <div className="rounded-2xl bg-[#1f2226] p-6">
                 <h2 className="text-xl font-semibold">How much memory?</h2>
                 <div className="mt-4 grid gap-2">
                   {[["8", "8 GB or more"], ["16", "16 GB or more"], ["32", "32 GB or more"]].map(([id, label]) => (
-                    <button key={id} onClick={() => { blip(); setAnswers({...answers, ram: id}); setGuide("screen"); }} className="h-12 rounded-xl bg-neutral-100 text-left px-4">{label}</button>
+                    <button key={id} onClick={() => { blip(); setAnswers({...answers, ram: id}); setGuide("screen"); }} className="h-12 rounded-xl bg-[#272b30] text-left px-4">{label}</button>
                   ))}
                 </div>
               </div>
             )}
             {guide === "screen" && (
-              <div className="rounded-2xl bg-white p-6">
+              <div className="rounded-2xl bg-[#1f2226] p-6">
                 <h2 className="text-xl font-semibold">Screen size?</h2>
                 <div className="mt-4 grid gap-2">
                   {[["small", "Smaller (13-14 inch)"], ["large", "Bigger (15-16 inch)"], ["any", "Any size"]].map(([id, label]) => (
-                    <button key={id} onClick={() => { blip(); setAnswers({...answers, screen: id}); setGuide("budget"); }} className="h-12 rounded-xl bg-neutral-100 text-left px-4">{label}</button>
+                    <button key={id} onClick={() => { blip(); setAnswers({...answers, screen: id}); setGuide("budget"); }} className="h-12 rounded-xl bg-[#272b30] text-left px-4">{label}</button>
                   ))}
                 </div>
               </div>
             )}
             {guide === "budget" && (
-              <div className="rounded-2xl bg-white p-6">
+              <div className="rounded-2xl bg-[#1f2226] p-6">
                 <h2 className="text-xl font-semibold">What's your budget?</h2>
                 <div className="mt-4 grid gap-2">
                   {[["low", "Under $1,200"], ["mid", "$800 - $1,800"], ["high", "$1,500+"], ["any", "No limit"]].map(([id, label]) => (
-                    <button key={id} onClick={() => { blip(); setAnswers({...answers, budget: id}); setGuide("results"); setShelf("laptop"); }} className="h-12 rounded-xl bg-neutral-100 text-left px-4">{label}</button>
+                    <button key={id} onClick={() => { blip(); setAnswers({...answers, budget: id}); setGuide("results"); setShelf("laptop"); }} className="h-12 rounded-xl bg-[#272b30] text-left px-4">{label}</button>
                   ))}
                 </div>
               </div>
             )}
-            <button onClick={() => { setGuide("start"); setAnswers({}); }} className="mt-4 text-[#007aff]">Start over</button>
+            <button onClick={() => { setGuide("start"); setAnswers({}); }} className="mt-4 text-[#4ade80]">Start over</button>
           </div>
         ) : !shelf ? (
-          <ul className="mt-5 overflow-hidden rounded-2xl bg-white">
+          <ul className="mt-5 overflow-hidden rounded-2xl bg-[#1f2226]">
             {SHELVES.map((item) => (
-              <li key={item.id} className="border-b border-[#e5e5ea] last:border-b-0">
+              <li key={item.id} className="border-b border-[#33383e] last:border-b-0">
                 <button type="button" onClick={() => chooseShelf(item.id)} className="flex min-h-16 w-full items-center justify-between gap-3 px-4 py-3 text-left">
                   <span>
                     <span className="block text-[17px]">{item.title}</span>
-                    <span className="mt-0.5 block text-[13px] text-[#8e8e93]">{item.line}</span>
+                    <span className="mt-0.5 block text-[13px] text-[#a7adb4]">{item.line}</span>
                   </span>
-                  <span className="text-[22px] leading-none text-[#c7c7cc]" aria-hidden>›</span>
+                  <span className="text-[22px] leading-none text-[#8b9199]" aria-hidden>›</span>
                 </button>
               </li>
             ))}
           </ul>
         ) : (
           <div className="mt-5">
-            <button type="button" onClick={() => { blip(); leaveTo((id) => id.startsWith("shelf-"), () => setShelf(null)); }} className="text-[17px] font-medium text-[#007aff]">
+            <button type="button" onClick={() => { blip(); leaveTo((id) => id.startsWith("shelf-"), () => setShelf(null)); }} className="text-[17px] font-medium text-[#4ade80]">
               All shelves
             </button>
             <h2 className="mt-1 text-[28px] font-semibold tracking-tight">{current?.title ?? "Shelf"}</h2>
             {shelf === "laptop" && guide === "results" && Object.keys(answers).length > 0 && (
-              <p className="mt-1 text-[15px] text-[#007aff]">Filtered for you. <button onClick={() => { setGuide("start"); setAnswers({}); setShelf(null); }} className="underline">Start over</button></p>
+              <p className="mt-1 text-[15px] text-[#4ade80]">Filtered for you. <button onClick={() => { setGuide("start"); setAnswers({}); setShelf(null); }} className="underline">Start over</button></p>
             )}
-            <p className="text-[15px] text-[#8e8e93]">{current?.line}. {rows.length} on the shelf.</p>
-            <label className="mt-3 flex h-11 items-center gap-2 rounded-xl bg-white px-3 shadow-sm">
-              <Search className="size-4 text-[#8e8e93]" />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={shelf === "laptop" ? "OLED, 16 inch, 32GB, school, 2025" : "Search this shelf"} className="h-full w-full bg-transparent text-[17px] outline-none placeholder:text-[#8e8e93]" />
+            <p className="text-[15px] text-[#a7adb4]">{current?.line}. {rows.length} on the shelf.</p>
+            <label className="mt-3 flex h-11 items-center gap-2 rounded-xl bg-[#1f2226] px-3 shadow-sm">
+              <Search className="size-4 text-[#a7adb4]" />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={shelf === "laptop" ? "OLED, 16 inch, 32GB, school, 2025" : "Search this shelf"} className="h-full w-full bg-transparent text-[17px] outline-none placeholder:text-[#a7adb4]" />
             </label>
             <div className="mt-3 flex gap-2">
-              <label className="flex h-11 min-w-0 flex-1 items-center rounded-xl bg-white px-3 shadow-sm">
-                <span className="shrink-0 text-[15px] text-[#8e8e93]">Sort</span>
+              <label className="flex h-11 min-w-0 flex-1 items-center rounded-xl bg-[#1f2226] px-3 shadow-sm">
+                <span className="shrink-0 text-[15px] text-[#a7adb4]">Sort</span>
                 <select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)} className="h-full min-w-0 flex-1 bg-transparent px-2 text-[17px] outline-none">
                   <option value="low">Price, low to high</option>
                   <option value="high">Price, high to low</option>
@@ -334,7 +334,7 @@ function GlassBody({ onLock }: { onLock: () => void }) {
                   <option value="score-low">Lightest score first</option>
                 </select>
               </label>
-              <button type="button" onClick={() => setGrid((value) => !value)} className="h-11 shrink-0 rounded-xl bg-white px-4 text-[15px] font-medium text-[#007aff] shadow-sm">
+              <button type="button" onClick={() => setGrid((value) => !value)} className="h-11 shrink-0 rounded-xl bg-[#1f2226] px-4 text-[15px] font-medium text-[#4ade80] shadow-sm">
                 {grid ? "List" : "Grid"}
               </button>
             </div>
@@ -348,19 +348,19 @@ function GlassBody({ onLock }: { onLock: () => void }) {
               </div>
             ) : (
               <>
-                <ul className={`mt-4 ${grid ? "grid grid-cols-2 gap-2" : "overflow-hidden rounded-2xl bg-white"}`}>
+                <ul className={`mt-4 ${grid ? "grid grid-cols-2 gap-2" : "overflow-hidden rounded-2xl bg-[#1f2226]"}`}>
                   {rows.slice(0, limit).map((item) => {
                     const lap = shelf === "laptop" ? LAPS.find((row) => row.id === item.id) : undefined;
                     const tags = lap ? laptopFace(lap.name, lap.specs, lap.kind).slice(0, 6) : (byId.get(item.id) ? tagsOf(byId.get(item.id)!).slice(0, 4) : []);
                     const score = scoreOf(item);
                     const ink = dealFrom(item.price, Math.max(1, score)).fg;
                     return (
-                      <li key={item.id} className={grid ? "overflow-hidden rounded-2xl bg-white" : "border-b border-[#e5e5ea] last:border-b-0"}>
+                      <li key={item.id} className={grid ? "overflow-hidden rounded-2xl bg-[#1f2226]" : "border-b border-[#33383e] last:border-b-0"}>
                         <button type="button" onClick={() => chooseItem(item)} className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left">
                           <span className="min-w-0">
-                            <span className="block text-[12px] font-medium uppercase tracking-wide text-[#8e8e93]">{item.brand}</span>
+                            <span className="block text-[12px] font-medium uppercase tracking-wide text-[#a7adb4]">{item.brand}</span>
                             <span className="mt-0.5 block text-[17px] leading-snug">{item.name}</span>
-                            <ItemCode name={item.name} className="mt-0.5 block text-[13px] text-[#8e8e93]" />
+                            <ItemCode name={item.name} className="mt-0.5 block text-[13px] text-[#a7adb4]" />
                             <span className="mt-1 flex flex-wrap gap-1">
                               {tags.map((tag) => {
                                 const paint = tagPaint(tag);
@@ -372,7 +372,7 @@ function GlassBody({ onLock }: { onLock: () => void }) {
                           </span>
                           <span className="shrink-0 text-right">
                             <span className="block text-[17px] font-semibold" style={{ color: ink }}>{money(item.price)}</span>
-                            <span className="mt-0.5 block max-w-[8.5rem] text-[12px] leading-snug text-[#8e8e93]">Pay once</span>
+                            <span className="mt-0.5 block max-w-[8.5rem] text-[12px] leading-snug text-[#a7adb4]">Pay once</span>
                             {lap ? <span className="mt-1 block max-w-[8.5rem] text-[12px] font-semibold leading-snug" style={{ color: ink }}>{money(item.price / Math.max(1, score))} per point of speed · {releaseYear(lap.name)}</span> : null}
                           </span>
                         </button>
@@ -384,11 +384,11 @@ function GlassBody({ onLock }: { onLock: () => void }) {
                   })}
                 </ul>
                 {rows.length > limit ? (
-                  <button type="button" onClick={() => { blip(); setLimit((value) => value + 24); }} className="mt-3 h-12 w-full rounded-xl bg-white text-[17px] font-medium text-[#007aff] shadow-sm">
+                  <button type="button" onClick={() => { blip(); setLimit((value) => value + 24); }} className="mt-3 h-12 w-full rounded-xl bg-[#1f2226] text-[17px] font-medium text-[#4ade80] shadow-sm">
                     Show more
                   </button>
                 ) : null}
-                {rows.length === 0 ? <p className="mt-8 text-center text-[17px] text-[#8e8e93]">Nothing on this shelf.</p> : null}
+                {rows.length === 0 ? <p className="mt-8 text-center text-[17px] text-[#a7adb4]">Nothing on this shelf.</p> : null}
               </>
             )}
           </div>
@@ -396,18 +396,18 @@ function GlassBody({ onLock }: { onLock: () => void }) {
       </div>
 
       {picked ? (
-        <div className="edge-side-pad fixed inset-0 z-40 flex items-end bg-black/40" onClick={() => leaveTo((id) => id.startsWith("pick:"), () => setPicked(null))}>
-          <div className="max-h-[85dvh] w-full overflow-y-auto rounded-t-[28px] bg-[#f2f2f7] px-4 pb-[max(1.25rem,var(--sa-b))] pt-2 shadow-2xl" onClick={(event) => event.stopPropagation()}>
-            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#c7c7cc]" />
-            <p className="text-[13px] font-medium uppercase tracking-wide text-[#8e8e93]">{picked.brand}</p>
+        <div className="edge-side-pad fixed inset-0 z-40 flex items-end bg-black/60" onClick={() => leaveTo((id) => id.startsWith("pick:"), () => setPicked(null))}>
+          <div className="max-h-[85dvh] w-full overflow-y-auto rounded-t-[28px] bg-[#16181b] px-4 pb-[max(1.25rem,var(--sa-b))] pt-2 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#4a5058]" />
+            <p className="text-[13px] font-medium uppercase tracking-wide text-[#a7adb4]">{picked.brand}</p>
             <p className="mt-1 text-[22px] font-semibold leading-tight">{picked.name}</p>
             <p className="mt-4 text-[34px] font-semibold tracking-tight">{money(picked.price)}</p>
-            <p className="text-[15px] text-[#8e8e93]">On the tag. They pay this once, not monthly.</p>
+            <p className="text-[15px] text-[#a7adb4]">On the tag. They pay this once, not monthly.</p>
             <AddButton
               line={shelf === "laptop" ? lapBag(picked, `Store. Budget ${money(picked.price)}. Score ${Math.round(scoreOf(picked))}.`) : partBag(picked, `Store. Budget ${money(picked.price)}. Score ${Math.round(scoreOf(picked))}.`)}
-              className="mt-4 h-12 w-full rounded-xl bg-[#007aff] text-[17px] font-semibold text-white"
+              className="mt-4 h-12 w-full rounded-xl bg-[#15803d] text-[17px] font-semibold text-white"
             />
-            <button type="button" onClick={() => { blip(); leaveTo((id) => id.startsWith("pick:"), () => setPicked(null)); }} className="mt-2 h-12 w-full rounded-xl bg-white text-[17px] font-medium text-[#007aff]">
+            <button type="button" onClick={() => { blip(); leaveTo((id) => id.startsWith("pick:"), () => setPicked(null)); }} className="mt-2 h-12 w-full rounded-xl bg-[#1f2226] text-[17px] font-medium text-[#4ade80]">
               Close
             </button>
           </div>

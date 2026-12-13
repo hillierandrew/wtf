@@ -75,25 +75,25 @@ export function HistoryRoot({ home, onLock, children }: { home: string; onLock?:
   const homeAt = Math.max(1, nav.log.findIndex((crumb) => crumb.id === "home"));
   return (
     <Ctx.Provider value={api}>
-      <div className="flex h-dvh max-h-dvh flex-col bg-[#f2f2f7] text-[#111]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' }}>
-        <div className="z-50 flex shrink-0 items-center gap-1.5 border-b border-black/10 bg-white pb-2 pl-[max(0.5rem,var(--sa-l))] pr-[max(0.5rem,var(--sa-r))] pt-[max(0.4rem,var(--sa-t))]">
-          <button type="button" onClick={api.back} className="h-10 shrink-0 rounded-full bg-[#f2f2f7] px-3 text-[15px] font-medium">
+      <div className="flex h-dvh max-h-dvh flex-col bg-[#16181b] text-[#ececec]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' }}>
+        <div className="z-50 flex shrink-0 items-center gap-1.5 border-b border-white/10 bg-[#1f2226] pb-2 pl-[max(0.5rem,var(--sa-l))] pr-[max(0.5rem,var(--sa-r))] pt-[max(0.4rem,var(--sa-t))]">
+          <button type="button" onClick={api.back} className="h-10 shrink-0 rounded-full bg-[#272b30] px-3 text-[15px] font-medium">
             Back
           </button>
-          <button type="button" onClick={() => move(homeAt)} disabled={nav.at === homeAt} className="h-10 shrink-0 rounded-full bg-[#f2f2f7] px-3 text-[15px] font-medium disabled:opacity-30">
+          <button type="button" onClick={() => move(homeAt)} disabled={nav.at === homeAt} className="h-10 shrink-0 rounded-full bg-[#272b30] px-3 text-[15px] font-medium disabled:opacity-30">
             Home
           </button>
-          <button type="button" onClick={api.forward} disabled={nav.at >= nav.log.length - 1} className="h-10 shrink-0 rounded-full bg-[#f2f2f7] px-3 text-[15px] font-medium disabled:opacity-30">
+          <button type="button" onClick={api.forward} disabled={nav.at >= nav.log.length - 1} className="h-10 shrink-0 rounded-full bg-[#272b30] px-3 text-[15px] font-medium disabled:opacity-30">
             Forward
           </button>
           <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
             {nav.log.map((crumb, index) => (
               <span key={`${crumb.id}-${index}`} className="flex shrink-0 items-center gap-1">
-                {index > 0 ? <span className="text-[15px] text-[#8e8e93]">{">"}</span> : null}
+                {index > 0 ? <span className="text-[15px] text-[#a7adb4]">{">"}</span> : null}
                 <button
                   type="button"
                   onClick={() => api.jump(index)}
-                  className={`h-10 max-w-[12rem] truncate rounded-full px-2 text-[15px] ${index === nav.at ? "font-semibold text-[#007aff]" : index > nav.at ? "text-[#c7c7cc]" : "text-[#111]"}`}
+                  className={`h-10 max-w-[12rem] truncate rounded-full px-2 text-[15px] ${index === nav.at ? "font-semibold text-[#4ade80]" : index > nav.at ? "text-[#8b9199]" : "text-[#ececec]"}`}
                 >
                   {crumb.label}
                 </button>

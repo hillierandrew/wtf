@@ -27,9 +27,9 @@ const BADGE: Record<Pick["label"], { icon: string; text: string }> = {
 
 /** Chunky thumb buttons for the one-handed dock. */
 const THUMB = "flex min-h-[56px] items-center justify-center gap-2 rounded-2xl px-3 text-lg font-extrabold leading-tight shadow-[0_4px_0_rgba(0,0,0,0.35)] active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,0.35)] disabled:opacity-40 transition-transform";
-const THUMB_YELLOW = THUMB + " bg-[#f8d000] text-[#01155a]";
-const THUMB_BLUE = THUMB + " bg-[#1b4ac5] text-white border-2 border-[#4f78e6]";
-const CODE_CHIP = "mt-1 inline-block rounded-lg bg-[#f8d000] px-2 py-0.5 font-mono text-sm font-bold text-[#01155a]";
+const THUMB_YELLOW = THUMB + " bg-[#dc2626] text-white";
+const THUMB_BLUE = THUMB + " bg-[#15803d] text-white border-2 border-[#22c55e]";
+const CODE_CHIP = "mt-1 inline-block rounded-lg bg-[#dc2626] px-2 py-0.5 font-mono text-sm font-bold text-white";
 
 type View = SlotId | "start" | "done";
 const kid = (slot: SlotId) => STEP_KID[slot] ?? { emoji: "🔧", title: SLOT_BY_ID.get(slot)?.label ?? slot, say: "" };
@@ -37,7 +37,7 @@ const kid = (slot: SlotId) => STEP_KID[slot] ?? { emoji: "🔧", title: SLOT_BY_
 function Dock({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="shrink-0 ml-[calc(var(--in-l)*-1)] mr-[calc(var(--in-r)*-1)] mb-[calc(var(--in-b)*-1)] border-t-4 border-[#f8d000] bg-[#01155a] pl-[calc(var(--in-l)+0.75rem)] pr-[calc(var(--in-r)+0.75rem)] pt-3 pb-[max(0.75rem,var(--in-b))]"
+      className="shrink-0 ml-[calc(var(--in-l)*-1)] mr-[calc(var(--in-r)*-1)] mb-[calc(var(--in-b)*-1)] border-t-4 border-[#ef4444] bg-[#0f3d2a] pl-[calc(var(--in-l)+0.75rem)] pr-[calc(var(--in-r)+0.75rem)] pt-3 pb-[max(0.75rem,var(--in-b))]"
       data-testid="thumb-dock"
     >
       <div className="mx-auto max-w-2xl space-y-2">{children}</div>
@@ -56,11 +56,11 @@ function Status({ lines, current, onJump, onFix }: { lines: Line[]; current: Vie
           {p.done} of {p.total} parts
         </p>
         {!lines.length ? null : ok ? (
-          <span className="rounded-full bg-[#2f6b4f] px-3 py-1 text-xs font-bold text-white" data-testid="fit-badge">
+          <span className="rounded-full bg-[#15803d] px-3 py-1 text-xs font-bold text-white" data-testid="fit-badge">
             ✓ All parts fit together
           </span>
         ) : (
-          <button type="button" onClick={onFix} className="min-h-9 rounded-full bg-[#9b3a32] px-3 text-xs font-bold text-white" data-testid="fit-fix">
+          <button type="button" onClick={onFix} className="min-h-9 rounded-full bg-[#c2410c] px-3 text-xs font-bold text-white" data-testid="fit-fix">
             ⚠ Tap to fix it for me
           </button>
         )}
@@ -83,7 +83,7 @@ function Status({ lines, current, onJump, onFix }: { lines: Line[]; current: Vie
                 className="flex h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl"
               >
                 <span className={"text-lg leading-none " + (done || here ? "" : "opacity-50 grayscale")}>{kid(slot).emoji}</span>
-                <span className={"h-2 w-full rounded-full " + (here ? "bg-[#1b4ac5]" : done ? "bg-[#f8d000]" : "bg-subtle")} />
+                <span className={"h-2 w-full rounded-full " + (here ? "bg-[#16a34a]" : done ? "bg-[#dc2626]" : "bg-subtle")} />
               </button>
             </li>
           );
@@ -95,7 +95,7 @@ function Status({ lines, current, onJump, onFix }: { lines: Line[]; current: Vie
 
 function FixNote({ fixed }: { fixed: Fix[] }) {
   return (
-    <div className="rounded-3xl border-4 border-[#f8d000] bg-[#fff6c2] p-4 text-[#01155a]" data-testid="fix-note">
+    <div className="rounded-3xl border-4 border-[#ef4444] bg-[#3b1214] p-4 text-[#fecaca]" data-testid="fix-note">
       <p className="text-lg font-extrabold">🔧 We fixed it so everything still fits!</p>
       <ul className="mt-1 space-y-1 text-base">
         {fixed.map((f, i) => (
@@ -177,9 +177,9 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
   if (view === "start") {
     body = (
       <div className="space-y-4 pt-2" data-testid="easy-start">
-        <div className="rounded-3xl bg-[#01155a] p-5 text-white">
+        <div className="rounded-3xl bg-[#0f3d2a] p-5 text-white">
           <p className="text-5xl">🖥️</p>
-          <h2 className="font-display mt-2 text-4xl font-bold leading-tight text-[#f8d000]">Let's build a computer!</h2>
+          <h2 className="font-display mt-2 text-4xl font-bold leading-tight text-[#fca5a5]">Let's build a computer!</h2>
           <p className="mt-2 text-lg">Tap one. Everything we show you fits together, so you can't get it wrong.</p>
         </div>
         <h3 className="text-xl font-extrabold">What's it for? One tap and it's done:</h3>
@@ -191,12 +191,12 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
               onClick={() => startGoal(goal.id)}
               data-testid="goal"
               data-goal={goal.id}
-              className={"flex min-h-[132px] flex-col items-start justify-between rounded-3xl border-4 p-3 text-left shadow-[0_5px_0_#01155a] active:translate-y-[3px] active:shadow-[0_2px_0_#01155a] " + (armed === "goal-" + goal.id ? "border-[#9b3a32] bg-[#fff6c2]" : "border-[#01155a] bg-elevated")}
+              className={"flex min-h-[132px] flex-col items-start justify-between rounded-3xl border-4 p-3 text-left shadow-[0_5px_0_#0a2a1b] active:translate-y-[3px] active:shadow-[0_2px_0_#0a2a1b] " + (armed === "goal-" + goal.id ? "border-[#ff7a45] bg-[#3b1214]" : "border-[#14532d] bg-elevated")}
             >
               <span className="text-4xl leading-none">{goal.emoji}</span>
               <span className="text-lg font-extrabold leading-tight">{goal.title}</span>
               <span className="text-xs leading-snug text-muted">{armed === "goal-" + goal.id ? "Tap again to replace your parts" : goal.say}</span>
-              <span className="rounded-full bg-[#f8d000] px-2 py-0.5 text-sm font-extrabold tabular-nums text-[#01155a]">{money(build!.total)}</span>
+              <span className="rounded-full bg-[#dc2626] px-2 py-0.5 text-sm font-extrabold tabular-nums text-white">{money(build!.total)}</span>
             </button>
           ))}
         </div>
@@ -230,18 +230,18 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
     const checks = checkBuild(lines, SHELF_BY_ID);
     body = (
       <div className="space-y-4 pt-3" data-testid="easy-done">
-        {hello ? <p className="rounded-3xl border-4 border-[#2f6b4f] bg-[#e4f4ec] p-4 text-lg font-bold text-[#123d2a]" data-testid="starter-note">{hello}</p> : null}
+        {hello ? <p className="rounded-3xl border-4 border-[#22c55e] bg-[#14301f] p-4 text-lg font-bold text-[#bbf7d0]" data-testid="starter-note">{hello}</p> : null}
         {fixed?.length ? <FixNote fixed={fixed} /> : null}
         {missing ? (
-          <div className="rounded-3xl border-4 border-[#f8d000] bg-[#fff6c2] p-4 text-[#01155a]" data-testid="done-missing">
+          <div className="rounded-3xl border-4 border-[#ef4444] bg-[#3b1214] p-4 text-[#fecaca]" data-testid="done-missing">
             <p className="text-2xl font-extrabold">Almost there!</p>
             <p className="text-lg">You still need {kid(missing).emoji} {kid(missing).title}. Tap the yellow button below.</p>
           </div>
         ) : (
-          <div className="rounded-3xl bg-[#01155a] p-5 text-center text-white">
+          <div className="rounded-3xl bg-[#0f3d2a] p-5 text-center text-white">
             <p className="text-5xl">🎉</p>
-            <h2 className="font-display mt-1 text-4xl font-bold leading-tight text-[#f8d000]" data-testid="done-title">Your PC is Ready!</h2>
-            {ok ? <p className="mt-2 inline-block rounded-full bg-[#2f6b4f] px-4 py-1 text-base font-bold" data-testid="done-fit">✓ All parts fit together</p> : null}
+            <h2 className="font-display mt-1 text-4xl font-bold leading-tight text-[#fca5a5]" data-testid="done-title">Your PC is Ready!</h2>
+            {ok ? <p className="mt-2 inline-block rounded-full bg-[#15803d] px-4 py-1 text-base font-bold" data-testid="done-fit">✓ All parts fit together</p> : null}
           </div>
         )}
         <div className="rounded-3xl border-2 border-line bg-elevated p-4">
@@ -259,7 +259,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
                   const inSteps = STEPS.includes(item.slot);
                   return (
                     <li key={l.id} className="py-3" data-id={item.id} data-qty={l.qty} data-price={item.missingPrice ? "" : String(item.price)}>
-                      <p className="text-sm font-extrabold text-[#1b4ac5]">
+                      <p className="text-sm font-extrabold text-[#86efac]">
                         {kid(item.slot).emoji} {kid(item.slot).title}
                         {l.qty > 1 ? " × " + l.qty : ""}
                       </p>
@@ -268,7 +268,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
                       <div className="mt-1 flex items-center justify-between gap-2">
                         <Price item={item} />
                         {inSteps ? (
-                          <button type="button" onClick={() => go(item.slot)} className="min-h-11 shrink-0 rounded-xl border-2 border-[#1b4ac5] px-4 text-base font-bold" data-testid="done-change" data-slot={item.slot}>
+                          <button type="button" onClick={() => go(item.slot)} className="min-h-11 shrink-0 rounded-xl border-2 border-[#22c55e] px-4 text-base font-bold" data-testid="done-change" data-slot={item.slot}>
                             Change
                           </button>
                         ) : null}
@@ -324,7 +324,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
               setLines([]);
               go("start");
             }}
-            className={THUMB_BLUE + (armed === "reset" ? " !bg-[#9b3a32] !border-[#9b3a32]" : "")}
+            className={THUMB_BLUE + (armed === "reset" ? " !bg-[#c2410c] !border-[#ff7a45]" : "")}
             data-testid="dock-reset"
           >
             {armed === "reset" ? "Tap again to clear" : "↺ Start Over"}
@@ -349,9 +349,9 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
     body = (
       <div className="space-y-4 pt-3" data-testid="easy-step" data-step={slot}>
         <div className="flex items-center gap-3">
-          <span className="flex size-16 shrink-0 items-center justify-center rounded-3xl bg-[#01155a] text-4xl">{words.emoji}</span>
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-3xl bg-[#0f3d2a] text-4xl">{words.emoji}</span>
           <div className="min-w-0">
-            <p className="text-sm font-extrabold uppercase tracking-wide text-[#1b4ac5]">
+            <p className="text-sm font-extrabold uppercase tracking-wide text-[#86efac]">
               Step {index + 1} of {STEPS.length}
             </p>
             <h2 className="font-display text-3xl font-bold leading-tight" data-testid="step-title">
@@ -362,13 +362,13 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
         <p className="text-lg">{words.say}</p>
         {fixed?.length ? <FixNote fixed={fixed} /> : null}
         {by && !current ? (
-          <div className="rounded-3xl border-4 border-[#2f6b4f] bg-[#e4f4ec] p-4 text-[#123d2a]" data-testid="step-covered">
+          <div className="rounded-3xl border-4 border-[#22c55e] bg-[#14301f] p-4 text-[#bbf7d0]" data-testid="step-covered">
             <p className="text-xl font-extrabold">✓ Already covered!</p>
             <p className="text-base">{by.coolerIncluded && slot === "cooler" ? "Your Brain comes with its own cooler." : shortName(by) + " already includes this."} Nothing to pick here.</p>
           </div>
         ) : null}
         {current ? (
-          <div className="rounded-3xl border-4 border-[#2f6b4f] bg-[#e4f4ec] p-4 text-[#123d2a]" data-testid="step-current">
+          <div className="rounded-3xl border-4 border-[#22c55e] bg-[#14301f] p-4 text-[#bbf7d0]" data-testid="step-current">
             <p className="text-sm font-bold">✓ You picked</p>
             <p className="text-lg font-bold leading-snug">{current.name}</p>
             <CodeLabel code={current.itemCode} className={CODE_CHIP} />
@@ -389,9 +389,9 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
                 const item = d.item;
                 const top = d.badge === "Best match";
                 return (
-                  <article className={"min-h-[13.5rem] rounded-3xl border-4 bg-elevated p-4 " + (top ? "border-[#f8d000] shadow-[0_5px_0_#c9a800]" : active ? "border-[#1b4ac5]" : "border-line")} data-testid="rec" data-label={d.badge ?? "fits"} data-item={item.id}>
+                  <article className={"min-h-[13.5rem] rounded-3xl border-4 bg-elevated p-4 " + (top ? "border-[#ef4444] shadow-[0_5px_0_#7f1d1d]" : active ? "border-[#22c55e]" : "border-line")} data-testid="rec" data-label={d.badge ?? "fits"} data-item={item.id}>
                     {d.badge ? (
-                      <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#f8d000] text-[#01155a]" : "bg-[#01155a] text-white")} data-testid="rec-badge">
+                      <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#dc2626] text-white" : "bg-[#0f3d2a] text-white")} data-testid="rec-badge">
                         {BADGE[d.badge].icon} {BADGE[d.badge].text}
                       </span>
                     ) : (
@@ -408,7 +408,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
             />
           </div>
         ) : !by ? (
-          <div className="rounded-3xl border-4 border-[#f8d000] bg-[#fff6c2] p-4 text-[#01155a]" data-testid="step-empty">
+          <div className="rounded-3xl border-4 border-[#ef4444] bg-[#3b1214] p-4 text-[#fecaca]" data-testid="step-empty">
             <p className="text-lg font-bold">Nothing on the shelf fits your earlier parts for this step.</p>
             <p>Tap ← to go back and pick a different {index > 0 ? kid(STEPS[index - 1]).title.replace(/ \(.*\)/, "").toLowerCase() : "part"}.</p>
           </div>
@@ -498,13 +498,13 @@ function BottomSheet({ title, onClose, children, footer, testid }: { title: stri
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   return (
-    <div className="fixed inset-0 z-40 flex flex-col justify-end bg-black/50 pt-[max(1rem,var(--sa-t))]" role="dialog" aria-modal="true" aria-label={title} data-testid={testid} onClick={onClose}>
-      <div className="mx-auto flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border-t-4 border-[#f8d000] bg-bg pl-[var(--sa-l)] pr-[var(--sa-r)]" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-40 flex flex-col justify-end bg-black/65 pt-[max(1rem,var(--sa-t))]" role="dialog" aria-modal="true" aria-label={title} data-testid={testid} onClick={onClose}>
+      <div className="mx-auto flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border-t-4 border-[#ef4444] bg-bg pl-[var(--sa-l)] pr-[var(--sa-r)]" onClick={(e) => e.stopPropagation()}>
         <div className="flex shrink-0 items-center justify-between gap-2 px-4 pb-2 pt-4">
           <h2 className="text-xl font-extrabold">{title}</h2>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-3">{children}</div>
-        <div className="shrink-0 space-y-2 border-t-2 border-line bg-[#01155a] px-3 pt-3 pb-[max(0.75rem,var(--sa-b))]">
+        <div className="shrink-0 space-y-2 border-t-2 border-line bg-[#0f3d2a] px-3 pt-3 pb-[max(0.75rem,var(--sa-b))]">
           {footer}
           <button type="button" onClick={onClose} className={THUMB_BLUE + " w-full"} data-testid="sheet-close">
             ✕ Close
@@ -545,7 +545,7 @@ function FindSheet({ slot, rec, currentId, onPick, onJump, onClose }: { slot: Sl
             setLimit(30);
           }}
           placeholder="Type a name or item code"
-          className="h-14 w-full rounded-2xl border-4 border-[#f8d000] bg-white px-4 text-lg text-[#01155a] outline-none"
+          className="h-14 w-full rounded-2xl border-4 border-[#ef4444] bg-[#1f2226] px-4 text-lg text-[#ececec] placeholder:text-[#a7adb4] outline-none"
           data-testid="find-search"
           aria-label="Search by name or item code"
           enterKeyHint="search"
@@ -582,11 +582,11 @@ function FindSheet({ slot, rec, currentId, onPick, onJump, onClose }: { slot: Sl
                   <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="mt-1 text-xs font-normal" />
                 </span>
                 {fits ? (
-                  <button type="button" disabled={cur} onClick={() => onPick(item)} className="min-h-12 shrink-0 rounded-2xl bg-[#f8d000] px-5 text-base font-extrabold text-[#01155a] disabled:opacity-40" data-testid="find-pick">
+                  <button type="button" disabled={cur} onClick={() => onPick(item)} className="min-h-12 shrink-0 rounded-2xl bg-[#dc2626] px-5 text-base font-extrabold text-white disabled:opacity-40" data-testid="find-pick">
                     {cur ? "Picked ✓" : "Pick"}
                   </button>
                 ) : (
-                  <span className="shrink-0 rounded-xl bg-[#9b3a32] px-2 py-1 text-xs font-bold text-white" data-testid="find-nofit">
+                  <span className="shrink-0 rounded-xl bg-[#c2410c] px-2 py-1 text-xs font-bold text-white" data-testid="find-nofit">
                     🚫 Won't fit
                   </span>
                 )}

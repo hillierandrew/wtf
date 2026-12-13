@@ -21,7 +21,7 @@ export function AddPack({ lines, className, label }: { lines: BagLine[]; classNa
   const addMany = useBag((state) => state.addMany);
   if (!lines.length) return null;
   return (
-    <button type="button" onClick={() => addMany(lines)} className={className ?? "mt-2 h-11 w-full rounded-full bg-[#161616] text-sm font-medium text-white"}>
+    <button type="button" onClick={() => addMany(lines)} className={className ?? "mt-2 h-11 w-full rounded-full bg-[#15803d] text-sm font-medium text-white"}>
       {label ?? "Add the whole list"}
     </button>
   );
@@ -97,7 +97,7 @@ export function BagDock({ lift = false }: { lift?: boolean }) {
 
   return (
     <div className={`bag-dock pointer-events-none fixed inset-x-0 z-30 flex justify-end pl-[max(0.75rem,var(--sa-l))] pr-[max(0.75rem,var(--sa-r))] ${lift ? "bottom-[calc(4.75rem+var(--sa-b))]" : "bottom-0 pb-[max(0.5rem,var(--sa-b))]"}`}>
-      <div className={`pointer-events-auto rounded-3xl bg-[#111] text-white shadow-2xl ${open ? "w-full max-w-sm" : "w-max max-w-[16rem]"}`}>
+      <div className={`pointer-events-auto rounded-3xl bg-[#3a4047] text-white shadow-2xl ${open ? "w-full max-w-sm" : "w-max max-w-[16rem]"}`}>
         <button type="button" onClick={() => setOpen(!open)} className="flex h-14 w-full items-center justify-between gap-3 whitespace-nowrap px-4 text-left">
           <span>Cart · {lines.length}</span>
           <span>
@@ -121,7 +121,7 @@ export function BagDock({ lift = false }: { lift?: boolean }) {
               ))}
             </ol>
             {qr && lines.length ? <img src={qr} alt="QR code for this cart" className="mx-auto mt-3 size-36 rounded-xl bg-white p-2" /> : null}
-            <CopyList title="Cart" names={lines.map((line) => line.name)} codes={lines.flatMap((line) => { const code = bagLineCode(line); return code ? [code] : []; })} className="mt-3 h-12 w-full rounded-full bg-[#d6ff4a] text-base font-semibold text-[#111]" />
+            <CopyList title="Cart" names={lines.map((line) => line.name)} codes={lines.flatMap((line) => { const code = bagLineCode(line); return code ? [code] : []; })} className="mt-3 h-12 w-full rounded-full bg-[#22c55e] text-base font-semibold text-[#052e16]" />
           </div>
         ) : null}
       </div>

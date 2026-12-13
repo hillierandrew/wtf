@@ -104,14 +104,14 @@ export function laptopBlob(item: { name: string; brand?: string; specs?: string;
 
 export function tagPaint(tag: string): { bg: string; fg: string } {
   const t = tag.toUpperCase();
-  if (t === "OLED") return { bg: "#efe6ff", fg: "#5b21b6" };
-  if (t === "IPS" || t === "VA" || t === "4K" || t === "2K" || t === "1080P") return { bg: "#e0f2fe", fg: "#075985" };
-  if (t.includes("NVIDIA") || t === "RTX") return { bg: "#dcfce7", fg: "#166534" };
-  if (t.includes("AMD") || t === "RYZEN") return { bg: "#ffe4e6", fg: "#9f1239" };
-  if (t.includes("INTEL")) return { bg: "#dbeafe", fg: "#1e3a8a" };
-  if (/^\d{4}$/.test(tag)) return { bg: "#fef3c7", fg: "#92400e" };
-  if (t.includes("GAMING") || t === "GAMES") return { bg: "#161616", fg: "#ffffff" };
-  if (t.includes("SCHOOL") || t.includes("WORK") || t === "HOME" || t.includes("OFFICE")) return { bg: "#ecfdf5", fg: "#065f46" };
-  if (t.includes("LB") || t.includes("KG")) return { bg: "#f4f4f5", fg: "#3f3f46" };
-  return { bg: "#f4f4f5", fg: "#222" };
+  if (t === "OLED") return { bg: "#2e1f45", fg: "#d8b4fe" };
+  if (t === "IPS" || t === "VA" || t === "4K" || t === "2K" || t === "1080P") return { bg: "#123d36", fg: "#6ee7b7" };
+  if (t.includes("NVIDIA") || t === "RTX") return { bg: "#14391f", fg: "#86efac" };
+  if (t.includes("AMD") || t === "RYZEN") return { bg: "#3b1214", fg: "#fca5a5" };
+  if (t.includes("INTEL")) return { bg: "#17382c", fg: "#a7f3d0" };
+  if (/^\d{4}$/.test(tag)) return { bg: "#3b1d14", fg: "#fdba74" };
+  if (t.includes("GAMING") || t === "GAMES") return { bg: "#3a4047", fg: "#ffffff" };
+  if (t.includes("SCHOOL") || t.includes("WORK") || t === "HOME" || t.includes("OFFICE")) return { bg: "#0f3d2a", fg: "#bbf7d0" };
+  if (t.includes("LB") || t.includes("KG")) return { bg: "#2f343a", fg: "#d1d5d9" };
+  return { bg: "#2f343a", fg: "#ececec" };
 }

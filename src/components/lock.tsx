@@ -116,7 +116,7 @@ export function Gate({ children }: { children: React.ReactNode }) {
   if (door === "glass") {
     return (
       <>
-        <Suspense fallback={<div className="min-h-dvh bg-[#f2f2f7]" />}>
+        <Suspense fallback={<div className="min-h-dvh bg-[#16181b]" />}>
           <GlassStore onLock={lock} />
         </Suspense>
         {show ? <Pop /> : null}
@@ -126,7 +126,7 @@ export function Gate({ children }: { children: React.ReactNode }) {
 
   if (door === "store") {
     return (
-      <Suspense fallback={<div className="min-h-dvh bg-[#fafafa]" />}>
+      <Suspense fallback={<div className="min-h-dvh bg-[#1f2226]" />}>
         <Storefront onLock={lock} />
       </Suspense>
     );
@@ -134,7 +134,7 @@ export function Gate({ children }: { children: React.ReactNode }) {
 
   if (door === "phone") {
     return (
-      <Suspense fallback={<div className="min-h-dvh bg-[#f2f2f7]" />}>
+      <Suspense fallback={<div className="min-h-dvh bg-[#16181b]" />}>
         <Phone onLock={lock} />
       </Suspense>
     );
@@ -155,8 +155,8 @@ function fromKey(event: KeyboardEvent): string | null {
 
 function Pop() {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f2f2f7] text-[#1c1c1e]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif' }}>
-      <p className="text-[17px] font-medium text-[#8e8e93]">{SHOW}</p>
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#16181b] text-[#ececec]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif' }}>
+      <p className="text-[17px] font-medium text-[#a7adb4]">{SHOW}</p>
       <p className="mt-1 text-[56px] font-semibold tracking-tight">Store</p>
     </div>
   );

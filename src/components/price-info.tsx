@@ -104,8 +104,8 @@ export function PriceInfo({ ccId, name, price, was, children, className = "" }: 
         {children}
         <span className="inline-flex items-center gap-0.5 text-muted no-underline">
           <InfoIcon />
-          {dir === "u" ? <span className="text-[0.85em] font-bold text-orange-600" data-testid="arrow-up">↑</span> : null}
-          {dir === "d" ? <span className="text-[0.85em] font-bold text-green-600" data-testid="arrow-down">↓</span> : null}
+          {dir === "u" ? <span className="text-[0.85em] font-bold text-orange-400" data-testid="arrow-up">↑</span> : null}
+          {dir === "d" ? <span className="text-[0.85em] font-bold text-green-400" data-testid="arrow-down">↓</span> : null}
         </span>
       </span>
       {open ? <PriceModal id={id} name={name} price={price} was={was ?? null} tab={open} onTab={setOpen} onClose={() => setOpen(null)} /> : null}
@@ -133,7 +133,7 @@ export function OntarioStock({ ccId, name, price, className = "" }: { ccId: stri
   return (
     <>
       <span role="button" tabIndex={0} data-testid="ontario-stock" data-state={sum.home > 0 ? "home" : sum.any ? "near" : "none"} onClick={(e) => { stop(e); setOpen(true); }} onKeyDown={(e) => { if (e.key === "Enter") { stop(e); setOpen(true); } }}
-        className={"inline-flex max-w-full cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs leading-snug hover:bg-subtle " + (sum.home > 0 ? "border-green-600/40 text-green-800 dark:text-green-300" : "border-line") + " " + className}>
+        className={"inline-flex max-w-full cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs leading-snug hover:bg-subtle " + (sum.home > 0 ? "border-green-400/40 text-green-300 dark:text-green-300" : "border-line") + " " + className}>
         <span aria-hidden="true">📍</span><span className="min-w-0">{sum.line}</span>
       </span>
       {open ? <PriceModal id={id} name={name} price={price} was={null} tab="stock" onTab={() => {}} onClose={() => setOpen(false)} /> : null}
@@ -179,7 +179,7 @@ function PriceModal({ id, name, price, was, tab, onTab, onClose }: { id: string;
     <button type="button" onClick={() => onTab(t)} className={"rounded-full px-3 py-1 text-sm " + (tab === t ? "bg-accent text-accent-fg" : "border border-line")}>{label}</button>
   );
   return createPortal(
-    <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/50 sm:items-center" onClick={(e) => { e.stopPropagation(); onClose(); }}
+    <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/65 sm:items-center" onClick={(e) => { e.stopPropagation(); onClose(); }}
       style={{ paddingTop: "max(var(--sa-t), 12px)", paddingBottom: "max(var(--sa-b), 12px)", paddingLeft: "max(var(--sa-l), 12px)", paddingRight: "max(var(--sa-r), 12px)", overscrollBehavior: "contain" }}>
       <div role="dialog" aria-modal="true" aria-label={"Price history for " + name} data-testid="price-modal" onClick={(e) => e.stopPropagation()}
         className="max-h-full w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-line bg-elevated p-4 text-fg shadow-xl">
@@ -191,8 +191,8 @@ function PriceModal({ id, name, price, was, tab, onTab, onClose }: { id: string;
         {tab === "price" ? (
           <div className="mt-3" data-testid="history-view">
             <p className="text-2xl font-semibold tabular-nums">{cad(price)}
-              {d.dir === "up" ? <span className="ml-2 text-base text-orange-600">↑ {cad(d.diff)} since {cad(d.prev!)}</span> : null}
-              {d.dir === "down" ? <span className="ml-2 text-base text-green-600">↓ {cad(-d.diff)} since {cad(d.prev!)}</span> : null}
+              {d.dir === "up" ? <span className="ml-2 text-base text-orange-400">↑ {cad(d.diff)} since {cad(d.prev!)}</span> : null}
+              {d.dir === "down" ? <span className="ml-2 text-base text-green-400">↓ {cad(-d.diff)} since {cad(d.prev!)}</span> : null}
             </p>
             {was != null && was > price ? <p className="text-sm text-muted">Regular price listed by the store: <s>{cad(was)}</s> (not a recorded price)</p> : null}
             {!hist ? <p className="mt-2 text-sm text-muted">Loading…</p> : pts.length === 0 ? <p className="mt-2 text-sm text-muted">No recorded prices yet.</p> : (
@@ -209,7 +209,7 @@ function PriceModal({ id, name, price, was, tab, onTab, onClose }: { id: string;
                         <tr key={dt} className="border-t border-line" data-testid="history-row">
                           <td className="py-1">{dt}</td>
                           <td className="py-1 text-right tabular-nums">{cad(p)}</td>
-                          <td className={"py-1 text-right tabular-nums " + (ch > 0 ? "text-orange-600" : ch < 0 ? "text-green-600" : "text-muted")}>{prev == null ? "First seen" : ch > 0 ? "↑ " + cad(ch) : ch < 0 ? "↓ " + cad(-ch) : "—"}</td>
+                          <td className={"py-1 text-right tabular-nums " + (ch > 0 ? "text-orange-400" : ch < 0 ? "text-green-400" : "text-muted")}>{prev == null ? "First seen" : ch > 0 ? "↑ " + cad(ch) : ch < 0 ? "↓ " + cad(-ch) : "—"}</td>
                         </tr>
                       );
                     })}
@@ -231,7 +231,7 @@ function PriceModal({ id, name, price, was, tab, onTab, onClose }: { id: string;
                     return (
                       <li key={r.store} className={"flex justify-between px-3 py-2 text-sm " + (r.store === HOME_STORE ? "bg-subtle font-semibold" : "")} data-testid="store-row">
                         <span>{r.store}{r.store === HOME_STORE ? " · home store" : ""}</span>
-                        <span className={n > 0 ? "text-green-700 dark:text-green-400" : "text-muted"}>{n > 0 ? n + " in stock" : "Sold out"}</span>
+                        <span className={n > 0 ? "text-green-300 dark:text-green-400" : "text-muted"}>{n > 0 ? n + " in stock" : "Sold out"}</span>
                       </li>
                     );
                   })}

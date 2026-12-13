@@ -39,7 +39,7 @@ export function QrButton({ text, className, label = "QR code", showCodes = false
           event.stopPropagation();
           setOpen(true);
         }}
-        className={className ?? "mt-2 h-10 w-full rounded-full border border-[#8a8a8a] bg-white text-sm font-medium text-[#111]"}
+        className={className ?? "mt-2 h-10 w-full rounded-full border border-[#6b7178] bg-[#1f2226] text-sm font-medium text-[#ececec]"}
       >
         {label}
       </button>
@@ -56,7 +56,7 @@ export function QrButton({ text, className, label = "QR code", showCodes = false
                 setOpen(false);
               }}
             >
-              <div className="max-h-[96dvh] w-full overflow-y-auto rounded-3xl bg-white p-4 text-center text-[#111] shadow-2xl" style={{ maxWidth: Math.max(320, (art?.px ?? 0) + 32) }} onClick={(event) => event.stopPropagation()}>
+              <div className="max-h-[96dvh] w-full overflow-y-auto rounded-3xl bg-[#1f2226] p-4 text-center text-[#ececec] shadow-2xl" style={{ maxWidth: Math.max(320, (art?.px ?? 0) + 32) }} onClick={(event) => event.stopPropagation()}>
                 <p className="text-lg font-semibold">QR code</p>
                 {!text ? (
                   <p className="mt-3 text-sm" data-testid="qr-empty">There are no item codes on this list yet, so there is nothing to show.</p>
@@ -84,10 +84,10 @@ export function QrButton({ text, className, label = "QR code", showCodes = false
                   <p className="mt-3 text-sm">Making the code…</p>
                 )}
                 {showCodes && art ? (
-                  <p className="mt-3 break-words rounded-xl bg-[#f2f2f2] px-3 py-2 text-left font-mono text-xs text-[#111]" data-testid="qr-codes-text">{art.payload}</p>
+                  <p className="mt-3 break-words rounded-xl bg-[#272b30] px-3 py-2 text-left font-mono text-xs text-[#ececec]" data-testid="qr-codes-text">{art.payload}</p>
                 ) : null}
-                <p className="mt-2 text-xs text-[#444]">It holds the same item codes the copy button copies.</p>
-                <button type="button" data-testid="qr-close" onClick={() => setOpen(false)} className="mt-4 h-11 w-full rounded-full bg-[#111] text-base font-semibold text-white">
+                <p className="mt-2 text-xs text-[#b9bdc2]">It holds the same item codes the copy button copies.</p>
+                <button type="button" data-testid="qr-close" onClick={() => setOpen(false)} className="mt-4 h-11 w-full rounded-full bg-[#3a4047] text-base font-semibold text-white">
                   Close
                 </button>
               </div>

@@ -522,7 +522,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
       {picker ? <PickerPanel picker={picker} lines={lines} onPick={pick} onClose={() => setPicker(null)} /> : null}
 
       {manual != null ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 edge-dialog sm:items-center" role="dialog" aria-label="Copy">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 edge-dialog sm:items-center" role="dialog" aria-label="Copy">
           <div className="w-full max-w-lg rounded-3xl border border-line bg-elevated p-4">
             <p className="text-base font-semibold">Copy this</p>
             <p className="text-sm text-muted">This browser didn't allow automatic copying. Select the text and copy it.</p>
@@ -636,7 +636,7 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
   const pickedIds = new Set(lines.map((line) => line.id));
 
   return (
-    <div className="edge-box fixed inset-0 z-40 flex justify-center bg-black/40 lg:items-center lg:p-6" role="dialog" aria-modal="true" aria-label={"Choose " + slot.label} data-testid="picker">
+    <div className="edge-box fixed inset-0 z-40 flex justify-center bg-black/60 lg:items-center lg:p-6" role="dialog" aria-modal="true" aria-label={"Choose " + slot.label} data-testid="picker">
       <div className="flex h-full w-full max-w-3xl flex-col overflow-hidden bg-bg lg:h-[90dvh] lg:rounded-3xl lg:border lg:border-line">
         <div className="shrink-0 border-b border-line px-4 py-3">
           <div className="flex items-center justify-between gap-3">

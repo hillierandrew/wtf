@@ -5,17 +5,13 @@ export type Theme = "bright" | "night";
 const KEY = "drew-theme";
 
 export function readTheme(): Theme {
-  try {
-    return localStorage.getItem(KEY) === "night" ? "night" : "bright";
-  } catch {
-    return "bright";
-  }
+  return "night";
 }
 
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "night" ? "#12100e" : "#f3efe6");
+  if (meta) meta.setAttribute("content", "#16181b");
   try {
     localStorage.setItem(KEY, theme);
   } catch {
@@ -121,14 +117,11 @@ export function useWide() {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("bright");
   const wide = useWide();
   const [flat, setFlat] = useState(false);
 
   useEffect(() => {
-    const next = readTheme();
-    setTheme(next);
-    applyTheme(next);
+    applyTheme(readTheme());
   }, []);
 
   useEffect(() => {
@@ -144,22 +137,11 @@ export function ThemeToggle() {
     };
   }, []);
 
-  function choose(next: Theme) {
-    setTheme(next);
-    applyTheme(next);
-  }
-
   const on = "h-9 min-w-9 rounded-full px-2 text-lg bg-fg";
   const off = "h-9 min-w-9 rounded-full px-2 text-lg";
 
   return (
     <div className="flex rounded-full border border-line bg-elevated p-0.5">
-      <button type="button" aria-label="Day" aria-pressed={theme === "bright"} onClick={() => choose("bright")} className={theme === "bright" ? on : off}>
-        ☀️
-      </button>
-      <button type="button" aria-label="Night" aria-pressed={theme === "night"} onClick={() => choose("night")} className={theme === "night" ? on : off}>
-        🌙
-      </button>
       <button type="button" aria-label="Desktop" aria-pressed={wide} onClick={() => writeWide(!readWide())} className={wide ? on : off}>
         🖥️
       </button>
