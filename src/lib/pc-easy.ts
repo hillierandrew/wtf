@@ -481,3 +481,118 @@ export function buildGames(lines: Line[], byId: Map<string, BItem>): { yes: stri
   const split = gameSplit({ name: gpu.name, specs: gb + "GB RAM" });
   return { yes: split.yes, low: split.low };
 }
+
+
+// ---------- One-handed easy flow (store 2222): plain words, upstream-only picks, auto-repair ----------
+
+/** Friendly step names for the one-handed flow. Zero jargon first, the real name in brackets. */
+export const STEP_KID: Record<string, { emoji: string; title: string; say: string }> = {
+  cpu: { emoji: "🧠", title: "The Brain (CPU)", say: "Does all the thinking. Pick it first and we match everything else to it." },
+  motherboard: { emoji: "🧩", title: "The Board (Motherboard)", say: "Everything plugs into it. You only see boards that fit your Brain." },
+  cooler: { emoji: "❄️", title: "Cooling (Cooler)", say: "Keeps the Brain from getting too hot." },
+  memory: { emoji: "🧮", title: "Memory (RAM)", say: "Lets it juggle lots of things at once. Only kinds your Board takes." },
+  gpu: { emoji: "🎮", title: "Graphics (GPU)", say: "Draws everything you see. Bigger means smoother games." },
+  storage: { emoji: "💾", title: "Storage (SSD)", say: "Where your games, apps and files live." },
+  psu: { emoji: "🔌", title: "Power (PSU)", say: "Feeds power to everything. Only ones strong enough for your Graphics." },
+  case: { emoji: "📦", title: "The Box (Case)", say: "Holds it all together. Only boxes your Board fits in." },
+};
+
+const isBad = (c: Check) => c.status === "conflict" || c.status === "check";
+
+/** The parts picked in Easy steps that come before this one. Re-picking an early part is matched to these only. */
+export function upstreamFor(slot: SlotId, lines: Line[], byId: Map<string, BItem>): Line[] {
+  const at = STEPS.indexOf(slot);
+  return lines.filter((l) => {
+    const s = byId.get(l.id)?.slot;
+    const k = s ? STEPS.indexOf(s) : -1;
+    return k >= 0 && k < at;
+  });
+}
+
+/** Recommendations for an Easy step, matched to the earlier steps only, so an early part can always be changed. */
+export function recommendStep(slot: SlotId, lines: Line[], items: BItem[], byId: Map<string, BItem>): Rec {
+  return recommend(slot, upstreamFor(slot, lines, byId), items, byId);
+}
+
+/** A part the repair changed: swapped for the best one that fits, or taken out (to) null. */
+export type Fix = { slot: SlotId; from: BItem; to: BItem | null };
+
+/**
+ * Make a build airtight: while any Conflict or Double-check is left, take the later-step part of each problem (never
+ * the one in keepId), earliest first, and swap it for the best match that fits everything else, else the best match for the earlier steps
+ * (later problems are then fixed in turn), else take it out. Parts outside the Easy steps are taken out.
+ */
+export function repairBuild(lines: Line[], items: BItem[], byId: Map<string, BItem>, keepId: string | null = null): { lines: Line[]; fixed: Fix[] } {
+  let next = lines.map((l) => ({ ...l }));
+  const fixed: Fix[] = [];
+  const touched = new Set<SlotId>();
+  const rank = (i: BItem) => {
+    const k = STEPS.indexOf(i.slot);
+    return k < 0 ? 99 : k;
+  };
+  for (let guard = 0; guard < 24; guard++) {
+    const problems = checkBuild(next, byId).filter(isBad);
+    if (!problems.length) break;
+    // For each problem the later-step part gives way (the earlier one it clashes with is kept); fix the earliest of those first.
+    const culprits: BItem[] = [];
+    for (const c of problems) {
+      const parts = c.ids.filter((id) => id !== keepId).map((id) => byId.get(id)).filter((i): i is BItem => Boolean(i && next.some((l) => l.id === i.id)));
+      parts.sort((a, b) => rank(b) - rank(a));
+      if (parts[0]) culprits.push(parts[0]);
+    }
+    if (!culprits.length) break;
+    culprits.sort((a, b) => rank(a) - rank(b));
+    const from = culprits[0];
+    next = next.filter((l) => l.id !== from.id);
+    let to: BItem | null = null;
+    if (STEPS.includes(from.slot) && !touched.has(from.slot)) {
+      to = recommend(from.slot, next, items, byId).picks[0]?.item ?? recommendStep(from.slot, next, items, byId).picks[0]?.item ?? null;
+      if (to && to.id === from.id) to = null;
+      if (to) next = addPart(next, to, byId);
+    }
+    touched.add(from.slot);
+    fixed.push({ slot: from.slot, from, to });
+  }
+  return { lines: next, fixed };
+}
+
+/** Pick a part in the Easy flow: it replaces that step's part (and any prebuilt desktop), then the build is repaired. */
+export function pickAndFix(lines: Line[], item: BItem, items: BItem[], byId: Map<string, BItem>): { lines: Line[]; fixed: Fix[] } {
+  const base = lines.filter((l) => {
+    const s = byId.get(l.id)?.slot;
+    return s !== item.slot && s !== "desktop";
+  });
+  return repairBuild(addPart(base, item, byId), items, byId, item.id);
+}
+
+/** True when nothing in the build is a Conflict or a Double-check. */
+export function isAirtight(lines: Line[], byId: Map<string, BItem>): boolean {
+  return !checkBuild(lines, byId).some(isBad);
+}
+
+export type Goal = "gaming" | "school" | "creator" | "budget";
+export const GOALS: { id: Goal; emoji: string; title: string; say: string }[] = [
+  { id: "gaming", emoji: "🎮", title: "Gaming", say: "Smooth, good-looking games" },
+  { id: "school", emoji: "📚", title: "School & Work", say: "Quiet homework and office PC" },
+  { id: "creator", emoji: "🎬", title: "Creator", say: "Video, photos, big projects" },
+  { id: "budget", emoji: "💸", title: "Budget", say: "Cheapest complete PC" },
+];
+
+/** A one-tap starter computer for a goal, chosen from the AI builds (each already passes every check). */
+export function starterFor(goal: Goal, builds: AiBuild[]): AiBuild | null {
+  const cheapest = (list: AiBuild[]) => list.slice().sort((a, b) => a.total - b.total || a.id.localeCompare(b.id))[0] ?? null;
+  const checked = (list: AiBuild[]) => (list.some((b) => b.fullyChecked) ? list.filter((b) => b.fullyChecked) : list);
+  const standard = builds.filter((b) => b.variant === "standard");
+  if (goal === "budget") return cheapest(checked(standard));
+  if (goal === "school") {
+    const quiet = builds.filter((b) => b.variant === "quiet");
+    return cheapest(checked(quiet.length ? quiet : standard));
+  }
+  if (goal === "creator") {
+    const creator = builds.filter((b) => b.variant === "creator");
+    return cheapest(checked(creator.length ? creator : standard.filter((b) => b.score >= 60)));
+  }
+  const gold = standard.filter((b) => b.score >= 75);
+  return cheapest(checked(gold)) ?? standard.slice().sort((a, b) => b.score - a.score || a.total - b.total)[0] ?? null;
+}
+

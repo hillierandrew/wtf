@@ -4,7 +4,7 @@ import QRCode from "qrcode";
 
 /** A "QR code" button that sits next to a copy-list button. It shows a QR code of the very same text the copy button
  *  copies: the item codes, separated by commas. It does not change the list or leave the page. */
-export function QrButton({ text, className }: { text: string; className?: string }) {
+export function QrButton({ text, className, label = "QR code" }: { text: string; className?: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const [url, setUrl] = useState("");
   const [failed, setFailed] = useState(false);
@@ -47,7 +47,7 @@ export function QrButton({ text, className }: { text: string; className?: string
         }}
         className={className ?? "mt-2 h-10 w-full rounded-full border border-[#8a8a8a] bg-white text-sm font-medium text-[#111]"}
       >
-        QR code
+        {label}
       </button>
       {open && typeof document !== "undefined"
         ? createPortal(

@@ -237,8 +237,8 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
             {total.count} {total.count === 1 ? "part" : "parts"} · {money(total.total)}
           </p>
         </div>
-        <h1 className="font-display mt-2 text-4xl font-medium leading-none">PC builder</h1>
-        <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with shelf prices and item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part.</p>
+        <h1 className={"font-display font-medium leading-none " + (tab === "easy" ? "mt-1 text-3xl" : "mt-2 text-4xl")}>PC builder</h1>
+        {tab === "easy" ? null : <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with shelf prices and item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part.</p>}
         <div className="mt-3 flex gap-1 overflow-x-auto" role="tablist">
           {(["easy", "ai", "build", "products"] as const).map((id) => (
             <button
@@ -257,7 +257,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
       </header>
 
       {tab === "easy" ? (
-        <div className="min-h-0 flex-1 overflow-y-auto" data-testid="easy-scroll">
+        <div className="flex min-h-0 flex-1 flex-col">
           <EasyFlow lines={lines} setLines={setLines} tools={{ copy, share }} onAi={() => setTab("ai")} onAdvanced={() => setTab("build")} />
         </div>
       ) : tab === "ai" ? (
@@ -533,7 +533,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
       ) : null}
 
       {note ? (
-        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(5rem+var(--sa-b))] z-50 flex justify-center pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] lg:bottom-6" role="status">
+        <div className={"pointer-events-none fixed inset-x-0 " + (tab === "easy" ? "bottom-[calc(10.5rem+var(--sa-b))]" : "bottom-[calc(5rem+var(--sa-b))] lg:bottom-6") + " z-50 flex justify-center pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))]"} role="status">
           <span className="rounded-full bg-fg px-4 py-2 text-sm text-bg shadow">{note}</span>
         </div>
       ) : null}

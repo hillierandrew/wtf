@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { checkBuild, type BItem, type Line, type SlotId } from "./pc-build.ts";
 import { coolerBrandClash } from "./pc-build.ts";
-import { coolerSuits, isTower, assemble, buildProblems, easyOk, gpuModel, cpuModel, makeAiBuilds, nextStep, progress, rankName, recommend, STEPS } from "./pc-easy.ts";
+import { coolerSuits, isTower, assemble, buildProblems, easyOk, gpuModel, cpuModel, makeAiBuilds, nextStep, progress, rankName, recommend, STEPS, GOALS, isAirtight, pickAndFix, recommendStep, repairBuild, starterFor, upstreamFor } from "./pc-easy.ts";
 
 const A = (value: string) => ({ value, source: "name" as const });
 function item(id: string, slot: SlotId, extra: Partial<BItem> = {}): BItem {
@@ -202,3 +202,47 @@ describe("names and ranks", () => {
     assert.equal(rankName(10), "Brown");
   });
 });
+
+
+describe("one-handed easy flow", () => {
+  const full = L("cpuA", "boardA", "coolA", "mem5", "gpu1", "ssd", "psu7", "caseB");
+  it("a full AMD build starts airtight", () => {
+    assert.equal(isAirtight(full, BY), true);
+  });
+  it("changing the Brain to Intel auto-swaps the board, memory and cooler so the build stays airtight", () => {
+    const out = pickAndFix(full, cpuI, SHELF, BY);
+    assert.equal(isAirtight(out.lines, BY), true);
+    const ids = out.lines.map((l) => l.id);
+    assert.ok(ids.includes("cpuI") && !ids.includes("cpuA"));
+    assert.ok(ids.includes("boardI"), "board swapped to the Intel one");
+    assert.ok(ids.includes("mem4") && !ids.includes("mem5"), "memory swapped to DDR4 for the new board");
+    assert.ok(!ids.includes("coolA"), "AM5-only cooler taken out or swapped");
+    assert.ok(out.fixed.some((f) => f.slot === "motherboard" && f.to?.id === "boardI"));
+    assert.ok(out.fixed.some((f) => f.slot === "memory"));
+    for (const keep of ["gpu1", "ssd", "psu7", "caseB"]) assert.ok(ids.includes(keep), keep + " kept");
+  });
+  it("re-picking an early step is matched to earlier steps only, so the other platform is offered", () => {
+    const rec = recommendStep("cpu", full, SHELF, BY);
+    assert.ok(rec.fits.some((i) => i.id === "cpuI"));
+    assert.deepEqual(upstreamFor("memory", full, BY).map((l) => l.id).sort(), ["boardA", "coolA", "cpuA"]);
+  });
+  it("repairs a broken build loaded from elsewhere", () => {
+    const out = repairBuild(L("cpuA", "boardI", "mem5"), SHELF, BY);
+    assert.equal(isAirtight(out.lines, BY), true);
+    assert.ok(out.lines.some((l) => l.id === "cpuA"), "the earliest part is kept");
+  });
+  it("a small power supply is swapped when a bigger card is picked", () => {
+    const out = pickAndFix(L("cpuA", "boardA", "mem5", "gpu2", "psu6"), gpu1, SHELF, BY);
+    assert.equal(isAirtight(out.lines, BY), true);
+    assert.ok(!out.lines.some((l) => l.id === "gpu2"));
+  });
+  it("one-tap starter builds pick from the AI builds for each goal", () => {
+    const builds = makeAiBuilds(SHELF, BY, score);
+    for (const g of GOALS) {
+      const b = starterFor(g.id, builds);
+      if (b) assert.equal(buildProblems(b.lines, BY).length, 0, g.id);
+    }
+    assert.ok(starterFor("budget", builds));
+  });
+});
+

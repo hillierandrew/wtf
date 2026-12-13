@@ -1,58 +1,88 @@
 import { QrButton } from "@/components/qr-button";
 import { OntarioStock, PriceInfo } from "@/components/price-info";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
-import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
+import { Badge, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
 import { orderCodesText, checkBuild, coveredBy, money, shortName, SLOT_BY_ID, SLOTS, summaryHeadline, totals, type Line, type SlotId } from "@/lib/pc-build";
-import { BUDGETS, nextStep, PLAY_GAMES, POWER_WORDS, progress, rankName, recommend, STEP_WORDS, STEPS, type AiBuild, type Pick } from "@/lib/pc-easy";
+import { BUDGETS, easyOk, GOALS, isAirtight, nextStep, pickAndFix, PLAY_GAMES, POWER_WORDS, progress, rankName, recommendStep, repairBuild, STEP_KID, starterFor, STEPS, type AiBuild, type Fix, type Goal, type Pick, type Rec } from "@/lib/pc-easy";
 import { AI_BUILDS, SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
 
 type Setter = (next: Line[]) => void;
 type Tools = { copy: (text: string, done: string) => void; share: () => void };
 
 const BIG = "min-h-14 w-full rounded-2xl px-5 text-lg font-semibold";
-const PRIMARY = BIG + " bg-accent text-accent-fg";
 const SECOND = BIG + " border-2 border-line bg-elevated";
-
-const PICK_STYLE: Record<Pick["label"], { icon: string; tone: string }> = {
-  "Best match": { icon: "⭐", tone: "border-accent ring-2 ring-accent/40" },
-  "Cheapest that fits": { icon: "💰", tone: "border-line" },
-  "Most power": { icon: "⚡", tone: "border-line" },
-  "Most space": { icon: "📦", tone: "border-line" },
-};
 
 function confirmReplace(lines: Line[]): boolean {
   return !lines.length || window.confirm("Replace the parts you already picked with this build?");
 }
 
-function Progress({ lines, current, onJump }: { lines: Line[]; current: SlotId | "done" | null; onJump: (slot: SlotId) => void }) {
+const BADGE: Record<Pick["label"], { icon: string; text: string }> = {
+  "Best match": { icon: "⭐", text: "Best Pick" },
+  "Cheapest that fits": { icon: "💰", text: "Budget" },
+  "Most power": { icon: "🚀", text: "Most Power" },
+  "Most space": { icon: "📦", text: "Most Space" },
+};
+
+/** Chunky thumb buttons for the one-handed dock. */
+const THUMB = "flex min-h-[56px] items-center justify-center gap-2 rounded-2xl px-3 text-lg font-extrabold leading-tight shadow-[0_4px_0_rgba(0,0,0,0.35)] active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,0.35)] disabled:opacity-40 transition-transform";
+const THUMB_YELLOW = THUMB + " bg-[#f8d000] text-[#01155a]";
+const THUMB_BLUE = THUMB + " bg-[#1b4ac5] text-white border-2 border-[#4f78e6]";
+const CODE_CHIP = "mt-1 inline-block rounded-lg bg-[#f8d000] px-2 py-0.5 font-mono text-sm font-bold text-[#01155a]";
+
+type View = SlotId | "start" | "done";
+const kid = (slot: SlotId) => STEP_KID[slot] ?? { emoji: "🔧", title: SLOT_BY_ID.get(slot)?.label ?? slot, say: "" };
+
+function Dock({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className="shrink-0 ml-[calc(var(--in-l)*-1)] mr-[calc(var(--in-r)*-1)] mb-[calc(var(--in-b)*-1)] border-t-4 border-[#f8d000] bg-[#01155a] pl-[calc(var(--in-l)+0.75rem)] pr-[calc(var(--in-r)+0.75rem)] pt-3 pb-[max(0.75rem,var(--in-b))]"
+      data-testid="thumb-dock"
+    >
+      <div className="mx-auto max-w-2xl space-y-2">{children}</div>
+    </div>
+  );
+}
+
+function Status({ lines, current, onJump, onFix }: { lines: Line[]; current: View; onJump: (slot: SlotId) => void; onFix: () => void }) {
   const p = progress(lines, SHELF_BY_ID);
   const covered = coveredBy(lines, SHELF_BY_ID);
+  const ok = isAirtight(lines, SHELF_BY_ID);
   return (
-    <div className="rounded-2xl border border-line bg-elevated p-3" data-testid="progress">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-lg font-semibold" data-testid="progress-text">
-          {p.done} of {p.total} parts picked
+    <div className="sticky top-0 z-10 -mx-4 border-b-2 border-line bg-bg/95 px-4 pb-2 pt-2 backdrop-blur" data-testid="progress">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-base font-extrabold" data-testid="progress-text">
+          {p.done} of {p.total} parts
         </p>
-        <p className="text-sm text-muted">{money(totals(lines, SHELF_BY_ID).total)}</p>
+        {!lines.length ? null : ok ? (
+          <span className="rounded-full bg-[#2f6b4f] px-3 py-1 text-xs font-bold text-white" data-testid="fit-badge">
+            ✓ All parts fit together
+          </span>
+        ) : (
+          <button type="button" onClick={onFix} className="min-h-9 rounded-full bg-[#9b3a32] px-3 text-xs font-bold text-white" data-testid="fit-fix">
+            ⚠ Tap to fix it for me
+          </button>
+        )}
+        <p className="text-lg font-extrabold tabular-nums" data-testid="running-total">
+          {money(totals(lines, SHELF_BY_ID).total)}
+        </p>
       </div>
-      <div className="mt-2 h-3 overflow-hidden rounded-full bg-subtle">
-        <div className="h-full rounded-full bg-accent transition-all" style={{ width: (p.done / p.total) * 100 + "%" }} />
-      </div>
-      <ol className="mt-3 flex gap-1 overflow-x-auto pb-1">
-        {STEPS.map((slot, i) => {
-          const done = lines.some((l) => SHELF_BY_ID.get(l.id)?.slot === slot) || covered.has(slot);
+      <ol className="mt-1 grid grid-cols-8 gap-1">
+        {STEPS.map((slot) => {
+          const done = lines.some((l) => SHELF_BY_ID.get(l.id)?.slot === slot) || covered.has(slot) || p.done === p.total;
           const here = current === slot;
           return (
-            <li key={slot} className="shrink-0">
+            <li key={slot}>
               <button
                 type="button"
                 onClick={() => onJump(slot)}
+                aria-label={kid(slot).title + (done ? ", picked" : "")}
                 aria-current={here ? "step" : undefined}
-                className={"h-10 rounded-full border px-3 text-sm " + (here ? "border-accent bg-accent font-semibold text-accent-fg" : done ? "border-ok/50 bg-ok/10" : "border-line")}
+                data-done={done ? "true" : undefined}
+                className="flex h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl"
               >
-                {done ? "✓ " : i + 1 + ". "}
-                {STEP_WORDS[slot].title.replace(/ \(.*\)/, "")}
+                <span className={"text-lg leading-none " + (done || here ? "" : "opacity-50 grayscale")}>{kid(slot).emoji}</span>
+                <span className={"h-2 w-full rounded-full " + (here ? "bg-[#1b4ac5]" : done ? "bg-[#f8d000]" : "bg-subtle")} />
               </button>
             </li>
           );
@@ -62,262 +92,507 @@ function Progress({ lines, current, onJump }: { lines: Line[]; current: SlotId |
   );
 }
 
-function PartRow({ item, qty }: { item: ShelfItem; qty: number }) {
+function FixNote({ fixed }: { fixed: Fix[] }) {
   return (
-    <li className="py-2" data-id={item.id} data-qty={qty} data-price={item.missingPrice ? "" : String(item.price)}>
-      <div className="flex justify-between gap-3">
-        <span className="text-xs text-muted">
-          {SLOT_BY_ID.get(item.slot)?.label}
-          {qty > 1 ? " × " + qty : ""}
-        </span>
-        <span className="shrink-0 tabular-nums">{item.missingPrice ? "No price" : money((Math.round(item.price * 100) * qty) / 100)}</span>
-      </div>
-      <p className="leading-snug">{item.name}</p>
-      <CodeLabel code={item.itemCode} className="block text-sm text-muted" />
-    </li>
+    <div className="rounded-3xl border-4 border-[#f8d000] bg-[#fff6c2] p-4 text-[#01155a]" data-testid="fix-note">
+      <p className="text-lg font-extrabold">🔧 We fixed it so everything still fits!</p>
+      <ul className="mt-1 space-y-1 text-base">
+        {fixed.map((f, i) => (
+          <li key={i}>
+            <span className="font-bold">{kid(f.slot).emoji} {kid(f.slot).title.replace(/ \(.*\)/, "")}:</span>{" "}
+            {f.to ? <>swapped to {shortName(f.to)}</> : <>taken out, pick a new one</>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Price({ item }: { item: ShelfItem }) {
+  return (
+    <span className="text-2xl font-extrabold tabular-nums">
+      <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>{" "}
+      <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="text-sm font-normal" />
+    </span>
   );
 }
 
 export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: Line[]; setLines: Setter; tools: Tools; onAi: () => void; onAdvanced: () => void }) {
-  const [view, setView] = useState<SlotId | "start" | "done">(() => (lines.length ? nextStep(lines, SHELF_BY_ID) ?? "done" : "start"));
-  const [showAll, setShowAll] = useState(false);
-  const [limit, setLimit] = useState(20);
+  const [view, setView] = useState<View>(() => (lines.length ? nextStep(lines, SHELF_BY_ID) ?? "done" : "start"));
+  const [sheet, setSheet] = useState<null | "find" | "tweak">(null);
+  const [fixed, setFixed] = useState<Fix[] | null>(null);
+  const [hello, setHello] = useState("");
+  const [armed, setArmed] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
   const step = view !== "start" && view !== "done" ? view : null;
-  const rec = useMemo(() => (step ? recommend(step, lines, SHELF, SHELF_BY_ID) : null), [step, lines]);
+  const rec = useMemo(() => (step ? recommendStep(step, lines, SHELF, SHELF_BY_ID) : null), [step, lines]);
   const covered = coveredBy(lines, SHELF_BY_ID);
   const p = progress(lines, SHELF_BY_ID);
+  const starters = useMemo(() => GOALS.map((g) => ({ goal: g, build: starterFor(g.id, AI_BUILDS) })).filter((s) => s.build), []);
 
-  function go(next: SlotId | "start" | "done") {
+  useEffect(() => {
+    if (!armed) return;
+    const t = window.setTimeout(() => setArmed(null), 3500);
+    return () => window.clearTimeout(t);
+  }, [armed]);
+
+  function go(next: View) {
     setView(next);
-    setShowAll(false);
-    setLimit(20);
-    if (typeof window !== "undefined") document.querySelector("[data-testid=easy-top]")?.scrollIntoView({ block: "start" });
+    setSheet(null);
+    setArmed(null);
+    setFixed(null);
+    setHello("");
+    scrollRef.current?.scrollTo({ top: 0 });
   }
   function pick(item: ShelfItem) {
-    const base = SLOT_BY_ID.get(item.slot)?.multi ? lines.filter((l) => SHELF_BY_ID.get(l.id)?.slot !== item.slot) : lines;
-    const next = [...base.filter((l) => SHELF_BY_ID.get(l.id)?.slot !== item.slot), { id: item.id, qty: 1 }];
-    setLines(next);
-    go(nextStep(next, SHELF_BY_ID) ?? "done");
+    const out = pickAndFix(lines, item, SHELF, SHELF_BY_ID);
+    setLines(out.lines);
+    go(nextStep(out.lines, SHELF_BY_ID) ?? "done");
+    if (out.fixed.length) setFixed(out.fixed);
   }
+  function fixAll() {
+    const out = repairBuild(lines, SHELF, SHELF_BY_ID);
+    setLines(out.lines);
+    go(nextStep(out.lines, SHELF_BY_ID) ?? "done");
+    setFixed(out.fixed);
+  }
+  function startGoal(goal: Goal) {
+    const s = starters.find((x) => x.goal.id === goal);
+    if (!s?.build) return;
+    if (lines.length && armed !== "goal-" + goal) {
+      setArmed("goal-" + goal);
+      return;
+    }
+    setLines(s.build.lines.map((l) => ({ ...l })));
+    go("done");
+    setHello(s.goal.emoji + " Here's your " + s.goal.title + " PC! Every part already fits together.");
+  }
+
+  const status = <Status lines={lines} current={view} onJump={go} onFix={fixAll} />;
+  const codes = orderCodesText(lines, SHELF_BY_ID);
+  let body: React.ReactNode;
+  let dock: React.ReactNode;
 
   if (view === "start") {
-    return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6" data-testid="easy-start">
-        <span data-testid="easy-top" />
-        <h2 className="font-display text-4xl font-medium leading-tight">Let's build a computer!</h2>
-        <p className="text-lg text-muted">Two easy ways. You can't pick parts that don't fit: they're hidden for you.</p>
-        <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={PRIMARY + " min-h-20 text-xl"} data-testid="start-steps">
-          🧩 {p.done ? "Keep going (" + p.done + " of " + p.total + " picked)" : "Build it step by step"}
-        </button>
-        <button type="button" onClick={onAi} className={SECOND + " min-h-20 text-xl"} data-testid="start-ai">
-          ⭐ Pick a ready-made AI build ({AI_BUILDS.length})
-        </button>
-        <button type="button" onClick={onAdvanced} className="w-full text-center text-sm text-muted underline">
-          I know what I'm doing: open the advanced builder
-        </button>
+    body = (
+      <div className="space-y-4 pt-2" data-testid="easy-start">
+        <div className="rounded-3xl bg-[#01155a] p-5 text-white">
+          <p className="text-5xl">🖥️</p>
+          <h2 className="font-display mt-2 text-4xl font-bold leading-tight text-[#f8d000]">Let's build a computer!</h2>
+          <p className="mt-2 text-lg">Tap one. Everything we show you fits together, so you can't get it wrong.</p>
+        </div>
+        <h3 className="text-xl font-extrabold">What's it for? One tap and it's done:</h3>
+        <div className="grid grid-cols-2 gap-3" data-testid="goals">
+          {starters.map(({ goal, build }) => (
+            <button
+              key={goal.id}
+              type="button"
+              onClick={() => startGoal(goal.id)}
+              data-testid="goal"
+              data-goal={goal.id}
+              className={"flex min-h-[132px] flex-col items-start justify-between rounded-3xl border-4 p-3 text-left shadow-[0_5px_0_#01155a] active:translate-y-[3px] active:shadow-[0_2px_0_#01155a] " + (armed === "goal-" + goal.id ? "border-[#9b3a32] bg-[#fff6c2]" : "border-[#01155a] bg-elevated")}
+            >
+              <span className="text-4xl leading-none">{goal.emoji}</span>
+              <span className="text-lg font-extrabold leading-tight">{goal.title}</span>
+              <span className="text-xs leading-snug text-muted">{armed === "goal-" + goal.id ? "Tap again to replace your parts" : goal.say}</span>
+              <span className="rounded-full bg-[#f8d000] px-2 py-0.5 text-sm font-extrabold tabular-nums text-[#01155a]">{money(build!.total)}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-center text-base font-bold text-muted">or pick each part yourself with the big yellow button below 👇</p>
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-2 text-sm">
+          <button type="button" onClick={onAi} className="min-h-11 underline" data-testid="start-ai">
+            See all {AI_BUILDS.length} ready-made builds
+          </button>
+          <button type="button" onClick={onAdvanced} className="min-h-11 text-muted underline">
+            Advanced builder
+          </button>
+        </div>
       </div>
     );
-  }
-
-  if (view === "done") {
+    dock = (
+      <>
+        <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={THUMB_YELLOW + " w-full min-h-[60px] text-xl"} data-testid="start-steps">
+          🧩 {p.done ? "Keep going (" + p.done + " of " + p.total + ")" : "Build it step by step"} →
+        </button>
+        {lines.length ? (
+          <button type="button" onClick={() => go("done")} className={THUMB_BLUE + " w-full"} data-testid="dock-review">
+            🏁 See my PC
+          </button>
+        ) : null}
+      </>
+    );
+  } else if (view === "done") {
     const t = totals(lines, SHELF_BY_ID);
-    const checks = checkBuild(lines, SHELF_BY_ID);
-    const head = summaryHeadline(checks);
     const missing = nextStep(lines, SHELF_BY_ID);
-    return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6" data-testid="easy-done">
-        <span data-testid="easy-top" />
-        <Progress lines={lines} current="done" onJump={go} />
+    const ok = isAirtight(lines, SHELF_BY_ID);
+    const checks = checkBuild(lines, SHELF_BY_ID);
+    body = (
+      <div className="space-y-4 pt-3" data-testid="easy-done">
+        {hello ? <p className="rounded-3xl border-4 border-[#2f6b4f] bg-[#e4f4ec] p-4 text-lg font-bold text-[#123d2a]" data-testid="starter-note">{hello}</p> : null}
+        {fixed?.length ? <FixNote fixed={fixed} /> : null}
         {missing ? (
-          <div className="rounded-2xl border-2 border-[#f8d000] bg-[#f8d000]/15 p-4">
-            <p className="text-lg font-semibold">Almost! You still need a {STEP_WORDS[missing].title.toLowerCase()}.</p>
-            <button type="button" onClick={() => go(missing)} className={PRIMARY + " mt-3"}>
-              Pick it now
-            </button>
+          <div className="rounded-3xl border-4 border-[#f8d000] bg-[#fff6c2] p-4 text-[#01155a]" data-testid="done-missing">
+            <p className="text-2xl font-extrabold">Almost there!</p>
+            <p className="text-lg">You still need {kid(missing).emoji} {kid(missing).title}. Tap the yellow button below.</p>
           </div>
         ) : (
-          <h2 className="font-display text-4xl font-medium leading-tight">🎉 Your computer is ready!</h2>
+          <div className="rounded-3xl bg-[#01155a] p-5 text-center text-white">
+            <p className="text-5xl">🎉</p>
+            <h2 className="font-display mt-1 text-4xl font-bold leading-tight text-[#f8d000]" data-testid="done-title">Your PC is Ready!</h2>
+            {ok ? <p className="mt-2 inline-block rounded-full bg-[#2f6b4f] px-4 py-1 text-base font-bold" data-testid="done-fit">✓ All parts fit together</p> : null}
+          </div>
         )}
-        <div className="rounded-3xl border border-line bg-elevated p-4">
-          <p className="text-sm text-muted">Total</p>
-          <p className="text-5xl font-semibold tabular-nums" data-testid="done-total" data-cents={t.cents}>
+        <div className="rounded-3xl border-2 border-line bg-elevated p-4">
+          <p className="text-sm font-bold text-muted">Total</p>
+          <p className="text-5xl font-extrabold tabular-nums" data-testid="done-total" data-cents={t.cents}>
             {money(t.total)}
           </p>
-          <p className="text-xs text-muted">Shelf prices added up. Taxes and shipping not included.{t.fromPrices ? " Includes a starting (from) price." : ""}</p>
-          <ul className="mt-3 divide-y divide-line text-sm" data-testid="done-lines">
+          <p className="text-xs text-muted">Shelf prices added up. Taxes not included.{t.fromPrices ? " Includes a starting (from) price." : ""}</p>
+          <ul className="mt-3 divide-y-2 divide-line" data-testid="done-lines">
             {SLOTS.flatMap((slot) =>
               lines
                 .filter((l) => SHELF_BY_ID.get(l.id)?.slot === slot.id)
-                .map((l) => <PartRow key={l.id} item={SHELF_BY_ID.get(l.id)!} qty={l.qty} />),
+                .map((l) => {
+                  const item = SHELF_BY_ID.get(l.id)!;
+                  const inSteps = STEPS.includes(item.slot);
+                  return (
+                    <li key={l.id} className="py-3" data-id={item.id} data-qty={l.qty} data-price={item.missingPrice ? "" : String(item.price)}>
+                      <p className="text-sm font-extrabold text-[#1b4ac5]">
+                        {kid(item.slot).emoji} {kid(item.slot).title}
+                        {l.qty > 1 ? " × " + l.qty : ""}
+                      </p>
+                      <p className="text-base font-semibold leading-snug">{item.name}</p>
+                      <CodeLabel code={item.itemCode} className={CODE_CHIP} />
+                      <div className="mt-1 flex items-center justify-between gap-2">
+                        <Price item={item} />
+                        {inSteps ? (
+                          <button type="button" onClick={() => go(item.slot)} className="min-h-11 shrink-0 rounded-xl border-2 border-[#1b4ac5] px-4 text-base font-bold" data-testid="done-change" data-slot={item.slot}>
+                            Change
+                          </button>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                }),
             )}
           </ul>
-          <p className="mt-3 text-sm" data-testid="done-headline">
-            <Badge status={head.status}>{head.status === "ok" || head.status === "unknown" ? "No conflicts found" : STATUS_LABEL[head.status]}</Badge> <span className="ml-1">{head.text}</span>
-          </p>
-          <ul className="mt-2 space-y-1 text-sm">
-            {checks.map((c) => (
-              <li key={c.key}>
-                <Badge status={c.status} /> <span className="ml-1">{c.title}</span>
-              </li>
-            ))}
-          </ul>
+          {lines.every((l) => SHELF_BY_ID.get(l.id)?.slot !== "cooler") && covered.has("cooler") ? <p className="text-sm text-muted">❄️ Cooling: {covered.get("cooler")?.coolerIncluded ? "comes with the Brain" : "covered by the parts above"}</p> : null}
+          <details className="mt-3 text-sm">
+            <summary className="min-h-11 cursor-pointer py-2 font-bold" data-testid="done-headline">
+              <Badge status={summaryHeadline(checks).status}>{ok ? "No conflicts found" : STATUS_LABEL[summaryHeadline(checks).status]}</Badge> See every fit check
+            </summary>
+            <ul className="space-y-1">
+              {checks.map((c) => (
+                <li key={c.key}>
+                  <Badge status={c.status} /> <span className="ml-1">{c.title}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
-        <p className="text-base">To order, copy this list and give it to the store. The item codes tell them exactly which parts you mean.</p>
-        <button type="button" onClick={() => tools.copy(orderCodesText(lines, SHELF_BY_ID), "Order list copied")} className={PRIMARY} data-testid="copy-order">
-          📋 Copy my order list
-        </button>
-        <QrButton text={orderCodesText(lines, SHELF_BY_ID)} className="min-h-12 w-full rounded-2xl border-2 border-line bg-elevated text-base font-semibold" />
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={tools.share} className={SECOND}>
-            Share
+        <p className="text-base">To order, show the store the QR code or paste the item codes. They tell the store exactly which parts you mean.</p>
+        <div className="flex flex-wrap justify-center gap-x-4 text-sm">
+          <button type="button" onClick={tools.share} className="min-h-11 underline">Share the full list</button>
+          <button type="button" onClick={onAdvanced} className="min-h-11 text-muted underline">Advanced builder</button>
+        </div>
+      </div>
+    );
+    dock = (
+      <>
+        {missing ? (
+          <button type="button" onClick={() => go(missing)} className={THUMB_YELLOW + " w-full min-h-[60px] text-xl"} data-testid="dock-next">
+            {kid(missing).emoji} Pick {kid(missing).title.replace(/ \(.*\)/, "").toLowerCase()} →
           </button>
-          <button type="button" onClick={() => go(STEPS[0])} className={SECOND}>
-            Change a part
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            <QrButton text={codes} label="📱 Show QR Code" className={THUMB_YELLOW + " w-full"} />
+            <button type="button" onClick={() => tools.copy(codes, "Item codes copied")} className={THUMB_YELLOW + " w-full"} data-testid="copy-order">
+              📋 Copy Item Codes
+            </button>
+          </div>
+        )}
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => setSheet("tweak")} className={THUMB_BLUE} data-testid="dock-tweak">
+            🔧 Tweak a Part
           </button>
           <button
             type="button"
             onClick={() => {
-              if (window.confirm("Start over with an empty computer?")) {
-                setLines([]);
-                go("start");
-              }
+              if (armed !== "reset") return setArmed("reset");
+              setLines([]);
+              go("start");
             }}
-            className={SECOND}
+            className={THUMB_BLUE + (armed === "reset" ? " !bg-[#9b3a32] !border-[#9b3a32]" : "")}
+            data-testid="dock-reset"
           >
-            Start over
-          </button>
-          <button type="button" onClick={onAdvanced} className={SECOND}>
-            Advanced
+            {armed === "reset" ? "Tap again to clear" : "↺ Start Over"}
           </button>
         </div>
+      </>
+    );
+  } else {
+    const slot = view;
+    const words = kid(slot);
+    const index = STEPS.indexOf(slot);
+    const current = lines.map((l) => SHELF_BY_ID.get(l.id) as ShelfItem | undefined).find((i) => i?.slot === slot);
+    const by = covered.get(slot);
+    const best = rec?.picks[0]?.item as ShelfItem | undefined;
+    const fits = (rec?.fits ?? []) as ShelfItem[];
+    body = (
+      <div className="space-y-4 pt-3" data-testid="easy-step" data-step={slot}>
+        <div className="flex items-center gap-3">
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-3xl bg-[#01155a] text-4xl">{words.emoji}</span>
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold uppercase tracking-wide text-[#1b4ac5]">
+              Step {index + 1} of {STEPS.length}
+            </p>
+            <h2 className="font-display text-3xl font-bold leading-tight" data-testid="step-title">
+              {words.title}
+            </h2>
+          </div>
+        </div>
+        <p className="text-lg">{words.say}</p>
+        {fixed?.length ? <FixNote fixed={fixed} /> : null}
+        {by && !current ? (
+          <div className="rounded-3xl border-4 border-[#2f6b4f] bg-[#e4f4ec] p-4 text-[#123d2a]" data-testid="step-covered">
+            <p className="text-xl font-extrabold">✓ Already covered!</p>
+            <p className="text-base">{by.coolerIncluded && slot === "cooler" ? "Your Brain comes with its own cooler." : shortName(by) + " already includes this."} Nothing to pick here.</p>
+          </div>
+        ) : null}
+        {current ? (
+          <div className="rounded-3xl border-4 border-[#2f6b4f] bg-[#e4f4ec] p-4 text-[#123d2a]" data-testid="step-current">
+            <p className="text-sm font-bold">✓ You picked</p>
+            <p className="text-lg font-bold leading-snug">{current.name}</p>
+            <CodeLabel code={current.itemCode} className={CODE_CHIP} />
+            <p className="mt-1 text-sm">Happy with it? Tap “Keep it” below. Or pick a different one.</p>
+          </div>
+        ) : null}
+        {rec && rec.picks.length ? (
+          <div className="space-y-3" data-testid="recs">
+            {rec.picks.map((pk) => {
+              const item = pk.item as ShelfItem;
+              const b = BADGE[pk.label];
+              const top = pk.label === "Best match";
+              const isCur = current?.id === item.id;
+              return (
+                <article key={item.id} className={"rounded-3xl border-4 bg-elevated p-4 " + (top ? "border-[#f8d000] shadow-[0_5px_0_#c9a800]" : "border-line")} data-testid="rec" data-label={pk.label} data-item={item.id}>
+                  <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#f8d000] text-[#01155a]" : "bg-[#01155a] text-white")} data-testid="rec-badge">
+                    {b.icon} {b.text}
+                  </span>
+                  <p className="mt-2 text-lg font-bold leading-snug">{item.name}</p>
+                  <CodeLabel code={item.itemCode} className={CODE_CHIP} />
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <Price item={item} />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => pick(item)}
+                    disabled={isCur}
+                    className={(top ? THUMB_YELLOW : THUMB_BLUE) + " mt-3 w-full"}
+                    data-testid="rec-pick"
+                  >
+                    {isCur ? "Picked ✓" : "Pick this " + b.icon}
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+        ) : !by ? (
+          <div className="rounded-3xl border-4 border-[#f8d000] bg-[#fff6c2] p-4 text-[#01155a]" data-testid="step-empty">
+            <p className="text-lg font-bold">Nothing on the shelf fits your earlier parts for this step.</p>
+            <p>Tap ← to go back and pick a different {index > 0 ? kid(STEPS[index - 1]).title.replace(/ \(.*\)/, "").toLowerCase() : "part"}.</p>
+          </div>
+        ) : null}
+        {rec && rec.hidden ? <p className="text-sm text-muted" data-testid="hidden-note">🙈 {rec.hidden} parts that wouldn't fit are hidden for you.</p> : null}
       </div>
+    );
+    const primary = current ? (
+      <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="keep">
+        ✓ Keep it · Next →
+      </button>
+    ) : by ? (
+      <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="next">
+        Next step →
+      </button>
+    ) : best ? (
+      <button type="button" onClick={() => pick(best)} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="best" data-item={best.id}>
+        ⭐ Pick the Best one →
+      </button>
+    ) : (
+      <button type="button" onClick={() => go(index > 0 ? STEPS[index - 1] : "start")} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="back">
+        ← Change an earlier part
+      </button>
+    );
+    dock = (
+      <>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => go(index > 0 ? STEPS[index - 1] : "start")} className={THUMB_BLUE + " w-[72px] shrink-0 min-h-[60px] text-2xl"} aria-label="Back" data-testid="dock-back">
+            ←
+          </button>
+          {primary}
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => setSheet("find")} className={THUMB_BLUE} data-testid="dock-find" disabled={!fits.length && !by}>
+            🔍 Search · {fits.length} fit
+          </button>
+          <button type="button" onClick={() => go(lines.length ? "done" : "start")} className={THUMB_BLUE} data-testid="dock-review">
+            🏁 My PC
+          </button>
+        </div>
+      </>
     );
   }
 
-  const slot = view;
-  const words = STEP_WORDS[slot];
-  const index = STEPS.indexOf(slot);
-  const current = lines.map((l) => SHELF_BY_ID.get(l.id)).find((i) => i?.slot === slot);
-  const by = covered.get(slot);
-  const fits = (rec?.fits ?? []) as ShelfItem[];
   return (
-    <div className="mx-auto max-w-2xl space-y-4 px-4 py-6" data-testid="easy-step" data-step={slot}>
-      <span data-testid="easy-top" />
-      <Progress lines={lines} current={slot} onJump={go} />
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-          Step {index + 1} of {STEPS.length}
-        </p>
-        <h2 className="font-display text-4xl font-medium leading-tight" data-testid="step-title">
-          {words.title}
-        </h2>
-        <p className="mt-1 text-lg text-muted">{words.say}</p>
+    <div className="flex min-h-0 flex-1 flex-col" data-testid="easy-flow" data-view={view}>
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden" data-testid="easy-scroll">
+        <div className="mx-auto max-w-2xl px-4 pb-6">
+          <span data-testid="easy-top" />
+          {status}
+          {body}
+        </div>
       </div>
-
-      {by && !current ? (
-        <div className="rounded-2xl border-2 border-ok/50 bg-ok/10 p-4">
-          <p className="text-lg font-semibold">✓ Already covered!</p>
-          <p className="text-base">{by.coolerIncluded && slot === "cooler" ? "Your processor's name says it comes with a cooler." : shortName(by) + " already includes this."} Nothing to pick here.</p>
-          <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={PRIMARY + " mt-3"}>
-            Next step
-          </button>
-        </div>
-      ) : null}
-
-      {current ? (
-        <div className="rounded-2xl border-2 border-ok/50 bg-ok/10 p-4" data-testid="step-current">
-          <p className="text-sm text-muted">You picked</p>
-          <p className="text-lg font-semibold leading-snug">{current.name}</p>
-          <CodeLabel code={current.itemCode} className="block text-sm text-muted" />
-          <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={PRIMARY + " mt-3"}>
-            Keep it, next step
-          </button>
-          <p className="mt-2 text-sm text-muted">Or pick a different one below.</p>
-        </div>
-      ) : null}
-
-      {rec && rec.picks.length ? (
-        <div className="space-y-3" data-testid="recs">
-          <h3 className="text-xl font-semibold">{current ? "Other good choices" : "Our picks for you"}</h3>
-          {rec.picks.map((pick) => {
-            const item = pick.item as ShelfItem;
-            const style = PICK_STYLE[pick.label];
-            return (
-              <article key={item.id} className={"rounded-3xl border-2 bg-elevated p-4 " + style.tone} data-testid="rec" data-label={pick.label} data-item={item.id}>
-                <p className="text-base font-semibold">
-                  {style.icon} {pick.label}
-                  {pick.label === "Best match" ? <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs text-accent-fg">Recommended</span> : null}
-                </p>
-                <p className="mt-1 text-lg font-medium leading-snug">{item.name}</p>
-                <CodeLabel code={item.itemCode} className="mt-1 block text-sm text-muted" />
-                <p className="mt-2 text-sm">{pick.why}</p>
-                <div className="mt-2 flex flex-wrap gap-1">
-                  {chips(item).map((c) => (
-                    <span key={c} className="rounded-full bg-subtle px-2 py-0.5 text-xs">
-                      {c}
+      <Dock>{dock}</Dock>
+      {sheet === "find" && step && rec ? <FindSheet slot={step} rec={rec} currentId={lines.find((l) => SHELF_BY_ID.get(l.id)?.slot === step)?.id ?? null} onPick={pick} onJump={go} onClose={() => setSheet(null)} /> : null}
+      {sheet === "tweak" ? (
+        <BottomSheet title="🔧 Which part do you want to change?" onClose={() => setSheet(null)} testid="tweak-sheet">
+          <ul className="space-y-2">
+            {STEPS.map((slot) => {
+              const cur = lines.map((l) => SHELF_BY_ID.get(l.id)).find((i) => i?.slot === slot);
+              return (
+                <li key={slot}>
+                  <button type="button" onClick={() => go(slot)} className="flex min-h-[60px] w-full items-center gap-3 rounded-2xl border-2 border-line bg-elevated px-3 text-left" data-testid="tweak-slot" data-slot={slot}>
+                    <span className="text-3xl">{kid(slot).emoji}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-extrabold">{kid(slot).title}</span>
+                      <span className="block truncate text-sm text-muted">{cur ? shortName(cur) : covered.has(slot) ? "Covered" : "Not picked yet"}</span>
                     </span>
-                  ))}
-                </div>
-                <div className="mt-3 flex items-center justify-between gap-3">
-                  <span className="text-2xl font-semibold tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo> <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="font-normal" /></span>
-                  <button type="button" onClick={() => pick_(item)} className="min-h-12 rounded-2xl bg-accent px-6 text-lg font-semibold text-accent-fg" data-testid="rec-pick" disabled={current?.id === item.id}>
-                    {current?.id === item.id ? "Picked ✓" : "Pick this"}
+                    <span className="text-xl">›</span>
                   </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      ) : !by ? (
-        <p className="rounded-2xl border border-line bg-elevated p-4 text-base">Nothing on the shelf fits what you picked for this step. Go back and change an earlier part.</p>
+                </li>
+              );
+            })}
+          </ul>
+        </BottomSheet>
       ) : null}
+    </div>
+  );
+}
 
-      {rec && fits.length > rec.picks.length ? (
-        <div>
-          <button type="button" onClick={() => setShowAll((v) => !v)} className={SECOND} data-testid="show-all">
-            {showAll ? "Hide the full list" : "See all " + fits.length + " that fit"}
+function BottomSheet({ title, onClose, children, footer, testid }: { title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode; testid: string }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-40 flex flex-col justify-end bg-black/50 pt-[max(1rem,var(--sa-t))]" role="dialog" aria-modal="true" aria-label={title} data-testid={testid} onClick={onClose}>
+      <div className="mx-auto flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border-t-4 border-[#f8d000] bg-bg pl-[var(--sa-l)] pr-[var(--sa-r)]" onClick={(e) => e.stopPropagation()}>
+        <div className="flex shrink-0 items-center justify-between gap-2 px-4 pb-2 pt-4">
+          <h2 className="text-xl font-extrabold">{title}</h2>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-3">{children}</div>
+        <div className="shrink-0 space-y-2 border-t-2 border-line bg-[#01155a] px-3 pt-3 pb-[max(0.75rem,var(--sa-b))]">
+          {footer}
+          <button type="button" onClick={onClose} className={THUMB_BLUE + " w-full"} data-testid="sheet-close">
+            ✕ Close
           </button>
-          {showAll ? (
-            <ul className="mt-3 space-y-2" data-testid="all-fits">
-              {fits.slice(0, limit).map((item) => (
-                <li key={item.id} className="flex items-center gap-3 rounded-2xl border border-line bg-elevated p-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="leading-snug">{item.name}</p>
-                    <CodeLabel code={item.itemCode} className="block text-xs text-muted" />
-                    <p className="text-sm font-semibold tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo></p>
-                  </div>
-                  <button type="button" onClick={() => pick_(item)} className="min-h-11 shrink-0 rounded-xl border-2 border-accent px-4 font-semibold">
-                    Pick
-                  </button>
-                </li>
-              ))}
-              {limit < fits.length ? (
-                <li>
-                  <button type="button" onClick={() => setLimit((v) => v + 20)} className={SECOND}>
-                    Show more ({fits.length - limit} left)
-                  </button>
-                </li>
-              ) : null}
-            </ul>
-          ) : null}
         </div>
-      ) : null}
-      {rec && rec.hidden ? <p className="text-sm text-muted" data-testid="hidden-note">{rec.hidden} don't fit what you already picked, so they're hidden. Open box and combo listings are only in the advanced builder.</p> : null}
-
-      <div className="grid grid-cols-2 gap-2 pt-2">
-        <button type="button" onClick={() => go(index > 0 ? STEPS[index - 1] : "start")} className={SECOND}>
-          ← Back
-        </button>
-        <button type="button" onClick={() => go(index < STEPS.length - 1 ? STEPS[index + 1] : "done")} className={SECOND}>
-          Skip →
-        </button>
       </div>
     </div>
   );
+}
 
-  function pick_(item: ShelfItem) {
-    pick(item);
-  }
+function FindSheet({ slot, rec, currentId, onPick, onJump, onClose }: { slot: SlotId; rec: Rec; currentId: string | null; onPick: (item: ShelfItem) => void; onJump: (slot: SlotId) => void; onClose: () => void }) {
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(30);
+  const fitIds = useMemo(() => new Set(rec.fits.map((i) => i.id)), [rec]);
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const all = useMemo(() => SHELF.filter((i) => i.slot === slot), [slot]);
+  const results = useMemo(() => {
+    if (!words.length) return (rec.fits as ShelfItem[]).slice().sort((a, b) => a.price - b.price || a.name.localeCompare(b.name));
+    return all.filter((i) => words.every((w) => i.blob.includes(w))).sort((a, b) => Number(fitIds.has(b.id)) - Number(fitIds.has(a.id)) || a.price - b.price);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, rec, all, fitIds]);
+  const elsewhere = useMemo(() => {
+    if (!words.length || results.length) return null;
+    return SHELF.find((i) => i.slot !== slot && words.every((w) => i.blob.includes(w))) ?? null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, results.length, slot]);
+  const why = (item: ShelfItem) => rec.fit.get(item.id)?.problem?.title ?? (easyOk(item) ? "Doesn't fit your earlier parts" : "Not offered here (open box, combo or missing details)");
+  return (
+    <BottomSheet
+      title={"🔍 Find " + kid(slot).title}
+      onClose={onClose}
+      testid="find-sheet"
+      footer={
+        <input
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setLimit(30);
+          }}
+          placeholder="Type a name or item code"
+          className="h-14 w-full rounded-2xl border-4 border-[#f8d000] bg-white px-4 text-lg text-[#01155a] outline-none"
+          data-testid="find-search"
+          aria-label="Search by name or item code"
+          enterKeyHint="search"
+        />
+      }
+    >
+      <p className="text-sm font-bold text-muted" data-testid="find-count">
+        {words.length ? results.filter((i) => fitIds.has(i.id)).length + " that fit · " + results.length + " match" : rec.fits.length + " that fit your PC, cheapest first"}
+      </p>
+      {elsewhere ? (
+        <div className="mt-2 rounded-2xl border-2 border-line bg-elevated p-3" data-testid="find-elsewhere">
+          <p className="text-base">
+            That's {SLOT_BY_ID.get(elsewhere.slot)?.label.toLowerCase().startsWith("a") ? "an" : "a"} <b>{SLOT_BY_ID.get(elsewhere.slot)?.label}</b>: {shortName(elsewhere)}
+          </p>
+          {STEPS.includes(elsewhere.slot) ? (
+            <button type="button" onClick={() => onJump(elsewhere.slot)} className={THUMB_BLUE + " mt-2 w-full"}>
+              Go to {kid(elsewhere.slot).emoji} {kid(elsewhere.slot).title}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {words.length && !results.length && !elsewhere ? <p className="mt-3 text-base">Nothing matches. Try fewer letters.</p> : null}
+      <ul className="mt-2 space-y-2" data-testid="find-results">
+        {results.slice(0, limit).map((item) => {
+          const fits = fitIds.has(item.id);
+          const cur = item.id === currentId;
+          return (
+            <li key={item.id} className={"rounded-2xl border-2 p-3 " + (fits ? "border-line bg-elevated" : "border-dashed border-line bg-subtle opacity-80")} data-testid="find-item" data-item={item.id} data-fits={fits ? "true" : "false"}>
+              <p className="text-base font-semibold leading-snug">{item.name}</p>
+              <CodeLabel code={item.itemCode} className={CODE_CHIP} />
+              <div className="mt-1 flex items-center justify-between gap-2">
+                <span className="text-xl font-extrabold tabular-nums">
+                  <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>
+                </span>
+                {fits ? (
+                  <button type="button" disabled={cur} onClick={() => onPick(item)} className="min-h-12 shrink-0 rounded-2xl bg-[#f8d000] px-5 text-base font-extrabold text-[#01155a] disabled:opacity-40" data-testid="find-pick">
+                    {cur ? "Picked ✓" : "Pick"}
+                  </button>
+                ) : (
+                  <span className="shrink-0 rounded-xl bg-[#9b3a32] px-2 py-1 text-xs font-bold text-white" data-testid="find-nofit">
+                    🚫 Won't fit
+                  </span>
+                )}
+              </div>
+              {!fits ? <p className="mt-1 text-xs text-muted">{why(item)}</p> : null}
+            </li>
+          );
+        })}
+      </ul>
+      {limit < results.length ? (
+        <button type="button" onClick={() => setLimit((v) => v + 30)} className="mt-3 min-h-12 w-full rounded-2xl border-2 border-line text-base font-bold">
+          Show more ({results.length - limit} left)
+        </button>
+      ) : null}
+    </BottomSheet>
+  );
 }
 
 const SORTS = [
