@@ -366,3 +366,15 @@ html[data-theme="night"] .store-2222 .s2222-head [role="tab"][aria-selected="tru
 .store-2222 .s2222-head [role="tab"][aria-selected="false"] {
   color: #cbd6f5;
 }
+
+/* schroom.exe ASCII art behind the door keypad: CRT scanlines, glass glare and vignette from the uploaded file */
+.door-ascii::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, transparent 22%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.6) 100%);
+}

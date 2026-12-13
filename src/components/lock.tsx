@@ -1,6 +1,5 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
-import { Jellyfish } from "@/components/jellyfish";
-import { Mushrooms } from "@/components/mushrooms";
+import { DoorAscii } from "@/components/door-ascii";
 import { startEdge } from "@/lib/edge";
 
 startEdge();
@@ -272,18 +271,17 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
   const label = state === "open" ? "OPEN" : state === "denied" ? "WRONG CODE" : "ARMED";
 
   const host = useRef<HTMLDivElement>(null);
-  const ink = "hsl(var(--mush, 280) 95% 72%)";
-  const edge = "hsl(var(--mush, 280) 88% 58%)";
-  const fill = "hsl(var(--mush, 280) 42% 14% / 0.82)";
+  const ink = "#f3d9ff";
+  const edge = "#d946ef";
+  const fill = "rgba(18, 8, 32, 0.72)";
 
   return (
-    <div ref={host} className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-white pb-[max(2rem,var(--sa-b))] pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] pt-[max(2rem,var(--sa-t))] text-black" style={{ ["--mush" as string]: "40", filter: "invert(1) hue-rotate(180deg)" }}>
-      <Mushrooms host={host} />
-      <Jellyfish host={host} />
-      <button type="button" onClick={() => setShowPad((v) => !v)} className="absolute right-[max(1rem,var(--sa-r))] top-[max(1rem,var(--sa-t))] z-20 rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-black shadow">
+    <div ref={host} className="relative flex h-dvh items-center justify-center overflow-hidden bg-[#050309] pb-[max(2rem,var(--sa-b))] pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] pt-[max(2rem,var(--sa-t))] text-white">
+      <DoorAscii />
+      <button type="button" onClick={() => setShowPad((v) => !v)} className="absolute right-[max(1rem,var(--sa-r))] top-[max(1rem,var(--sa-t))] z-20 rounded-full border border-[#c9a8ff]/50 bg-[#0b0614]/75 px-3 py-1 text-xs font-medium text-[#f0e6ff] shadow-[0_0_18px_rgba(255,0,200,0.35)] backdrop-blur-md">
         {showPad ? "Hide keypad" : "Show keypad"}
       </button>
-      <div className={`lock-card relative z-10 w-full max-w-sm rounded-[2rem] border-2 p-5 backdrop-blur-md ${state === "denied" ? "lock-shake" : ""}`} style={{ borderColor: edge, background: "hsl(var(--mush, 280) 40% 8% / 0.55)", boxShadow: "0 0 36px hsl(var(--mush, 280) 90% 50% / 0.45)" }}>
+      <div className={`lock-card relative z-10 w-full max-w-sm rounded-[2rem] border-2 p-5 backdrop-blur-md ${state === "denied" ? "lock-shake" : ""}`} style={{ borderColor: edge, background: "rgba(7, 3, 14, 0.62)", boxShadow: "0 0 36px rgba(217, 70, 239, 0.45), 0 0 90px rgba(0, 255, 220, 0.12)" }}>
         <div className="flex items-center justify-between px-1">
           <p className="text-sm font-medium tracking-[0.28em]" style={{ color: ink }}>DOOR</p>
           <p className="flex items-center gap-2 text-xs tracking-[0.22em]" style={{ color: ink }}>
@@ -305,7 +303,7 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
               onClick={() => press(key)}
               aria-label={key === "C" ? "Clear" : key === "OK" ? "OK" : key}
               className="press flex h-16 items-center justify-center rounded-full border-2 text-2xl font-semibold active:translate-y-0.5"
-              style={{ borderColor: edge, background: fill, color: ink, boxShadow: "0 0 0 3px hsl(var(--mush, 280) 30% 6%)" }}
+              style={{ borderColor: edge, background: fill, color: ink, boxShadow: "0 0 0 3px rgba(5, 3, 9, 0.85)" }}
             >
               {key}
             </button>
