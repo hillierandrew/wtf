@@ -1,4 +1,5 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
+import { Jellyfish } from "@/components/jellyfish";
 import { Mushrooms } from "@/components/mushrooms";
 import { startEdge } from "@/lib/edge";
 
@@ -278,10 +279,11 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
   return (
     <div ref={host} className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-white pb-[max(2rem,var(--sa-b))] pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] pt-[max(2rem,var(--sa-t))] text-black" style={{ ["--mush" as string]: "40", filter: "invert(1) hue-rotate(180deg)" }}>
       <Mushrooms host={host} />
+      <Jellyfish host={host} />
       <button type="button" onClick={() => setShowPad((v) => !v)} className="absolute right-[max(1rem,var(--sa-r))] top-[max(1rem,var(--sa-t))] z-20 rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-black shadow">
         {showPad ? "Hide keypad" : "Show keypad"}
       </button>
-      <div className={`relative z-10 w-full max-w-sm rounded-[2rem] border-2 p-5 backdrop-blur-md ${state === "denied" ? "lock-shake" : ""}`} style={{ borderColor: edge, background: "hsl(var(--mush, 280) 40% 8% / 0.55)", boxShadow: "0 0 36px hsl(var(--mush, 280) 90% 50% / 0.45)" }}>
+      <div className={`lock-card relative z-10 w-full max-w-sm rounded-[2rem] border-2 p-5 backdrop-blur-md ${state === "denied" ? "lock-shake" : ""}`} style={{ borderColor: edge, background: "hsl(var(--mush, 280) 40% 8% / 0.55)", boxShadow: "0 0 36px hsl(var(--mush, 280) 90% 50% / 0.45)" }}>
         <div className="flex items-center justify-between px-1">
           <p className="text-sm font-medium tracking-[0.28em]" style={{ color: ink }}>DOOR</p>
           <p className="flex items-center gap-2 text-xs tracking-[0.22em]" style={{ color: ink }}>
