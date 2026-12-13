@@ -205,7 +205,7 @@ function GlassBody({ onLock }: { onLock: () => void }) {
       <div className="mx-auto flex w-full max-w-3xl flex-col px-4 pb-28 pt-3">
         <header className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wide text-[#8e8e93]">6767</p>
+            <p className="text-[13px] font-semibold uppercase tracking-wide text-[#8e8e93]">{DOOR_CODES.SHOW}</p>
             <h1 className="text-[34px] font-semibold leading-none tracking-tight">Store</h1>
           </div>
           <button type="button" onClick={onLock} className="mb-1 text-[17px] font-medium text-[#007aff]">

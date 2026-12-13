@@ -140,7 +140,7 @@ function Floor({ onLock }: { onLock: () => void }) {
     <div className="h-full overflow-y-auto bg-[#f4f1ea] pb-28 text-[#161616]">
       <header className="flex items-start justify-between gap-4 px-4 pt-4">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-[#0f6b4c]">6666</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-[#0f6b4c]">{DOOR_CODES.MIND}</p>
           <h1 className="mt-1 max-w-3xl font-display text-4xl font-medium leading-none tracking-tight sm:text-6xl">Built from what is on the shelf.</h1>
         </div>
         <button type="button" onClick={onLock} aria-label="Lock" className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#161616]">
@@ -254,9 +254,9 @@ function Floor({ onLock }: { onLock: () => void }) {
                 </div>
               </div>
               {lap ? (
-                <AddButton line={lapBag(lap, `6666 shelf. ${person.title}. ${money(row.price)}.`)} />
+                <AddButton line={lapBag(lap, `${DOOR_CODES.MIND} shelf. ${person.title}. ${money(row.price)}.`)} />
               ) : (
-                <AddButton line={partBag(row.kind === "part" ? row.part : { id: row.id, name: row.name, price: row.price, brand: row.brand }, `6666 shelf. ${person.title}. ${money(row.price)}. Score ${Math.round(row.score)}.`)} />
+                <AddButton line={partBag(row.kind === "part" ? row.part : { id: row.id, name: row.name, price: row.price, brand: row.brand }, `${DOOR_CODES.MIND} shelf. ${person.title}. ${money(row.price)}. Score ${Math.round(row.score)}.`)} />
               )}
             </li>
             );
@@ -283,8 +283,8 @@ function Designed({ budget, onBudget }: { budget: number; onBudget: (next: numbe
   const index = Math.max(0, machines.findIndex((item) => item.id === machine.id));
   const over = machine.total > budget;
   const rows = machineRows(machine);
-  const tower = ORDER_PARTS(machine).map((part) => partBag(part, `6666 ${machine.name}. Tower. ${money(machine.total)}.`));
-  const withScreen = machine.screen ? [...tower, partBag(machine.screen, `6666 ${machine.name}. Screen.`)] : tower;
+  const tower = ORDER_PARTS(machine).map((part) => partBag(part, `${DOOR_CODES.MIND} ${machine.name}. Tower. ${money(machine.total)}.`));
+  const withScreen = machine.screen ? [...tower, partBag(machine.screen, `${DOOR_CODES.MIND} ${machine.name}. Screen.`)] : tower;
   const stamp = machine.status !== "PASS" ? "Check" : over ? "Over" : "Fits";
   return (
     <section className="mt-4">
@@ -431,7 +431,7 @@ function KeyScript({ onAll }: { onAll: () => void }) {
               <p className="mt-2 text-sm leading-snug text-[#333]">{job.item.name}</p>
               <CodeLabel code={job.item.itemCode} className="mt-1 block text-xs text-[#333]" />
               <p className="mt-1 text-sm font-semibold">{FEEL_LABEL[job.item.feel]}{job.item.estimated ? ` · about ${job.item.estimated} dB` : ""} · {money(job.item.price)}</p>
-              <AddButton line={keyBag(job.item, `6666 keyboard. ${job.title}. ${job.item.feel}. ${job.item.estimated ? `${job.item.estimated} dB.` : ""}`)} className="mt-3 h-12 w-full rounded-full bg-[#161616] text-base font-semibold text-white" />
+              <AddButton line={keyBag(job.item, `${DOOR_CODES.MIND} keyboard. ${job.title}. ${job.item.feel}. ${job.item.estimated ? `${job.item.estimated} dB.` : ""}`)} className="mt-3 h-12 w-full rounded-full bg-[#161616] text-base font-semibold text-white" />
             </>
           ) : (
             <p className="mt-2 text-sm">Nothing on that shelf.</p>
@@ -448,7 +448,7 @@ function KeyScript({ onAll }: { onAll: () => void }) {
                 <p className="text-sm font-medium leading-snug">{item.name}</p>
                 <CodeLabel code={item.itemCode} className="block text-xs text-[#333]" />
                 <p className="text-xs text-[#333]">{FEEL_LABEL[item.feel]}{item.estimated ? ` · about ${item.estimated} dB` : ""}</p>
-                <AddButton line={keyBag(item, `6666 switch. ${item.feel}. ${item.estimated ? `${item.estimated} dB.` : ""}`)} className="mt-2 h-10 rounded-full border border-[#161616] px-3 text-sm" />
+                <AddButton line={keyBag(item, `${DOOR_CODES.MIND} switch. ${item.feel}. ${item.estimated ? `${item.estimated} dB.` : ""}`)} className="mt-2 h-10 rounded-full border border-[#161616] px-3 text-sm" />
               </div>
               <p className="shrink-0 font-semibold">{money(item.price)}</p>
             </li>
