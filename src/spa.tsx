@@ -1,3 +1,4 @@
+import { DOOR_CODES } from "@/lib/door-codes";
 import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { Gate } from "@/components/lock";
@@ -16,7 +17,7 @@ function Home() {
 
   return (
     <Gate>
-      <HistoryRoot home="1234">
+      <HistoryRoot home={DOOR_CODES.SITE}>
         <Floor hydrated={hydrated} />
       </HistoryRoot>
     </Gate>

@@ -1,3 +1,4 @@
+import { DOOR_CODES } from "@/lib/door-codes";
 import { codeBlob } from "@/lib/codes";
 import { CodeLabel } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
@@ -56,7 +57,7 @@ function byMoney<T extends { price: number; score: number }>(rows: T[], order: O
 
 export function Spread({ onLock }: { onLock: () => void }) {
   return (
-    <HistoryRoot home="6666" onLock={onLock}>
+    <HistoryRoot home={DOOR_CODES.MIND} onLock={onLock}>
       <Floor onLock={onLock} />
       <BagDock />
     </HistoryRoot>

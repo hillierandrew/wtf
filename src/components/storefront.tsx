@@ -1,3 +1,4 @@
+import { DOOR_CODES } from "@/lib/door-codes";
 import { codeBlob } from "@/lib/codes";
 import { ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
@@ -240,7 +241,7 @@ function sortCards(list: Card[], sort: Sort) {
 
 export function Storefront({ onLock }: { onLock: () => void }) {
   return (
-    <HistoryRoot home="7777" onLock={onLock}>
+    <HistoryRoot home={DOOR_CODES.STORE} onLock={onLock}>
       <StoreBody onLock={onLock} />
       <BagDock />
     </HistoryRoot>
@@ -335,13 +336,13 @@ function StoreBody({ onLock }: { onLock: () => void }) {
             <Lock className="size-4" />
           </button>
         </div>
-        <div className="mx-auto flex max-w-6xl gap-2 px-4 pb-3">
-          <button type="button" onClick={() => { path?.note("five", "Five minutes"); setFive(true); }} className="h-11 rounded-full bg-black px-4 text-sm font-medium text-white">Five minutes</button>
-          <button type="button" onClick={() => { path?.note("build", "Build"); setPanel("build"); }} className="h-11 rounded-full bg-neutral-100 px-4 text-sm font-medium">Build with them</button>
-          <button type="button" onClick={() => { path?.note("keys", "Keyboards"); setPanel("keys"); }} className="h-11 rounded-full bg-neutral-100 px-4 text-sm font-medium">Keyboards</button>
-          <button type="button" onClick={() => { path?.note("sim", "Sims"); setPanel("sim"); }} className="h-11 rounded-full bg-neutral-100 px-4 text-sm font-medium">Sims</button>
-          <button type="button" onClick={() => { path?.note("deals", "Bundles"); setPanel("deals"); }} className="h-11 rounded-full bg-neutral-100 px-4 text-sm font-medium">Bundles</button>
-          <button type="button" onClick={() => { path?.note("prices", "Prices"); setPanel("prices"); }} className="h-11 rounded-full bg-neutral-100 px-4 text-sm font-medium">Prices</button>
+        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none]">
+          <button type="button" onClick={() => { path?.note("five", "Five minutes"); setFive(true); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-black px-4 text-sm font-medium text-white">Five minutes</button>
+          <button type="button" onClick={() => { path?.note("build", "Build"); setPanel("build"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Build with them</button>
+          <button type="button" onClick={() => { path?.note("keys", "Keyboards"); setPanel("keys"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Keyboards</button>
+          <button type="button" onClick={() => { path?.note("sim", "Sims"); setPanel("sim"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Sims</button>
+          <button type="button" onClick={() => { path?.note("deals", "Bundles"); setPanel("deals"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Bundles</button>
+          <button type="button" onClick={() => { path?.note("prices", "Prices"); setPanel("prices"); }} className="h-11 shrink-0 whitespace-nowrap rounded-full bg-neutral-100 px-4 text-sm font-medium">Prices</button>
         </div>
       </header>
 

@@ -4,15 +4,9 @@ import { startEdge } from "@/lib/edge";
 
 startEdge();
 
-const CODE = "1234";
-const WEB = "6969";
-const PHONE = "5678";
-const STORE = "7777";
-const SHOW = "6767";
-const MIND = "6666";
-const ZERO = "0000";
-const FIT = "2000";
-const CODES = "2222";
+import { DOOR_CODES, doorFor } from "@/lib/door-codes";
+
+const SHOW = DOOR_CODES.SHOW;
 const Storefront = lazy(() => import("@/components/storefront").then((mod) => ({ default: mod.Storefront })));
 const Phone = lazy(() => import("@/components/phone").then((mod) => ({ default: mod.Phone })));
 const GlassStore = lazy(() => import("@/components/glass-store").then((mod) => ({ default: mod.GlassStore })));
@@ -162,7 +156,7 @@ function fromKey(event: KeyboardEvent): string | null {
 function Pop() {
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f2f2f7] text-[#1c1c1e]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif' }}>
-      <p className="text-[17px] font-medium text-[#8e8e93]">6767</p>
+      <p className="text-[17px] font-medium text-[#8e8e93]">{SHOW}</p>
       <p className="mt-1 text-[56px] font-semibold tracking-tight">Store</p>
     </div>
   );
@@ -184,39 +178,17 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
   function decide(value: string) {
     if (busy.current) return;
     busy.current = true;
-    if (value === SHOW) {
+    const store = doorFor(value);
+    if (store === "glass") {
       setState("open");
       onOpen("glass", true);
       return;
     }
-    if (value === MIND) {
+    if (store) {
       setState("open");
       tone("yes");
-      window.setTimeout(() => onOpen("spread"), 280);
-      return;
-    }
-    if (value === ZERO) {
-      setState("open");
-      tone("yes");
-      window.setTimeout(() => onOpen("zero"), 280);
-      return;
-    }
-    if (value === CODES) {
-      setState("open");
-      tone("yes");
-      window.setTimeout(() => onOpen("codes"), 280);
-      return;
-    }
-    if (value === FIT) {
-      setState("open");
-      tone("yes");
-      window.setTimeout(() => onOpen("fit"), 280);
-      return;
-    }
-    if (value === CODE || value === WEB || value === PHONE || value === STORE) {
-      setState("open");
-      tone("yes");
-      window.setTimeout(() => onOpen(value === STORE ? "store" : value === PHONE ? "phone" : "site"), 480);
+      const slow = store === "site" || store === "store" || store === "phone";
+      window.setTimeout(() => onOpen(store), slow ? 480 : 280);
       return;
     }
     setState("denied");

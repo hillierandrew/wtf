@@ -1,5 +1,5 @@
 import { CodeLabel, useShowCodes } from "@/components/item-code";
-import { OntarioStock, PriceInfo } from "@/components/price-info";
+import { OntarioStock, PriceInfo, StockScopeSwitch } from "@/components/price-info";
 import { useEffect, useMemo, useState } from "react";
 import { rankFrom } from "@/lib/catalog";
 import { compareStock, stockFacts, stockSummary, sortsFor, STOCK, type PriceSort, type StockItem } from "@/lib/stock";
@@ -126,7 +126,8 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
               </select>
             </label>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <StockScopeSwitch />
             <button type="button" onClick={() => setCatsOpen((value) => !value)} className="h-10 rounded-full bg-accent px-4 text-sm text-accent-fg">
               Categories ({picked.length}/{CATS.length})
             </button>

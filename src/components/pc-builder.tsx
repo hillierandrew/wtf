@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { OntarioStock, PriceInfo } from "@/components/price-info";
+import { OntarioStock, PriceInfo, StockScopeSwitch } from "@/components/price-info";
 import { CodeLabel, useShowCodes } from "@/components/item-code";
 import { Prices } from "@/components/prices";
 import { copyToClipboard } from "@/lib/codes";
@@ -233,6 +233,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
           <button type="button" onClick={onLock} className="text-base text-muted" data-testid="lock">
             Lock
           </button>
+          <StockScopeSwitch className="ml-auto" />
           <p className="text-sm text-muted" data-testid="header-total">
             {total.count} {total.count === 1 ? "part" : "parts"} · {money(total.total)}
           </p>
@@ -344,7 +345,8 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                                   ) : null}
                                   <div className="mt-3 flex flex-wrap items-center gap-2">
                                     <span className="mr-auto text-lg font-semibold tabular-nums" data-price={item.missingPrice ? "" : String(item.price)} data-qty={line.qty}>
-                                      <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>
+                                      <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>{" "}
+                                      <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="font-normal" />
                                       {line.qty > 1 && !item.missingPrice ? <span className="ml-1 text-sm font-normal text-muted">× {line.qty} = {money((Math.round(item.price * 100) * line.qty) / 100)}</span> : null}
                                     </span>
                                     {slot.multi ? (
@@ -718,7 +720,7 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
                       <p className="text-sm leading-snug">{p.item.name}</p>
                       <CodeLabel code={p.item.itemCode} className="block text-xs text-muted" />
                     </div>
-                    <span className="shrink-0 text-sm font-semibold tabular-nums"><PriceInfo ccId={p.item.ccId} name={p.item.name} price={p.item.price}>{money(p.item.price)}</PriceInfo></span>
+                    <span className="flex shrink-0 flex-col items-end gap-1 text-sm font-semibold tabular-nums"><PriceInfo ccId={p.item.ccId} name={p.item.name} price={p.item.price}>{money(p.item.price)}</PriceInfo><OntarioStock ccId={p.item.ccId} name={p.item.name} price={p.item.price} className="font-normal" /></span>
                     <button type="button" onClick={() => onPick(SHELF_BY_ID.get(p.item.id)!)} className="h-10 shrink-0 rounded-full bg-accent px-4 text-sm font-medium text-accent-fg" data-testid="rec-add">
                       {picker.replace ? "Swap in" : "Add"}
                     </button>

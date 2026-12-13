@@ -1,3 +1,4 @@
+import { DOOR_CODES } from "@/lib/door-codes";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Gate } from "@/components/lock";
@@ -17,7 +18,7 @@ function Home() {
 
   return (
     <Gate>
-      <HistoryRoot home="1234">
+      <HistoryRoot home={DOOR_CODES.SITE}>
         <Floor hydrated={hydrated} />
       </HistoryRoot>
     </Gate>

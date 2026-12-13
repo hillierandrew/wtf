@@ -1,3 +1,4 @@
+import { DOOR_CODES } from "@/lib/door-codes";
 import { Prices } from "@/components/prices";
 import { QrButton } from "@/components/qr-button";
 import { copyToClipboard, itemCodesText, type CodeRef } from "@/lib/codes";
@@ -313,7 +314,7 @@ export function Fit({ onLock }: { onLock: () => void }) {
       <div className="mx-auto w-full max-w-lg pl-[max(1rem,var(--in-l))] pr-[max(1rem,var(--in-r))] pb-[max(2rem,var(--in-b))] pt-[max(1rem,var(--in-t))]">
         <header className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-sm font-medium tracking-[0.22em] text-faint">2000</p>
+            <p className="text-sm font-medium tracking-[0.22em] text-faint">{DOOR_CODES.FIT}</p>
             <h1 className="font-display text-4xl leading-none">What is it for?</h1>
           </div>
           <span className="flex shrink-0 gap-2">

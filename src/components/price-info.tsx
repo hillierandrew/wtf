@@ -1,7 +1,8 @@
-import { useEffect, useState, type MouseEvent, type ReactNode, type KeyboardEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type MouseEvent, type ReactNode, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import dirs from "@/data/price-dir.json";
-import { cleanPoints, lowHigh, priceDirection, sortStores, stockLine, type Point, type StoreQty } from "@/lib/price-tools";
+import { cleanPoints, lowHigh, priceDirection, type Point } from "@/lib/price-tools";
+import { HOME_STORE, parseScope, qty, SCOPE_KEY, SCOPE_LABEL, scopeRows, summarize, type StockScope, type StoreQty } from "@/lib/stock-region";
 
 // Clickable price with a circled-i badge and an up/down arrow; opens price history and Ontario store stock.
 // History and stock load on demand in their own files so first load stays fast.
@@ -17,10 +18,47 @@ export function loadHistory() {
 export function loadStock() {
   return (stockP ??= import("@/data/ontario-stock.json").then((m) => m.default as unknown as StockFile));
 }
-const MY_STORE = "wtf-my-ontario-store";
-function myStore(): string | null {
-  try { return localStorage.getItem(MY_STORE); } catch { return null; }
+// One stock scope ("905" or "All stores") for the whole site, saved in localStorage and shared live.
+const scopeSubs = new Set<() => void>();
+let scopeNow: StockScope | null = null;
+function readScope(): StockScope {
+  if (scopeNow) return scopeNow;
+  try { scopeNow = parseScope(localStorage.getItem(SCOPE_KEY)); } catch { scopeNow = parseScope(null); }
+  return scopeNow;
 }
+export function setStockScope(next: StockScope) {
+  scopeNow = next;
+  try { localStorage.setItem(SCOPE_KEY, next); } catch { /* private mode keeps it for this visit */ }
+  scopeSubs.forEach((f) => f());
+}
+function subscribeScope(f: () => void) {
+  scopeSubs.add(f);
+  const onStorage = (e: StorageEvent) => { if (e.key === SCOPE_KEY) { scopeNow = null; f(); } };
+  window.addEventListener("storage", onStorage);
+  return () => { scopeSubs.delete(f); window.removeEventListener("storage", onStorage); };
+}
+export function useStockScope(): StockScope {
+  return useSyncExternalStore(subscribeScope, readScope, () => "905" as StockScope);
+}
+
+/** Two-option switch: 905 (default) or All stores. Same choice everywhere on the site. */
+export function StockScopeSwitch({ className = "", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+  const scope = useStockScope();
+  const base = tone === "dark" ? "bg-white/10 text-white" : "bg-subtle text-fg";
+  return (
+    <div role="radiogroup" aria-label="Stock shown for" data-testid="stock-scope" data-scope={scope} className={"inline-flex shrink-0 items-center gap-1 rounded-full p-1 text-sm font-semibold " + base + " " + className}>
+      <span className="pl-2 pr-1 text-xs font-medium opacity-80">📍 Stock</span>
+      {(["905", "all"] as StockScope[]).map((s) => (
+        <button key={s} type="button" role="radio" aria-checked={scope === s} data-testid={"stock-scope-" + s}
+          onClick={(e) => { e.stopPropagation(); setStockScope(s); }}
+          className={"min-h-9 rounded-full px-3 transition-colors " + (scope === s ? "bg-accent text-accent-fg shadow-sm" : "opacity-80")}>
+          {SCOPE_LABEL[s]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function cad(n: number) {
   return n.toLocaleString("en-CA", { style: "currency", currency: "CAD" });
 }
@@ -75,23 +113,28 @@ export function PriceInfo({ ccId, name, price, was, children, className = "" }: 
   );
 }
 
-/** Short Ontario stock line that opens the store list. Renders nothing when tonight's check has no store list for the item. */
+/** Short stock line from Mississauga's point of view that opens the store list. Items the stock check has not reached yet say so. */
 export function OntarioStock({ ccId, name, price, className = "" }: { ccId: string | null | undefined; name: string; price: number; className?: string }) {
   const id = plainId(ccId);
-  const [rows, setRows] = useState<StoreQty[] | null>(null);
+  const scope = useStockScope();
+  const [rows, setRows] = useState<StoreQty[] | null | undefined>(undefined);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!id) return;
     let live = true;
-    loadStock().then((f) => { if (live && f.s[id]) setRows(f.s[id].map(([i, q]) => ({ store: f.stores[i], qty: q }))); }).catch(() => {});
+    loadStock().then((f) => { if (live) setRows(f.s[id] ? f.s[id].map(([i, q]) => ({ store: f.stores[i], qty: q })) : null); }).catch(() => { if (live) setRows(null); });
     return () => { live = false; };
   }, [id]);
-  if (!id || !rows) return null;
+  if (!id || rows === undefined) return null;
+  if (rows === null) {
+    return <span data-testid="ontario-stock" data-state="unchecked" className={"inline-flex items-center gap-1 rounded-full border border-dashed border-line px-2 py-0.5 text-xs text-muted " + className}><span aria-hidden="true">📍</span>Stock not checked yet</span>;
+  }
+  const sum = summarize(rows, scope);
   return (
     <>
-      <span role="button" tabIndex={0} data-testid="ontario-stock" onClick={(e) => { stop(e); setOpen(true); }} onKeyDown={(e) => { if (e.key === "Enter") { stop(e); setOpen(true); } }}
-        className={"inline-flex cursor-pointer items-center gap-1 rounded-full border border-line px-2 py-0.5 text-xs hover:bg-subtle " + className}>
-        <span aria-hidden="true">📍</span>{stockLine(rows, myStore())}
+      <span role="button" tabIndex={0} data-testid="ontario-stock" data-state={sum.home > 0 ? "home" : sum.any ? "near" : "none"} onClick={(e) => { stop(e); setOpen(true); }} onKeyDown={(e) => { if (e.key === "Enter") { stop(e); setOpen(true); } }}
+        className={"inline-flex max-w-full cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs leading-snug hover:bg-subtle " + (sum.home > 0 ? "border-green-600/40 text-green-800 dark:text-green-300" : "border-line") + " " + className}>
+        <span aria-hidden="true">📍</span><span className="min-w-0">{sum.line}</span>
       </span>
       {open ? <PriceModal id={id} name={name} price={price} was={null} tab="stock" onTab={() => {}} onClose={() => setOpen(false)} /> : null}
     </>
@@ -119,7 +162,7 @@ function Chart({ pts }: { pts: Point[] }) {
 function PriceModal({ id, name, price, was, tab, onTab, onClose }: { id: string; name: string; price: number; was: number | null; tab: "price" | "stock"; onTab: (t: "price" | "stock") => void; onClose: () => void }) {
   const [hist, setHist] = useState<HistoryFile | null>(null);
   const [stock, setStock] = useState<StockFile | null>(null);
-  const [mine, setMine] = useState<string | null>(myStore());
+  const scope = useStockScope();
   useEffect(() => { loadHistory().then(setHist).catch(() => {}); loadStock().then(setStock).catch(() => {}); }, []);
   useEffect(() => {
     const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -129,21 +172,22 @@ function PriceModal({ id, name, price, was, tab, onTab, onClose }: { id: string;
   const pts = hist ? cleanPoints(hist.h[id] ?? []) : [];
   const d = priceDirection(pts);
   const lh = lowHigh(pts);
-  const rows = stock?.s[id] ? sortStores(stock.s[id].map(([i, q]) => ({ store: stock.stores[i], qty: q }))) : null;
-  const pickStore = (s: string) => { setMine(s || null); try { if (s) localStorage.setItem(MY_STORE, s); else localStorage.removeItem(MY_STORE); } catch { /* private mode */ } };
+  const allRows = stock?.s[id] ? stock.s[id].map(([i, q]) => ({ store: stock.stores[i], qty: q })) : null;
+  const rows = allRows ? scopeRows(allRows, scope) : null;
+  const hiddenStores = allRows && rows ? allRows.length - rows.length : 0;
   const tabBtn = (t: "price" | "stock", label: string) => (
     <button type="button" onClick={() => onTab(t)} className={"rounded-full px-3 py-1 text-sm " + (tab === t ? "bg-accent text-accent-fg" : "border border-line")}>{label}</button>
   );
   return createPortal(
     <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/50 sm:items-center" onClick={(e) => { e.stopPropagation(); onClose(); }}
-      style={{ paddingTop: "max(env(safe-area-inset-top), 12px)", paddingBottom: "max(env(safe-area-inset-bottom), 12px)", paddingLeft: "max(env(safe-area-inset-left), 12px)", paddingRight: "max(env(safe-area-inset-right), 12px)" }}>
+      style={{ paddingTop: "max(var(--sa-t), 12px)", paddingBottom: "max(var(--sa-b), 12px)", paddingLeft: "max(var(--sa-l), 12px)", paddingRight: "max(var(--sa-r), 12px)", overscrollBehavior: "contain" }}>
       <div role="dialog" aria-modal="true" aria-label={"Price history for " + name} data-testid="price-modal" onClick={(e) => e.stopPropagation()}
-        className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-elevated p-4 text-fg shadow-xl">
+        className="max-h-full w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-line bg-elevated p-4 text-fg shadow-xl">
         <div className="flex items-start gap-3">
           <h2 className="flex-1 text-lg font-semibold leading-snug">{name}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="h-9 w-9 shrink-0 rounded-full border border-line text-lg">×</button>
         </div>
-        <div className="mt-3 flex gap-2">{tabBtn("price", "Price history")}{tabBtn("stock", "Ontario stores")}</div>
+        <div className="mt-3 flex gap-2">{tabBtn("price", "Price history")}{tabBtn("stock", "Store stock")}</div>
         {tab === "price" ? (
           <div className="mt-3" data-testid="history-view">
             <p className="text-2xl font-semibold tabular-nums">{cad(price)}
@@ -177,26 +221,22 @@ function PriceModal({ id, name, price, was, tab, onTab, onClose }: { id: string;
           </div>
         ) : (
           <div className="mt-3" data-testid="stock-view">
-            {!stock ? <p className="text-sm text-muted">Loading…</p> : !rows ? <p className="text-sm text-muted">No Ontario store stock was recorded for this item in the {stock.date} check.</p> : (
+            <StockScopeSwitch />
+            {!stock ? <p className="mt-2 text-sm text-muted">Loading…</p> : !rows ? <p className="mt-2 text-sm text-muted">Stock not checked yet for this item. The nightly stock check hasn't reached it ({stock.date} check).</p> : (
               <>
-                <label className="block text-sm">My store{" "}
-                  <select value={mine ?? ""} onChange={(e) => pickStore(e.target.value)} className="ml-1 rounded-lg border border-line bg-elevated px-2 py-1" data-testid="store-pick">
-                    <option value="">Any Ontario store</option>
-                    {[...stock.stores].sort().map((s) => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                </label>
-                <p className="mt-2 font-medium" data-testid="stock-line">{stockLine(rows, mine)}</p>
+                <p className="mt-2 font-medium" data-testid="stock-line">{summarize(allRows, scope).line}</p>
                 <ul className="mt-2 divide-y divide-line rounded-xl border border-line">
                   {rows.map((r) => {
-                    const n = parseInt(r.qty, 10) || 0;
+                    const n = qty(r.qty);
                     return (
-                      <li key={r.store} className={"flex justify-between px-3 py-1.5 text-sm " + (r.store === mine ? "bg-subtle font-semibold" : "")} data-testid="store-row">
-                        <span>{r.store}</span>
-                        <span className={n > 0 ? "text-green-700" : "text-muted"}>{n > 0 ? r.qty + " in stock" : "Sold out"}</span>
+                      <li key={r.store} className={"flex justify-between px-3 py-2 text-sm " + (r.store === HOME_STORE ? "bg-subtle font-semibold" : "")} data-testid="store-row">
+                        <span>{r.store}{r.store === HOME_STORE ? " · home store" : ""}</span>
+                        <span className={n > 0 ? "text-green-700 dark:text-green-400" : "text-muted"}>{n > 0 ? n + " in stock" : "Sold out"}</span>
                       </li>
                     );
                   })}
                 </ul>
+                {hiddenStores > 0 ? <p className="mt-2 text-xs text-muted">Showing 905 stores. Tap All stores to see {hiddenStores} more.</p> : null}
                 <p className="mt-2 text-xs text-muted">Store counts checked {stock.date} (Toronto time).</p>
               </>
             )}

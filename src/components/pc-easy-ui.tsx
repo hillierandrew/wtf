@@ -1,5 +1,6 @@
 import { QrButton } from "@/components/qr-button";
 import { OntarioStock, PriceInfo } from "@/components/price-info";
+import { FlickPicker } from "@/components/flick-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
 import { Badge, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
@@ -339,6 +340,12 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
     const by = covered.get(slot);
     const best = rec?.picks[0]?.item as ShelfItem | undefined;
     const fits = (rec?.fits ?? []) as ShelfItem[];
+    // Best Pick first, then the other badges, then everything else that fits, cheapest first.
+    const badged = new Set((rec?.picks ?? []).map((pk) => pk.item.id));
+    const deck: { item: ShelfItem; badge: Pick["label"] | null }[] = [
+      ...(rec?.picks ?? []).map((pk) => ({ item: pk.item as ShelfItem, badge: pk.label })),
+      ...fits.filter((i) => !badged.has(i.id)).sort((a, b) => a.price - b.price || a.name.localeCompare(b.name)).slice(0, 40).map((item) => ({ item, badge: null })),
+    ];
     body = (
       <div className="space-y-4 pt-3" data-testid="easy-step" data-step={slot}>
         <div className="flex items-center gap-3">
@@ -369,34 +376,36 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
           </div>
         ) : null}
         {rec && rec.picks.length ? (
-          <div className="space-y-3" data-testid="recs">
-            {rec.picks.map((pk) => {
-              const item = pk.item as ShelfItem;
-              const b = BADGE[pk.label];
-              const top = pk.label === "Best match";
-              const isCur = current?.id === item.id;
-              return (
-                <article key={item.id} className={"rounded-3xl border-4 bg-elevated p-4 " + (top ? "border-[#f8d000] shadow-[0_5px_0_#c9a800]" : "border-line")} data-testid="rec" data-label={pk.label} data-item={item.id}>
-                  <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#f8d000] text-[#01155a]" : "bg-[#01155a] text-white")} data-testid="rec-badge">
-                    {b.icon} {b.text}
-                  </span>
-                  <p className="mt-2 text-lg font-bold leading-snug">{item.name}</p>
-                  <CodeLabel code={item.itemCode} className={CODE_CHIP} />
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <Price item={item} />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => pick(item)}
-                    disabled={isCur}
-                    className={(top ? THUMB_YELLOW : THUMB_BLUE) + " mt-3 w-full"}
-                    data-testid="rec-pick"
-                  >
-                    {isCur ? "Picked ✓" : "Pick this " + b.icon}
-                  </button>
-                </article>
-              );
-            })}
+          <div data-testid="recs">
+            <p className="mb-2 text-sm font-bold text-muted" data-testid="flick-hint">👆 Flick sideways to see all {deck.length} that fit, then tap Pick</p>
+            <FlickPicker
+              key={slot}
+              cards={deck.map((d) => ({ key: d.item.id, item: d }))}
+              label={words.title + " choices"}
+              isPicked={(d) => current?.id === d.item.id}
+              onPick={(d) => pick(d.item)}
+              pickLabel={(d) => "Pick this " + (d.badge ? BADGE[d.badge].icon : "👍")}
+              render={(d, _i, active) => {
+                const item = d.item;
+                const top = d.badge === "Best match";
+                return (
+                  <article className={"min-h-[13.5rem] rounded-3xl border-4 bg-elevated p-4 " + (top ? "border-[#f8d000] shadow-[0_5px_0_#c9a800]" : active ? "border-[#1b4ac5]" : "border-line")} data-testid="rec" data-label={d.badge ?? "fits"} data-item={item.id}>
+                    {d.badge ? (
+                      <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#f8d000] text-[#01155a]" : "bg-[#01155a] text-white")} data-testid="rec-badge">
+                        {BADGE[d.badge].icon} {BADGE[d.badge].text}
+                      </span>
+                    ) : (
+                      <span className="inline-block rounded-full bg-subtle px-3 py-1 text-sm font-bold text-muted">✓ Fits your PC</span>
+                    )}
+                    <p className="mt-2 line-clamp-3 text-lg font-bold leading-snug">{item.name}</p>
+                    <CodeLabel code={item.itemCode} className={CODE_CHIP} />
+                    <div className="mt-2">
+                      <Price item={item} />
+                    </div>
+                  </article>
+                );
+              }}
+            />
           </div>
         ) : !by ? (
           <div className="rounded-3xl border-4 border-[#f8d000] bg-[#fff6c2] p-4 text-[#01155a]" data-testid="step-empty">
@@ -568,8 +577,9 @@ function FindSheet({ slot, rec, currentId, onPick, onJump, onClose }: { slot: Sl
               <p className="text-base font-semibold leading-snug">{item.name}</p>
               <CodeLabel code={item.itemCode} className={CODE_CHIP} />
               <div className="mt-1 flex items-center justify-between gap-2">
-                <span className="text-xl font-extrabold tabular-nums">
+                <span className="min-w-0 text-xl font-extrabold tabular-nums">
                   <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>
+                  <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="mt-1 text-xs font-normal" />
                 </span>
                 {fits ? (
                   <button type="button" disabled={cur} onClick={() => onPick(item)} className="min-h-12 shrink-0 rounded-2xl bg-[#f8d000] px-5 text-base font-extrabold text-[#01155a] disabled:opacity-40" data-testid="find-pick">

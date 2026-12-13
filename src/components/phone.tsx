@@ -1,3 +1,4 @@
+import { DOOR_CODES } from "@/lib/door-codes";
 import { codeBlob } from "@/lib/codes";
 import { CodeLabel, ItemCode } from "@/components/item-code";
 import { useEffect, useMemo, useState } from "react";
@@ -80,7 +81,7 @@ function PhoneMarks({ item }: { item: PhoneItem }) {
 
 export function Phone({ onLock }: { onLock: () => void }) {
   return (
-    <HistoryRoot home="5678" onLock={onLock}>
+    <HistoryRoot home={DOOR_CODES.PHONE} onLock={onLock}>
       <PhoneBody onLock={onLock} />
       <BagDock lift />
     </HistoryRoot>

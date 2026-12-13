@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { DOOR_CODES, doorFor } from "./door-codes.ts";
+
+const OLD = ["1234", "6969", "5678", "7777", "6767", "6666", "0000", "2000"];
+
+test("2222 still opens the PC-building store", () => {
+  assert.equal(DOOR_CODES.CODES, "2222");
+  assert.equal(doorFor("2222"), "codes");
+});
+
+test("new codes open their stores", () => {
+  assert.equal(doorFor(DOOR_CODES.SITE), "site");
+  assert.equal(doorFor(DOOR_CODES.WEB), "site");
+  assert.equal(doorFor(DOOR_CODES.PHONE), "phone");
+  assert.equal(doorFor(DOOR_CODES.STORE), "store");
+  assert.equal(doorFor(DOOR_CODES.SHOW), "glass");
+  assert.equal(doorFor(DOOR_CODES.MIND), "spread");
+  assert.equal(doorFor(DOOR_CODES.ZERO), "zero");
+  assert.equal(doorFor(DOOR_CODES.FIT), "fit");
+});
+
+test("old codes and junk are rejected", () => {
+  for (const c of OLD) assert.equal(doorFor(c), null, c);
+  for (const c of ["", "123", "toString", "__proto__", "9999"]) assert.equal(doorFor(c), null, c);
+});
+
+test("codes are unique 4-digit, not obvious patterns", () => {
+  const all = Object.values(DOOR_CODES);
+  assert.equal(new Set(all).size, all.length);
+  for (const c of all) {
+    assert.match(c, /^\d{4}$/);
+    if (c === "2222") continue;
+    assert.ok(!OLD.includes(c), c);
+    const d = [...c].map(Number);
+    const steps = new Set([d[1] - d[0], d[2] - d[1], d[3] - d[2]]);
+    assert.ok(!(steps.size === 1 && [0, 1, -1].includes([...steps][0])), c + " is a run or repeat");
+    assert.ok(new Set(c).size >= 3, c + " repeats digits");
+  }
+});

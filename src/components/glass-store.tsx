@@ -1,3 +1,4 @@
+import { DOOR_CODES } from "@/lib/door-codes";
 import { ItemCode } from "@/components/item-code";
 import { codeBlob } from "@/lib/codes";
 import { useEffect, useMemo, useState } from "react";
@@ -105,7 +106,7 @@ function cardsFor(id: string): Card[] {
 
 export function GlassStore({ onLock }: { onLock: () => void }) {
   return (
-    <HistoryRoot home="6767" onLock={onLock}>
+    <HistoryRoot home={DOOR_CODES.SHOW} onLock={onLock}>
       <GlassBody onLock={onLock} />
       <BagDock />
     </HistoryRoot>
