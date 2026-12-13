@@ -463,7 +463,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                   <button type="button" disabled={!lines.length} onClick={() => copy(orderCodesText(lines, SHELF_BY_ID), "Item codes copied")} className="h-11 rounded-xl bg-accent text-sm font-medium text-accent-fg disabled:opacity-40">
                     Copy list
                   </button>
-                  <QrButton text={orderCodesText(lines, SHELF_BY_ID)} className="h-11 rounded-xl border border-line bg-elevated text-sm font-medium" />
+                  <QrButton text={orderCodesText(lines, SHELF_BY_ID)} showCodes className="h-11 rounded-xl border border-line bg-elevated text-sm font-medium" />
                   <button type="button" disabled={!lines.length} onClick={share} className="h-11 rounded-xl border border-line text-sm disabled:opacity-40">
                     Share
                   </button>

@@ -306,7 +306,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
           </button>
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <QrButton text={codes} label="📱 Show QR Code" className={THUMB_YELLOW + " w-full"} />
+            <QrButton text={codes} showCodes label="📱 Show QR Code" className={THUMB_YELLOW + " w-full"} />
             <button type="button" onClick={() => tools.copy(codes, "Item codes copied")} className={THUMB_YELLOW + " w-full"} data-testid="copy-order">
               📋 Copy Item Codes
             </button>
