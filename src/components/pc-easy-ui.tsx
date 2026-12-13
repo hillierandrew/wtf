@@ -118,7 +118,7 @@ function Price({ item }: { item: ShelfItem }) {
   );
 }
 
-export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: Line[]; setLines: Setter; tools: Tools; onAi: () => void; onAdvanced: () => void }) {
+export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: { lines: Line[]; setLines: Setter; tools: Tools; onAi: () => void; onAdvanced: () => void; onFive: () => void }) {
   const [view, setView] = useState<View>(() => (lines.length ? nextStep(lines, SHELF_BY_ID) ?? "done" : "start"));
   const [sheet, setSheet] = useState<null | "find" | "tweak">(null);
   const [fixed, setFixed] = useState<Fix[] | null>(null);
@@ -128,6 +128,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
   const step = view !== "start" && view !== "done" ? view : null;
   const rec = useMemo(() => (step ? recommendStep(step, lines, SHELF, SHELF_BY_ID) : null), [step, lines]);
   const covered = coveredBy(lines, SHELF_BY_ID);
+  const pickerMode = !!(step && rec && rec.picks.length);
   const p = progress(lines, SHELF_BY_ID);
   const starters = useMemo(() => GOALS.map((g) => ({ goal: g, build: starterFor(g.id, AI_BUILDS) })).filter((s) => s.build), []);
 
@@ -178,11 +179,24 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
     body = (
       <div className="space-y-4 pt-2" data-testid="easy-start">
         <div className="rounded-3xl bg-[#0f3d2a] p-5 text-white">
-          <p className="text-5xl">🖥️</p>
-          <h2 className="font-display mt-2 text-4xl font-bold leading-tight text-[#fca5a5]">Let's build a computer!</h2>
-          <p className="mt-2 text-lg">Tap one. Everything we show you fits together, so you can't get it wrong.</p>
+          <p className="text-5xl [@media(max-height:520px)]:hidden">🖥️</p>
+          <h2 className="font-display mt-2 text-4xl font-bold leading-tight text-[#fca5a5] [@media(max-height:520px)]:mt-0 [@media(max-height:520px)]:text-3xl">Let's build a computer!</h2>
+          <p className="mt-2 text-lg [@media(max-height:520px)]:hidden">Tap one. Everything we show you fits together, so you can't get it wrong.</p>
         </div>
-        <h3 className="text-xl font-extrabold">What's it for? One tap and it's done:</h3>
+        <button
+          type="button"
+          onClick={onFive}
+          data-testid="five-start"
+          className="flex min-h-[112px] w-full items-center gap-4 rounded-3xl border-4 border-[#ef4444] bg-[#3b1214] p-4 text-left shadow-[0_5px_0_#7f1d1d] active:translate-y-[3px] active:shadow-[0_2px_0_#7f1d1d]"
+        >
+          <span className="text-5xl leading-none" aria-hidden="true">⏱️</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-3xl font-bold leading-tight text-[#fecaca]">Five minutes</span>
+            <span className="mt-1 block text-base leading-snug text-[#fecaca]">Answer a few easy questions. We pick the whole PC for you.</span>
+          </span>
+          <span className="text-3xl font-bold text-[#fecaca]" aria-hidden="true">›</span>
+        </button>
+        <h3 className="text-xl font-extrabold">Or tap what it's for. One tap and it's done:</h3>
         <div className="grid grid-cols-2 gap-3" data-testid="goals">
           {starters.map(({ goal, build }) => (
             <button
@@ -216,11 +230,16 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
         <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={THUMB_YELLOW + " w-full min-h-[60px] text-xl"} data-testid="start-steps">
           🧩 {p.done ? "Keep going (" + p.done + " of " + p.total + ")" : "Build it step by step"} →
         </button>
-        {lines.length ? (
-          <button type="button" onClick={() => go("done")} className={THUMB_BLUE + " w-full"} data-testid="dock-review">
-            🏁 See my PC
+        <div className={"grid gap-2 " + (lines.length ? "grid-cols-2" : "grid-cols-1")}>
+          <button type="button" onClick={onFive} className={THUMB_BLUE + " w-full"} data-testid="dock-five">
+            ⏱️ Five minutes
           </button>
-        ) : null}
+          {lines.length ? (
+            <button type="button" onClick={() => go("done")} className={THUMB_BLUE + " w-full"} data-testid="dock-review">
+              🏁 See my PC
+            </button>
+          ) : null}
+        </div>
       </>
     );
   } else if (view === "done") {
@@ -347,19 +366,19 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
       ...fits.filter((i) => !badged.has(i.id)).sort((a, b) => a.price - b.price || a.name.localeCompare(b.name)).slice(0, 40).map((item) => ({ item, badge: null })),
     ];
     body = (
-      <div className="space-y-4 pt-3" data-testid="easy-step" data-step={slot}>
-        <div className="flex items-center gap-3">
-          <span className="flex size-16 shrink-0 items-center justify-center rounded-3xl bg-[#0f3d2a] text-4xl">{words.emoji}</span>
-          <div className="min-w-0">
+      <div className={pickerMode ? "flex min-h-0 flex-1 flex-col gap-2 pt-2" : "space-y-4 pt-3"} data-testid="easy-step" data-step={slot}>
+        <div className="flex shrink-0 items-center gap-3 [@media(max-height:520px)]:gap-2">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#0f3d2a] text-3xl [@media(max-height:520px)]:hidden">{words.emoji}</span>
+          <div className="min-w-0 [@media(max-height:520px)]:flex [@media(max-height:520px)]:items-baseline [@media(max-height:520px)]:gap-3">
             <p className="text-sm font-extrabold uppercase tracking-wide text-[#86efac]">
               Step {index + 1} of {STEPS.length}
             </p>
-            <h2 className="font-display text-3xl font-bold leading-tight" data-testid="step-title">
+            <h2 className="font-display text-3xl font-bold leading-tight [@media(max-height:520px)]:text-2xl" data-testid="step-title">
               {words.title}
             </h2>
           </div>
         </div>
-        <p className="text-lg">{words.say}</p>
+        <p className={pickerMode ? "shrink-0 text-base leading-snug [@media(max-height:520px)]:hidden" : "text-lg"}>{words.say}</p>
         {fixed?.length ? <FixNote fixed={fixed} /> : null}
         {by && !current ? (
           <div className="rounded-3xl border-4 border-[#22c55e] bg-[#14301f] p-4 text-[#bbf7d0]" data-testid="step-covered">
@@ -368,16 +387,15 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
           </div>
         ) : null}
         {current ? (
-          <div className="rounded-3xl border-4 border-[#22c55e] bg-[#14301f] p-4 text-[#bbf7d0]" data-testid="step-current">
-            <p className="text-sm font-bold">✓ You picked</p>
-            <p className="text-lg font-bold leading-snug">{current.name}</p>
+          <div className="shrink-0 rounded-2xl border-4 border-[#22c55e] bg-[#14301f] px-3 py-2 text-[#bbf7d0]" data-testid="step-current">
+            <p className="line-clamp-1 text-base font-bold leading-snug">✓ You picked: {current.name}</p>
             <CodeLabel code={current.itemCode} className={CODE_CHIP} />
-            <p className="mt-1 text-sm">Happy with it? Tap “Keep it” below. Or pick a different one.</p>
+            <p className="mt-1 text-sm [@media(max-height:520px)]:hidden">Happy with it? Tap “Keep it” below. Or pick a different one.</p>
           </div>
         ) : null}
         {rec && rec.picks.length ? (
-          <div data-testid="recs">
-            <p className="mb-2 text-sm font-bold text-muted" data-testid="flick-hint">👆 Flick sideways to see all {deck.length} that fit, then tap Pick</p>
+          <div data-testid="recs" className="flex min-h-0 flex-1 flex-col">
+            <p className="mb-1 shrink-0 text-xs font-bold text-muted [@media(max-height:520px)]:hidden" data-testid="flick-hint">👆 Flick up or down to see all {deck.length} that fit, then tap Pick</p>
             <FlickPicker
               key={slot}
               cards={deck.map((d) => ({ key: d.item.id, item: d }))}
@@ -389,7 +407,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
                 const item = d.item;
                 const top = d.badge === "Best match";
                 return (
-                  <article className={"min-h-[13.5rem] rounded-3xl border-4 bg-elevated p-4 " + (top ? "border-[#ef4444] shadow-[0_5px_0_#7f1d1d]" : active ? "border-[#22c55e]" : "border-line")} data-testid="rec" data-label={d.badge ?? "fits"} data-item={item.id}>
+                  <article className={"min-h-[9rem] [@media(max-height:520px)]:min-h-0 rounded-3xl border-4 bg-elevated p-4 [@media(max-height:520px)]:p-2 " + (top ? "border-[#ef4444] shadow-[0_5px_0_#7f1d1d]" : active ? "border-[#22c55e]" : "border-line")} data-testid="rec" data-label={d.badge ?? "fits"} data-item={item.id}>
                     {d.badge ? (
                       <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#dc2626] text-white" : "bg-[#0f3d2a] text-white")} data-testid="rec-badge">
                         {BADGE[d.badge].icon} {BADGE[d.badge].text}
@@ -397,9 +415,9 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
                     ) : (
                       <span className="inline-block rounded-full bg-subtle px-3 py-1 text-sm font-bold text-muted">✓ Fits your PC</span>
                     )}
-                    <p className="mt-2 line-clamp-3 text-lg font-bold leading-snug">{item.name}</p>
+                    <p className="mt-2 line-clamp-3 text-lg font-bold leading-snug [@media(max-height:520px)]:mt-1 [@media(max-height:520px)]:line-clamp-2 [@media(max-height:520px)]:text-base">{item.name}</p>
                     <CodeLabel code={item.itemCode} className={CODE_CHIP} />
-                    <div className="mt-2">
+                    <div className="mt-2 [@media(max-height:520px)]:mt-0">
                       <Price item={item} />
                     </div>
                   </article>
@@ -413,7 +431,7 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
             <p>Tap ← to go back and pick a different {index > 0 ? kid(STEPS[index - 1]).title.replace(/ \(.*\)/, "").toLowerCase() : "part"}.</p>
           </div>
         ) : null}
-        {rec && rec.hidden ? <p className="text-sm text-muted" data-testid="hidden-note">🙈 {rec.hidden} parts that wouldn't fit are hidden for you.</p> : null}
+        {rec && rec.hidden ? <p className="shrink-0 text-xs text-muted" data-testid="hidden-note">🙈 {rec.hidden} parts that wouldn't fit are hidden for you.</p> : null}
       </div>
     );
     const primary = current ? (
@@ -455,8 +473,8 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced }: { lines: 
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="easy-flow" data-view={view}>
-      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden" data-testid="easy-scroll">
-        <div className="mx-auto max-w-2xl px-4 pb-6">
+      <div ref={scrollRef} className={"min-h-0 flex-1 overflow-y-auto overflow-x-hidden" + (pickerMode ? " flex flex-col" : "")} data-testid="easy-scroll">
+        <div className={"mx-auto w-full max-w-2xl px-4 pb-3" + (pickerMode ? " flex min-h-0 flex-1 flex-col" : " pb-6")}>
           <span data-testid="easy-top" />
           {status}
           {body}

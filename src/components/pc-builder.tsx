@@ -35,6 +35,7 @@ import {
 import { SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
 import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
 import { AiBuilds, EasyFlow } from "@/components/pc-easy-ui";
+import { Five } from "@/components/five";
 import { nextStep, recommend, STEPS, type Pick } from "@/lib/pc-easy";
 
 const SAVE_KEY = "drew-2222-build-v1";
@@ -145,6 +146,7 @@ type Picker = { slot: SlotId; replace: string | null };
 export function PcBuilder({ onLock }: { onLock: () => void }) {
   const showCodes = useShowCodes();
   const [tab, setTab] = useState<"easy" | "ai" | "build" | "products">("easy");
+  const [five, setFive] = useState(false);
   const [lines, setLines] = useState<Line[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [picker, setPicker] = useState<Picker | null>(null);
@@ -228,6 +230,13 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
 
   return (
     <div className="store-2222 edge-in flex h-dvh min-h-0 flex-col overflow-hidden bg-bg text-fg">
+      {five ? (
+        <div className="fixed inset-0 z-40 overflow-y-auto overflow-x-hidden bg-bg pl-[var(--sa-l)] pr-[var(--sa-r)] pt-[var(--sa-t)]" data-testid="five-overlay" role="dialog" aria-modal="true" aria-label="Five minutes">
+          <div className="mx-auto flex min-h-full max-w-2xl flex-col">
+            <Five onClose={() => setFive(false)} />
+          </div>
+        </div>
+      ) : null}
       <header className="s2222-head shrink-0 ml-[calc(var(--in-l)*-1)] mr-[calc(var(--in-r)*-1)] border-b border-line pl-[calc(var(--in-l)+1rem)] pr-[calc(var(--in-r)+1rem)] pt-[max(0.75rem,var(--in-t))]">
         <div className="flex items-center justify-between gap-3">
           <button type="button" onClick={onLock} className="text-base text-muted" data-testid="lock">
@@ -241,6 +250,9 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
         <h1 className={"font-display font-medium leading-none " + (tab === "easy" ? "mt-1 text-3xl" : "mt-2 text-4xl")}>PC builder</h1>
         {tab === "easy" ? null : <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with shelf prices and item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part.</p>}
         <div className="mt-3 flex gap-1 overflow-x-auto" role="tablist">
+          <button type="button" onClick={() => setFive(true)} data-testid="five-tab" className="h-11 shrink-0 rounded-t-2xl border border-b-0 border-[#ef4444] bg-[#3b1214] px-4 text-sm font-bold text-[#fecaca]">
+            ⏱️ Five minutes
+          </button>
           {(["easy", "ai", "build", "products"] as const).map((id) => (
             <button
               key={id}
@@ -259,7 +271,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
 
       {tab === "easy" ? (
         <div className="flex min-h-0 flex-1 flex-col">
-          <EasyFlow lines={lines} setLines={setLines} tools={{ copy, share }} onAi={() => setTab("ai")} onAdvanced={() => setTab("build")} />
+          <EasyFlow lines={lines} setLines={setLines} tools={{ copy, share }} onAi={() => setTab("ai")} onAdvanced={() => setTab("build")} onFive={() => setFive(true)} />
         </div>
       ) : tab === "ai" ? (
         <div className="min-h-0 flex-1 overflow-y-auto" data-testid="ai-scroll">

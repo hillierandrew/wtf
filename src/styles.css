@@ -398,23 +398,110 @@ button:not(:disabled):active,
   overscroll-behavior: contain;
 }
 
-.flick-strip {
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-  scroll-padding-inline: 8vw;
+/* Vertical flick list (store 2222 part picker). Native scrolling = real momentum; snap is only "proximity" so a fast flick glides. */
+.vpick {
+  --card-h: 14.5rem;
 }
 
-.flick-strip::-webkit-scrollbar {
+.vpick-strip {
+  position: relative;
+  min-height: 13rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y proximity;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+  outline: none;
+}
+
+/* Spacers so the first and last card can sit in the middle of the list. Percent = the list's own height. */
+.vpick-strip::before,
+.vpick-strip::after {
+  content: "";
+  flex: 0 0 max(0px, calc(50% - var(--card-h) / 2 - 0.75rem));
+}
+
+.vpick-strip::-webkit-scrollbar {
   display: none;
 }
 
-.flick-card {
-  scroll-snap-stop: always;
+.vpick-card {
+  flex: none;
+  scroll-snap-align: center;
+  scroll-snap-stop: normal;
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .vpick {
+    --card-h: 11.5rem;
+  }
+  .vpick-strip {
+    min-height: 8rem;
+  }
+  /* Store 2222 held sideways: slim header and progress bar so the list gets the room. */
+  .store-2222 .s2222-head h1 {
+    display: none;
+  }
+  .store-2222 .s2222-head [role="tablist"] {
+    margin-top: 0.35rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) .s2222-head [role="tablist"] {
+    display: none;
+  }
+  .store-2222:has([data-testid="easy-step"]) .s2222-head {
+    padding-bottom: 0.35rem;
+  }
+  .store-2222 [data-testid="progress"] ol {
+    display: none;
+  }
+  /* The thumb dock becomes one slim row so the list gets the room. */
+  [data-testid="thumb-dock"] {
+    padding-top: 0.4rem;
+    border-top-width: 3px;
+  }
+  [data-testid="five-dock"] {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-top: 0.4rem;
+  }
+  [data-testid="five-dock"] > div {
+    display: contents;
+  }
+  [data-testid="five-dock"] button {
+    min-height: 46px !important;
+    font-size: 1rem !important;
+  }
+  [data-testid="five-dock"] > div > button,
+  [data-testid="five-dock"] > div > * {
+    min-width: 0;
+  }
+  [data-testid="thumb-dock"] > div {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  [data-testid="thumb-dock"] > div > div {
+    display: contents;
+  }
+  [data-testid="thumb-dock"] button {
+    min-height: 46px !important;
+    font-size: 1rem !important;
+    padding-inline: 0.4rem !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flick-strip {
+  .vpick-strip {
     scroll-behavior: auto;
   }
 }

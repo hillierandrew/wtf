@@ -46,7 +46,7 @@ export function buildRefs(build: Build): CodeRef[] {
 
 /** Copies ONLY the item codes of the listed products, separated by commas. names are raw product names;
  *  items, when given, are the products themselves, so each one's own item code is used. */
-export function CopyList({ names, codes, items, className }: { title?: string; names: string[]; codes?: string[]; items?: CodeRef[]; className?: string }) {
+export function CopyList({ names, codes, items, className, label }: { title?: string; names: string[]; codes?: string[]; items?: CodeRef[]; className?: string; label?: string }) {
   const [done, setDone] = useState(false);
   if (!names.length && !codes?.length) return null;
   const text = codes ? codes.map((c) => c.trim()).filter(Boolean).join(", ") : itemCodesText(items ?? names);
@@ -67,9 +67,9 @@ export function CopyList({ names, codes, items, className }: { title?: string; n
         }
       }}
     >
-      {done ? "Copied" : "Copy list"}
+      {done ? "Copied ✓" : (label ?? "Copy list")}
     </button>
-    <QrButton text={text} />
+    {label ? null : <QrButton text={text} />}
     </>
   );
 }

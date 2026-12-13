@@ -1,1 +1,0 @@
-var e={SITE:`7665`,WEB:`6308`,PHONE:`7251`,STORE:`8063`,SHOW:`1560`,MIND:`4520`,ZERO:`1928`,FIT:`5429`,CODES:`2222`},t={[e.SITE]:`site`,[e.WEB]:`site`,[e.PHONE]:`phone`,[e.STORE]:`store`,[e.SHOW]:`glass`,[e.MIND]:`spread`,[e.ZERO]:`zero`,[e.FIT]:`fit`,[e.CODES]:`codes`};function n(e){return Object.prototype.hasOwnProperty.call(t,e)?t[e]:null}export{n,e as t};

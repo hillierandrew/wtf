@@ -11,8 +11,10 @@ function buzz(ms: number) {
 }
 
 /**
- * Flick-to-pick: one big card per part in a horizontal scroll-snap strip, the next card peeking in.
- * Swipe (momentum + snap), tap a card, or press its big button to pick. Arrow buttons and ←/→ keys on desktop.
+ * Flick-to-pick, vertical: one big card per part in a tall scroll list. It scrolls natively, so a flick of the thumb
+ * keeps going on its own (momentum) and settles gently on a card (snap "proximity", never mandatory). The card in the
+ * middle band is the selected one. Tap a card or its big button to pick. Up/down buttons, ↑/↓ keys and the mouse wheel work on desktop.
+ * The list scrolls on its own and never chains into the page behind it.
  */
 export function FlickPicker<T>({
   cards,
@@ -40,7 +42,20 @@ export function FlickPicker<T>({
   useEffect(() => {
     atRef.current = 0;
     setAt(0);
-    strip.current?.scrollTo({ left: 0 });
+    strip.current?.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [keyOf]);
+
+  // Spacers above and below the list are sized from the real card height, so the first and last card can sit in the middle.
+  useEffect(() => {
+    const el = strip.current;
+    const first = el?.children[0] as HTMLElement | undefined;
+    if (!el || !first) return;
+    const set = () => el.style.setProperty("--card-h", first.offsetHeight + "px");
+    set();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(set);
+    ro.observe(first);
+    return () => ro.disconnect();
   }, [keyOf]);
 
   const measure = useCallback(() => {
@@ -48,11 +63,11 @@ export function FlickPicker<T>({
     const el = strip.current;
     if (!el) return;
     const kids = Array.from(el.children) as HTMLElement[];
-    const mid = el.scrollLeft + el.clientWidth / 2;
+    const mid = el.scrollTop + el.clientHeight / 2;
     let best = 0;
     let dist = Infinity;
     kids.forEach((k, i) => {
-      const d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid);
+      const d = Math.abs(k.offsetTop + k.offsetHeight / 2 - mid);
       if (d < dist) {
         dist = d;
         best = i;
@@ -75,7 +90,7 @@ export function FlickPicker<T>({
     const n = Math.max(0, Math.min(cards.length - 1, i));
     const kid = el.children[n] as HTMLElement | undefined;
     if (!kid) return;
-    el.scrollTo({ left: kid.offsetLeft - (el.clientWidth - kid.offsetWidth) / 2, behavior: "smooth" });
+    el.scrollTo({ top: kid.offsetTop - (el.clientHeight - kid.offsetHeight) / 2, behavior: "smooth" });
   }, [cards.length]);
 
   useEffect(() => {
@@ -83,8 +98,8 @@ export function FlickPicker<T>({
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
       if (document.querySelector("[role=dialog]")) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); go(atRef.current + 1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); go(atRef.current - 1); }
+      if (e.key === "ArrowDown") { e.preventDefault(); go(atRef.current + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); go(atRef.current - 1); }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -99,57 +114,48 @@ export function FlickPicker<T>({
   };
 
   return (
-    <section className="relative -mx-4" aria-roledescription="carousel" aria-label={label} data-testid={testid} data-index={at} data-count={cards.length}>
-      <div
-        ref={strip}
-        onScroll={onScroll}
-        className="flick-strip flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth px-[8vw] pb-2 pt-1 sm:px-[calc(50%-15rem)]"
-        data-testid={testid + "-strip"}
-      >
-        {cards.map((c, i) => {
-          const active = i === at;
-          const picked = isPicked?.(c.item) ?? false;
-          return (
-            <div
-              key={c.key}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={(i + 1) + " of " + cards.length}
-              className={"flick-card w-[84vw] max-w-[30rem] shrink-0 snap-center transition-[transform,opacity] duration-200 " + (active ? "opacity-100" : "scale-[0.96] opacity-70")}
-              data-testid={testid + "-card"}
-              data-active={active ? "true" : "false"}
-              onClick={(e) => {
-                if ((e.target as HTMLElement).closest("button, a, [role=button], [role=radio]")) return;
-                pick(c.item, i);
-              }}
-            >
-              {render(c.item, i, active)}
-              <button
-                type="button"
-                onClick={() => pick(c.item, i)}
-                disabled={picked}
-                className={"mt-2 flex min-h-[56px] w-full items-center justify-center rounded-2xl px-4 text-lg font-extrabold shadow-[0_4px_0_rgba(0,0,0,0.3)] active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,0.3)] disabled:opacity-50 " + (active ? "bg-[#dc2626] text-white" : "bg-[#15803d] text-white")}
-                data-testid={testid + "-pick"}
+    <section className="vpick relative flex min-h-0 flex-1 flex-col" aria-roledescription="carousel" aria-label={label} data-testid={testid} data-index={at} data-count={cards.length} data-axis="vertical">
+      <div className="flex min-h-0 flex-1 gap-2">
+        <div ref={strip} onScroll={onScroll} tabIndex={0} aria-label={label + ", scroll up or down"} className="vpick-strip min-w-0 flex-1" data-testid={testid + "-strip"}>
+          {cards.map((c, i) => {
+            const active = i === at;
+            const picked = isPicked?.(c.item) ?? false;
+            return (
+              <div
+                key={c.key}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={(i + 1) + " of " + cards.length}
+                className={"flick-card vpick-card transition-[transform,opacity] duration-200 " + (active ? "opacity-100" : "scale-[0.95] opacity-60")}
+                data-testid={testid + "-card"}
+                data-active={active ? "true" : "false"}
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest("button, a, [role=button], [role=radio]")) return;
+                  pick(c.item, i);
+                }}
               >
-                {picked ? "Picked ✓" : active ? pickLabel(c.item, i) : "Show this one"}
-              </button>
-            </div>
-          );
-        })}
-      </div>
-      <div className="mt-1 flex items-center justify-center gap-3 px-4">
-        <button type="button" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous part" className="flex size-11 items-center justify-center rounded-full border-2 border-line bg-elevated text-xl font-bold disabled:opacity-30" data-testid={testid + "-prev"}>‹</button>
-        <div className="flex min-w-[6.5rem] flex-col items-center">
-          <span className="text-base font-extrabold tabular-nums" data-testid={testid + "-counter"} aria-live="polite">{at + 1} / {cards.length}</span>
-          {cards.length <= 12 ? (
-            <span className="mt-1 flex gap-1" aria-hidden="true">
-              {cards.map((c, i) => <span key={c.key} className={"h-1.5 rounded-full transition-all " + (i === at ? "w-4 bg-[#16a34a]" : "w-1.5 bg-line")} />)}
-            </span>
-          ) : (
-            <span className="text-xs text-muted">swipe for more</span>
-          )}
+                {render(c.item, i, active)}
+                <button
+                  type="button"
+                  onClick={() => pick(c.item, i)}
+                  disabled={picked}
+                  className={"mt-2 flex min-h-[56px] [@media(max-height:520px)]:mt-1 [@media(max-height:520px)]:min-h-[44px] w-full items-center justify-center rounded-2xl px-4 text-lg font-extrabold shadow-[0_4px_0_rgba(0,0,0,0.3)] active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,0.3)] disabled:opacity-50 " + (active ? "bg-[#dc2626] text-white" : "bg-[#15803d] text-white")}
+                  data-testid={testid + "-pick"}
+                >
+                  {picked ? "Picked ✓" : active ? pickLabel(c.item, i) : "Show this one"}
+                </button>
+              </div>
+            );
+          })}
         </div>
-        <button type="button" onClick={() => go(at + 1)} disabled={at >= cards.length - 1} aria-label="Next part" className="flex size-11 items-center justify-center rounded-full border-2 border-line bg-elevated text-xl font-bold disabled:opacity-30" data-testid={testid + "-next"}>›</button>
+        <div className="flex w-[3.75rem] shrink-0 flex-col items-center justify-between gap-2 py-1">
+          <button type="button" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous part" className="flex size-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#14301f] text-2xl font-bold text-[#bbf7d0] active:translate-y-[2px] disabled:opacity-30" data-testid={testid + "-prev"}>▲</button>
+          <div className="flex flex-col items-center text-center">
+            <span className="text-base font-extrabold leading-tight tabular-nums" data-testid={testid + "-counter"} aria-live="polite">{at + 1} / {cards.length}</span>
+            <span className="mt-0.5 text-[0.65rem] leading-tight text-muted">flick<br />up or down</span>
+          </div>
+          <button type="button" onClick={() => go(at + 1)} disabled={at >= cards.length - 1} aria-label="Next part" className="flex size-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#14301f] text-2xl font-bold text-[#bbf7d0] active:translate-y-[2px] disabled:opacity-30" data-testid={testid + "-next"}>▼</button>
+        </div>
       </div>
     </section>
   );
