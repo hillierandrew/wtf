@@ -1,4 +1,4 @@
-import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
+import { Component, createContext, lazy, Suspense, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { DoorAscii } from "@/components/door-ascii";
 import { startEdge } from "@/lib/edge";
 
@@ -84,9 +84,11 @@ export function Gate({ children }: { children: React.ReactNode }) {
   if (door === "wait") return <div className="min-h-dvh bg-[#141210]" />;
   if (door === "bots") {
     return (
-      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
-        <Bots onLock={lock} />
-      </Suspense>
+      <DoorBoundary name="1111" onLock={lock}>
+        <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+          <Bots onLock={lock} />
+        </Suspense>
+      </DoorBoundary>
     );
   }
 
@@ -100,9 +102,11 @@ export function Gate({ children }: { children: React.ReactNode }) {
 
   if (door === "codes") {
     return (
-      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
-        <CodesStore onLock={lock} />
-      </Suspense>
+      <DoorBoundary name="2222" onLock={lock}>
+        <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+          <CodesStore onLock={lock} />
+        </Suspense>
+      </DoorBoundary>
     );
   }
 
@@ -150,6 +154,37 @@ export function Gate({ children }: { children: React.ReactNode }) {
   }
   if (door === "closed") return <Lock onOpen={enter} />;
   return <DoorLock.Provider value={lock}>{children}</DoorLock.Provider>;
+}
+
+function DoorBoundary({ name, onLock, children }: { name: string; onLock: () => void; children: ReactNode }) {
+  return (
+    <Catch onLock={onLock} name={name}>
+      {children}
+    </Catch>
+  );
+}
+
+class Catch extends Component<{ name: string; onLock: () => void; children: ReactNode }, { error: string }> {
+  state = { error: "" };
+  static getDerivedStateFromError(error: unknown) {
+    return { error: error instanceof Error ? error.message : "This store didn't open." };
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bg px-6 text-center text-fg">
+        <p className="text-sm tracking-[0.22em] text-muted">STORE {this.props.name}</p>
+        <p className="font-display text-2xl">This store didn't open.</p>
+        <p className="max-w-sm text-sm text-muted">{this.state.error}</p>
+        <button type="button" onClick={() => window.location.reload()} className="h-12 rounded-full bg-accent px-5 font-medium text-accent-fg">
+          Try again
+        </button>
+        <button type="button" onClick={this.props.onLock} className="text-sm text-muted">
+          Back to the door
+        </button>
+      </div>
+    );
+  }
 }
 
 function fromKey(event: KeyboardEvent): string | null {

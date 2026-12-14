@@ -229,7 +229,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
   const checksFor = (id: string) => checks.filter((c) => c.ids.includes(id) && c.status !== "ok");
 
   return (
-    <div className="store-2222 edge-in flex h-dvh min-h-0 flex-col overflow-hidden bg-bg text-fg">
+    <div className="store-2222 edge-in fixed inset-0 z-30 flex min-h-0 flex-col overflow-hidden bg-bg text-fg">
       {five ? (
         <div className="fixed inset-0 z-40 overflow-y-auto overflow-x-hidden bg-bg pl-[var(--sa-l)] pr-[var(--sa-r)] pt-[var(--sa-t)]" data-testid="five-overlay" role="dialog" aria-modal="true" aria-label="Five minutes">
           <div className="mx-auto flex min-h-full max-w-2xl flex-col">
