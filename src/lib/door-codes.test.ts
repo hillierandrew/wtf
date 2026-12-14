@@ -3,10 +3,16 @@ import test from "node:test";
 import { DOOR_CODES, doorFor } from "./door-codes.ts";
 
 const OLD = ["1234", "6969", "5678", "7777", "6767", "6666", "0000", "2000"];
+const KEPT = new Set(["2222", "1111"]);
 
 test("2222 still opens the PC-building store", () => {
   assert.equal(DOOR_CODES.CODES, "2222");
   assert.equal(doorFor("2222"), "codes");
+});
+
+test("1111 opens the bot log", () => {
+  assert.equal(DOOR_CODES.BOTS, "1111");
+  assert.equal(doorFor("1111"), "bots");
 });
 
 test("new codes open their stores", () => {
@@ -30,7 +36,7 @@ test("codes are unique 4-digit, not obvious patterns", () => {
   assert.equal(new Set(all).size, all.length);
   for (const c of all) {
     assert.match(c, /^\d{4}$/);
-    if (c === "2222") continue;
+    if (KEPT.has(c)) continue;
     assert.ok(!OLD.includes(c), c);
     const d = [...c].map(Number);
     const steps = new Set([d[1] - d[0], d[2] - d[1], d[3] - d[2]]);

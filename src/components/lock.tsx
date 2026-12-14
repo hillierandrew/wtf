@@ -14,6 +14,7 @@ const Spread = lazy(() => import("@/components/spread").then((mod) => ({ default
 const Zero = lazy(() => import("@/components/zero").then((mod) => ({ default: mod.Zero })));
 const Fit = lazy(() => import("@/components/fit").then((mod) => ({ default: mod.Fit })));
 const CodesStore = lazy(() => import("@/components/codes-store").then((mod) => ({ default: mod.CodesStore })));
+const Bots = lazy(() => import("@/components/bots").then((mod) => ({ default: mod.Bots })));
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK"] as const;
 
 export const DoorLock = createContext<() => void>(() => {});
@@ -39,7 +40,7 @@ function tone(kind: "tap" | "no" | "yes") {
   }
 }
 
-type Door = "wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes";
+type Door = "wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes" | "bots";
 
 export function Gate({ children }: { children: React.ReactNode }) {
   const [door, setDoor] = useState<Door>("closed");
@@ -48,7 +49,7 @@ export function Gate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem("drew-gate");
-      setDoor(saved === "codes" ? "codes" : saved === "fit" ? "fit" : saved === "zero" ? "zero" : saved === "spread" ? "spread" : saved === "glass" ? "glass" : saved === "store" ? "store" : saved === "phone" ? "phone" : saved === "1" ? "site" : "closed");
+      setDoor(saved === "bots" ? "bots" : saved === "codes" ? "codes" : saved === "fit" ? "fit" : saved === "zero" ? "zero" : saved === "spread" ? "spread" : saved === "glass" ? "glass" : saved === "store" ? "store" : saved === "phone" ? "phone" : saved === "1" ? "site" : "closed");
     } catch {
       setDoor("closed");
     }
@@ -81,6 +82,14 @@ export function Gate({ children }: { children: React.ReactNode }) {
   }
 
   if (door === "wait") return <div className="min-h-dvh bg-[#141210]" />;
+  if (door === "bots") {
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+        <Bots onLock={lock} />
+      </Suspense>
+    );
+  }
+
   if (door === "fit") {
     return (
       <Suspense fallback={<div className="min-h-dvh bg-bg" />}>

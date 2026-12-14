@@ -1,8 +1,9 @@
 /**
  * Door keypad codes. Each code opens one store. 2222 stays the PC-building store; every other code was
  * re-rolled (PRI-15) from a real random source, and the old codes no longer open anything.
+ * 1111 is the public bot log, chosen on purpose.
  */
-export type DoorStore = "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes";
+export type DoorStore = "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes" | "bots";
 
 export const DOOR_CODES = {
   /** Main PC floor (builder, prices, guides). */
@@ -23,6 +24,8 @@ export const DOOR_CODES = {
   FIT: "5429",
   /** Easy PC-building store. Unchanged. */
   CODES: "2222",
+  /** Public log of what the bots did. No names or addresses. */
+  BOTS: "1111",
 } as const;
 
 const DOORS: Record<string, DoorStore> = {
@@ -35,6 +38,7 @@ const DOORS: Record<string, DoorStore> = {
   [DOOR_CODES.ZERO]: "zero",
   [DOOR_CODES.FIT]: "fit",
   [DOOR_CODES.CODES]: "codes",
+  [DOOR_CODES.BOTS]: "bots",
 };
 
 /** Which store a typed code opens, or null for a wrong code. */
