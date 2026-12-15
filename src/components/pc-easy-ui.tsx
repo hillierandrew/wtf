@@ -5,6 +5,7 @@ import { FlickPicker } from "@/components/flick-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
 import { Badge, LIST_DATE, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
+import { measureFor } from "@/components/part-look";
 import { orderCodesText, buildFacts, checkBuild, coveredBy, money, shortName, SLOT_BY_ID, SLOTS, summaryHeadline, totals, type Line, type SlotId } from "@/lib/pc-build";
 import { BUDGETS, easyOk, GOALS, isAirtight, nextStep, pickAndFix, PLAY_GAMES, POWER_WORDS, progress, rankName, recommendStep, repairBuild, STEP_KID, starterFor, STEPS, type AiBuild, type Fix, type Goal, type Pick, type Rec } from "@/lib/pc-easy";
 import { AI_BUILDS, SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
@@ -52,6 +53,7 @@ function PinnedPick({ item, live }: { item: ShelfItem; live: boolean }) {
         </div>
         <span className="shrink-0 text-right text-base font-extrabold tabular-nums leading-none text-white">
           <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>
+          {measureFor(item) ? <span className="mt-1 block text-[11px] font-semibold leading-tight text-[#86efac]">{measureFor(item)?.headline}</span> : null}
         </span>
       </div>
     </div>

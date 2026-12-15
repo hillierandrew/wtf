@@ -588,6 +588,20 @@ export function shortName(item: { name: string }): string {
   return n.length > 60 ? n.slice(0, 57).trimEnd() + "…" : n;
 }
 
+/** One line for the finished build: core parts by name, then a count of desk gear. */
+export function buildFacts(lines: Line[], byId: Map<string, BItem>): string {
+  const bits: string[] = [];
+  for (const slot of CORE) {
+    const items = lines.map((line) => byId.get(line.id)).filter((item): item is BItem => !!item && item.slot === slot);
+    if (items.length) bits.push(items.map(shortName).join(", "));
+  }
+  const desk = lines.map((line) => byId.get(line.id)).filter((item): item is BItem => !!item && !CORE.includes(item.slot) && item.slot !== "desktop");
+  if (desk.length) bits.push(desk.length + (desk.length === 1 ? " desk item" : " desk items"));
+  const desktop = lines.map((line) => byId.get(line.id)).find((item) => item?.slot === "desktop");
+  if (desktop) bits.unshift(shortName(desktop));
+  return bits.join(" · ");
+}
+
 // ---------- share codes ----------
 
 const SHARE_PREFIX = "PC2222-";

@@ -37,6 +37,7 @@ import { SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
 import { Badge, chips, LIST_DATE, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
 import { AiBuilds, EasyFlow } from "@/components/pc-easy-ui";
 import { Five } from "@/components/five";
+import { measureFor, PartLook } from "@/components/part-look";
 import { nextStep, recommend, STEPS, type Pick } from "@/lib/pc-easy";
 
 const SAVE_KEY = "drew-2222-build-v1";
@@ -146,7 +147,7 @@ type Picker = { slot: SlotId; replace: string | null };
 
 export function PcBuilder({ onLock }: { onLock: () => void }) {
   const showCodes = useShowCodes();
-  const [tab, setTab] = useState<"easy" | "ai" | "build" | "products">("easy");
+  const [tab, setTab] = useState<"easy" | "ai" | "build" | "look" | "products">("easy");
   const [five, setFive] = useState(false);
   const [lines, setLines] = useState<Line[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -249,12 +250,18 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
           </p>
         </div>
         <h1 className={"font-display font-medium leading-none " + (tab === "easy" ? "mt-1 text-3xl" : "mt-2 text-4xl")}>PC builder</h1>
-        {tab === "easy" ? null : <p className="mt-2 text-sm text-muted">2222. Build a PC from the parts on this site, with shelf prices and item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part.</p>}
+        {tab === "easy" ? null : (
+          <p className="mt-2 text-sm text-muted">
+            {tab === "look"
+              ? "Look up one kind of part. Specs are on the card. The price math, when this shelf has one, sits under the price."
+              : "2222. Build a PC from the parts on this site, with shelf prices and item codes. Easy walks you through it, AI builds are ready to go, Advanced shows every part."}
+          </p>
+        )}
         <div className="mt-3 flex gap-1 overflow-x-auto" role="tablist">
           <button type="button" onClick={() => setFive(true)} data-testid="five-tab" className="h-11 shrink-0 rounded-t-2xl border border-b-0 border-[#ef4444] bg-[#3b1214] px-4 text-sm font-bold text-[#fecaca]">
             ⏱️ Five minutes
           </button>
-          {(["easy", "ai", "build", "products"] as const).map((id) => (
+          {(["easy", "ai", "build", "look", "products"] as const).map((id) => (
             <button
               key={id}
               type="button"
@@ -277,6 +284,15 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
       ) : tab === "ai" ? (
         <div className="min-h-0 flex-1 overflow-y-auto" data-testid="ai-scroll">
           <AiBuilds lines={lines} setLines={setLines} onUse={() => setTab("easy")} onCustomize={() => setTab("build")} />
+        </div>
+      ) : tab === "look" ? (
+        <div className="min-h-0 flex-1">
+          <PartLook
+            onAdd={(item) => {
+              setLines((current) => addPart(current, item, SHELF_BY_ID));
+              setNote("Added " + shortName(item));
+            }}
+          />
         </div>
       ) : tab === "products" ? (
         <div className="min-h-0 flex-1">
@@ -557,7 +573,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
   );
 }
 
-const TAB_LABEL = { easy: "Easy", ai: "AI builds", build: "Advanced", products: "All products" } as const;
+const TAB_LABEL = { easy: "Easy", ai: "AI builds", build: "Advanced", look: "Look up", products: "All products" } as const;
 
 function order(c: Check) {
   return c.status === "conflict" ? 3 : c.status === "check" ? 2 : c.status === "ok" ? 1 : 0;
@@ -755,6 +771,7 @@ function PickerPanel({ picker, lines, onPick, onClose, onSlot }: { picker: Picke
                   <p className="mt-0.5 text-base font-extrabold leading-snug text-white">{picked.name}</p>
                   <CodeLabel code={picked.itemCode} className="mt-1 block text-xs text-[#bbf7d0]" />
                   <p className="text-sm font-semibold tabular-nums text-white">{priceLabel(picked)}{line.qty > 1 && !picked.missingPrice ? " × " + line.qty + " = " + money((Math.round(picked.price * 100) * line.qty) / 100) : ""}</p>
+                  {measureFor(picked) ? <p className="text-xs font-semibold text-[#86efac]">{measureFor(picked)?.headline}</p> : null}
                 </div>
               ))}
             </div>
@@ -823,8 +840,11 @@ function PickerPanel({ picker, lines, onPick, onClose, onSlot }: { picker: Picke
                       <Badge status={st.status} /> <span className="ml-1">{st.title}.</span> <span className="text-muted">{st.detail}</span>
                     </p>
                   ) : null}
-                  <div className="mt-2 flex items-center justify-between gap-3">
-                    <span className="text-lg font-semibold tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo> <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="font-normal" /></span>
+                  <div className="mt-2 flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="text-lg font-semibold tabular-nums"><PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo> <OntarioStock ccId={item.ccId} name={item.name} price={item.price} className="font-normal" /></span>
+                      {measureFor(item) ? <p className="text-xs font-semibold text-ok" data-testid="unit-price">{measureFor(item)?.headline}</p> : null}
+                    </div>
                     <button type="button" onClick={() => onPick(item)} disabled={isCurrent} className={"h-10 shrink-0 rounded-full px-4 text-sm font-medium disabled:opacity-40 " + (isPicked ? "border border-line" : "bg-accent text-accent-fg")} data-testid="pick">
                       {isCurrent ? "Current" : picker.replace ? "Swap in" : isPicked ? (slot.multi ? "Add one more" : "Picked") : "Add"}
                     </button>
