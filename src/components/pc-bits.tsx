@@ -1,7 +1,15 @@
+import stamp from "@/data/last-updated.json";
 import { formLabel, lowerLabel, money, SLOT_BY_ID, type Status } from "@/lib/pc-build";
 import type { ShelfItem } from "@/lib/pc-parts";
 
 // Small pieces shared by the store 2222 builder screens.
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** Shelf list date, from the catalog stamp. "2026-12-11" becomes "Dec 11, 2026". */
+export const LIST_DATE = (() => {
+  const [y, m, d] = stamp.lastUpdated.split("-");
+  return `${MONTHS[Number(m) - 1] ?? m} ${Number(d)}, ${y}`;
+})();
 
 export const STATUS_LABEL: Record<Status, string> = { conflict: "Conflict", check: "Double-check", ok: "Matches", unknown: "Not checked" };
 export const STATUS_TONE: Record<Status, string> = {

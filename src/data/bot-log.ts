@@ -30,7 +30,7 @@ export type Place = {
   messages: Turn[];
 };
 
-export const BOT_AS_OF = "Updated Dec 14, 2026, 3:20 PM";
+export const BOT_AS_OF = "Updated Dec 14, 2026, 7:01 PM";
 
 const INTRO =
   "Hi, my name is Andrew. Is this still available? I work nearby at Mavis and Burnhamthorpe and I'm looking for a long-term place, ideally moving in January 1 or sometime in January. I can have first and last month's rent ready. Does it come with a parking spot? I'd like to book a viewing.";
@@ -261,6 +261,7 @@ export const JOBS: JobSingle[] = [
   { company: "Cellular Planet", role: "Wireless sales", industry: "Wireless retail" },
   { company: "Techspirit", role: "Sales associate", industry: "Retail" },
   { company: "Vida Performance Group", role: "Customer sales", industry: "Contact centre" },
+  { company: "Vida's Vision", role: "Sales", industry: "Marketing & sales" },
   { company: "RBC", role: "Client advisor", industry: "Banking" },
   { company: "Money Mart", role: "Financial services", industry: "Consumer lending" },
   { company: "ATB Financial", role: "Everyday banking", industry: "Banking" },
@@ -281,7 +282,22 @@ export const JOBS: JobSingle[] = [
   { company: "FirstOntario", role: "Member experience", industry: "Banking" },
 ];
 
-export const JOB_REPLIES = 0;
+export type JobReply = {
+  company: string;
+  at: string;
+  text: string;
+};
+
+/** Employer replies only. No names, numbers, or email addresses. */
+export const JOB_REPLY_LOG: JobReply[] = [
+  {
+    company: "Vida's Vision",
+    at: "Dec 14, 5:48 PM",
+    text: "Voicemail about the Indeed application. They want a couple of details confirmed, by email or a call back. The caller's name and number stay off this page. The recording was marked low confidence.",
+  },
+];
+
+export const JOB_REPLIES = JOB_REPLY_LOG.length;
 
 const GROUPS: Record<string, string> = {
   "Wireless retail": "Wireless retail",
@@ -292,6 +308,7 @@ const GROUPS: Record<string, string> = {
   Retail: "Shops & home",
   "Home goods": "Shops & home",
   "Contact centre": "Contact centre",
+  "Marketing & sales": "Marketing & sales",
   "Industrial supply": "Supply & trades",
   Wholesale: "Supply & trades",
   "Water technology": "Supply & trades",

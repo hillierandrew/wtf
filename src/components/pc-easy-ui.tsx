@@ -1,10 +1,11 @@
 import { QrButton } from "@/components/qr-button";
+import { UpgradeFlow } from "@/components/upgrade";
 import { OntarioStock, PriceInfo } from "@/components/price-info";
 import { FlickPicker } from "@/components/flick-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CodeLabel } from "@/components/item-code";
-import { Badge, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
-import { orderCodesText, checkBuild, coveredBy, money, shortName, SLOT_BY_ID, SLOTS, summaryHeadline, totals, type Line, type SlotId } from "@/lib/pc-build";
+import { Badge, LIST_DATE, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
+import { orderCodesText, buildFacts, checkBuild, coveredBy, money, shortName, SLOT_BY_ID, SLOTS, summaryHeadline, totals, type Line, type SlotId } from "@/lib/pc-build";
 import { BUDGETS, easyOk, GOALS, isAirtight, nextStep, pickAndFix, PLAY_GAMES, POWER_WORDS, progress, rankName, recommendStep, repairBuild, STEP_KID, starterFor, STEPS, type AiBuild, type Fix, type Goal, type Pick, type Rec } from "@/lib/pc-easy";
 import { AI_BUILDS, SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
 
@@ -13,6 +14,238 @@ type Tools = { copy: (text: string, done: string) => void; share: () => void };
 
 const BIG = "min-h-14 w-full rounded-2xl px-5 text-lg font-semibold";
 const SECOND = BIG + " border-2 border-line bg-elevated";
+
+const SHORT: Record<string, string> = {
+  cpu: "Brain",
+  motherboard: "Board",
+  cooler: "Cool",
+  memory: "RAM",
+  gpu: "Graphics",
+  storage: "Drive",
+  psu: "Power",
+  case: "Case",
+};
+
+type DeckCard = { item: ShelfItem; badge: Pick["label"] | null };
+
+function deckFor(rec: Rec, currentId: string | null): DeckCard[] {
+  const badged = new Set(rec.picks.map((pk) => pk.item.id));
+  return [
+    ...rec.picks.filter((pk) => pk.item.id !== currentId).map((pk) => ({ item: pk.item as ShelfItem, badge: pk.label })),
+    ...(rec.fits as ShelfItem[])
+      .filter((item) => !badged.has(item.id) && item.id !== currentId)
+      .sort((a, b) => a.price - b.price || a.name.localeCompare(b.name))
+      .slice(0, 40)
+      .map((item) => ({ item, badge: null as DeckCard["badge"] })),
+  ];
+}
+
+function PinnedPick({ item, live }: { item: ShelfItem; live: boolean }) {
+  return (
+    <div className="pin-pick pick-lock shrink-0" data-testid={live ? "step-current" : "pinned-pick"} data-item={item.id}>
+      <div className="flex items-center gap-2.5">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#15803d] text-lg font-extrabold text-white" aria-hidden="true">✓</span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#86efac]">Your pick · stays up top</p>
+          <p className="line-clamp-2 text-sm font-extrabold leading-tight text-white">{item.name}</p>
+          <CodeLabel code={item.itemCode} className="mt-1 inline-block rounded-md bg-[#dc2626] px-1.5 py-0.5 font-mono text-[11px] font-bold text-white" />
+        </div>
+        <span className="shrink-0 text-right text-base font-extrabold tabular-nums leading-none text-white">
+          <PriceInfo ccId={item.ccId} name={item.name} price={item.price}>{priceLabel(item)}</PriceInfo>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function StepShelf({ slot, lines, recs, fixed, flash, onJump, onPick }: { slot: SlotId; lines: Line[]; recs: Partial<Record<SlotId, Rec>>; fixed: Fix[] | null; flash: number; onJump: (next: SlotId) => void; onPick: (item: ShelfItem) => void }) {
+  const pagesRef = useRef<HTMLDivElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const fromScroll = useRef(false);
+  const ready = useRef(false);
+  const lock = useRef<number | null>(null);
+  const slotRef = useRef(slot);
+  slotRef.current = slot;
+  const covered = coveredBy(lines, SHELF_BY_ID);
+  const index = STEPS.indexOf(slot);
+  const words = kid(slot);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    const btn = rail?.querySelector<HTMLElement>(`[data-slot="${slot}"]`);
+    if (rail && btn) {
+      const left = btn.offsetLeft - (rail.clientWidth - btn.offsetWidth) / 2;
+      rail.scrollTo({ left: Math.max(0, left), behavior: ready.current ? "smooth" : "auto" });
+    }
+    const el = pagesRef.current;
+    if (!el) return;
+    if (fromScroll.current) {
+      fromScroll.current = false;
+      ready.current = true;
+      return;
+    }
+    const i = Math.max(0, STEPS.indexOf(slot));
+    const align = () => {
+      const width = el.clientWidth;
+      if (!width) return false;
+      lock.current = i;
+      el.scrollTo({ left: i * width, behavior: "auto" });
+      lock.current = null;
+      return true;
+    };
+    if (!align()) requestAnimationFrame(() => align());
+    ready.current = true;
+  }, [slot]);
+
+  useEffect(() => {
+    const el = pagesRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 6) return;
+      el.scrollLeft += e.deltaX;
+      e.preventDefault();
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  function onPagesScroll() {
+    const el = pagesRef.current;
+    if (!el || el.clientWidth < 8) return;
+    const i = Math.max(0, Math.min(STEPS.length - 1, Math.round(el.scrollLeft / el.clientWidth)));
+    if (lock.current != null) {
+      if (i === lock.current) lock.current = null;
+      return;
+    }
+    const next = STEPS[i];
+    if (next && next !== slotRef.current) {
+      fromScroll.current = true;
+      slotRef.current = next;
+      onJump(next);
+    }
+  }
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (document.querySelector("[role=dialog]")) return;
+      const i = STEPS.indexOf(slotRef.current);
+      if (e.key === "ArrowRight" && i < STEPS.length - 1) {
+        e.preventDefault();
+        onJump(STEPS[i + 1]);
+      } else if (e.key === "ArrowLeft" && i > 0) {
+        e.preventDefault();
+        onJump(STEPS[i - 1]);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onJump]);
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-2 pt-1" data-testid="easy-step" data-step={slot}>
+      <div className="flex shrink-0 items-center gap-1">
+        <button type="button" aria-label="Previous category" disabled={index <= 0} onClick={() => index > 0 && onJump(STEPS[index - 1])} className="flex size-11 shrink-0 items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#14301f] text-2xl font-bold text-[#bbf7d0] disabled:opacity-30" data-testid="cat-prev">‹</button>
+        <div ref={railRef} className="shelf-rail flex min-w-0 flex-1 gap-1 overflow-x-auto py-0.5" data-testid="category-rail" aria-label="Part categories">
+          {STEPS.map((s) => {
+            const picked = lines.some((l) => SHELF_BY_ID.get(l.id)?.slot === s);
+            const here = s === slot;
+            return (
+              <button
+                key={s}
+                type="button"
+                data-slot={s}
+                aria-current={here ? "true" : undefined}
+                onClick={() => onJump(s)}
+                className={"flex h-12 shrink-0 items-center gap-1 rounded-2xl border-2 px-2.5 text-sm font-extrabold " + (here ? "border-[#22c55e] bg-[#15803d] text-white" : picked ? "border-[#14532d] bg-[#14301f] text-[#bbf7d0]" : "border-line bg-elevated text-muted")}
+              >
+                <span aria-hidden="true">{kid(s).emoji}</span>
+                <span>{SHORT[s] ?? s}</span>
+                {picked ? <span aria-hidden="true">✓</span> : null}
+              </button>
+            );
+          })}
+        </div>
+        <button type="button" aria-label="Next category" disabled={index >= STEPS.length - 1} onClick={() => index < STEPS.length - 1 && onJump(STEPS[index + 1])} className="flex size-11 shrink-0 items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#14301f] text-2xl font-bold text-[#bbf7d0] disabled:opacity-30" data-testid="cat-next">›</button>
+      </div>
+      <div className="shrink-0">
+        <h2 className="font-display text-2xl font-bold leading-none" data-testid="step-title">{words.title}</h2>
+        <p className="mt-0.5 text-sm leading-snug" data-testid="step-say">{words.say}</p>
+        <p className="text-xs font-bold text-muted" data-testid="flick-hint">Left and right change the part. Up and down change the item. Your pick stays at the top.</p>
+      </div>
+      {fixed?.length ? (
+        <div className="max-h-28 shrink-0 overflow-y-auto">
+          <FixNote fixed={fixed} />
+        </div>
+      ) : null}
+      <div ref={pagesRef} onScroll={onPagesScroll} className="shelf-x min-h-0 flex-1" data-testid="shelf" data-axis="both" aria-label="Categories, swipe sideways">
+        {STEPS.map((s) => {
+          const current = lines.map((l) => SHELF_BY_ID.get(l.id)).find((item) => item?.slot === s);
+          const here = s === slot;
+          const by = covered.get(s);
+          const pageRec = recs[s] ?? null;
+          const deck = pageRec ? deckFor(pageRec, current?.id ?? null) : [];
+          return (
+            <div key={s} className="shelf-page px-0.5" data-shelf={s}>
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+                {current ? <PinnedPick key={here ? current.id + ":" + flash : current.id} item={current} live={here} /> : null}
+                {by && !current ? (
+                  <div className="shrink-0 rounded-2xl border-4 border-[#22c55e] bg-[#14301f] p-3 text-[#bbf7d0]" data-testid={here ? "step-covered" : undefined}>
+                    <p className="text-lg font-extrabold">✓ Already covered</p>
+                    <p className="text-sm">{by.coolerIncluded && s === "cooler" ? "Your Brain comes with its own cooler." : shortName(by) + " already includes this."}</p>
+                  </div>
+                ) : null}
+                {pageRec && deck.length ? (
+                  <div data-testid={here ? "recs" : undefined} className="flex min-h-0 flex-1 flex-col">
+                    <FlickPicker
+                      key={s + ":" + (current?.id ?? "")}
+                      cards={deck.map((d) => ({ key: d.item.id, item: d }))}
+                      label={kid(s).title + " choices"}
+                      hotkeys={here}
+                      onPick={(d) => onPick(d.item)}
+                      pickLabel={(d) => "Pick this " + (d.badge ? BADGE[d.badge].icon : "👍")}
+                      render={(d, _i, active) => {
+                        const item = d.item;
+                        const top = d.badge === "Best match";
+                        return (
+                          <article className={"min-h-[9rem] [@media(max-height:520px)]:min-h-0 rounded-3xl border-4 bg-elevated p-4 [@media(max-height:520px)]:p-2 " + (top ? "border-[#ef4444] shadow-[0_5px_0_#7f1d1d]" : active ? "border-[#22c55e]" : "border-line")} data-testid="rec" data-label={d.badge ?? "fits"} data-item={item.id}>
+                            {d.badge ? (
+                              <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#dc2626] text-white" : "bg-[#0f3d2a] text-white")} data-testid="rec-badge">
+                                {BADGE[d.badge].icon} {BADGE[d.badge].text}
+                              </span>
+                            ) : (
+                              <span className="inline-block rounded-full bg-subtle px-3 py-1 text-sm font-bold text-muted">✓ Fits your PC</span>
+                            )}
+                            <p className="mt-2 line-clamp-3 text-lg font-bold leading-snug [@media(max-height:520px)]:mt-1 [@media(max-height:520px)]:line-clamp-2 [@media(max-height:520px)]:text-base">{item.name}</p>
+                            <CodeLabel code={item.itemCode} className={CODE_CHIP} />
+                            <div className="mt-2 [@media(max-height:520px)]:mt-0">
+                              <Price item={item} />
+                            </div>
+                          </article>
+                        );
+                      }}
+                    />
+                  </div>
+                ) : pageRec && current ? (
+                  <p className="m-auto px-4 text-center text-sm font-bold text-muted">This is the one that fits. Swipe sideways for the next part.</p>
+                ) : here && !by ? (
+                  <div className="rounded-3xl border-4 border-[#ef4444] bg-[#3b1214] p-4 text-[#fecaca]" data-testid="step-empty">
+                    <p className="text-lg font-bold">Nothing on the shelf fits your earlier parts for this step.</p>
+                    <p>Swipe back and pick a different part.</p>
+                  </div>
+                ) : (
+                  <p className="m-auto px-6 text-center text-sm font-bold text-muted">{current ? "This pick stays at the top. Swipe back to change it." : "Swipe onto this part, then flick up and down."}</p>
+                )}
+                {here && pageRec?.hidden ? <p className="shrink-0 text-xs text-muted" data-testid="hidden-note">🙈 {pageRec.hidden} parts that wouldn't fit are hidden for you.</p> : null}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 function confirmReplace(lines: Line[]): boolean {
   return !lines.length || window.confirm("Replace the parts you already picked with this build?");
@@ -50,7 +283,7 @@ function Status({ lines, current, onJump, onFix }: { lines: Line[]; current: Vie
   const covered = coveredBy(lines, SHELF_BY_ID);
   const ok = isAirtight(lines, SHELF_BY_ID);
   return (
-    <div className="sticky top-0 z-10 -mx-4 border-b-2 border-line bg-bg/95 px-4 pb-2 pt-2 backdrop-blur" data-testid="progress">
+    <div className="sticky top-0 z-10 shrink-0 -mx-4 border-b-2 border-line bg-bg/95 px-4 pb-2 pt-2 backdrop-blur" data-testid="progress">
       <div className="flex items-center justify-between gap-2">
         <p className="text-base font-extrabold" data-testid="progress-text">
           {p.done} of {p.total} parts
@@ -124,11 +357,26 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
   const [fixed, setFixed] = useState<Fix[] | null>(null);
   const [hello, setHello] = useState("");
   const [armed, setArmed] = useState<string | null>(null);
+  const [flash, setFlash] = useState(0);
+  const [upgrade, setUpgrade] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const kept = useRef<{ lines: Line[]; map: Partial<Record<SlotId, Rec>> }>({ lines, map: {} });
   const step = view !== "start" && view !== "done" ? view : null;
-  const rec = useMemo(() => (step ? recommendStep(step, lines, SHELF, SHELF_BY_ID) : null), [step, lines]);
+  const recs = useMemo(() => {
+    if (!step) return kept.current.lines === lines ? kept.current.map : {};
+    if (kept.current.lines !== lines) kept.current = { lines, map: {} };
+    const i = STEPS.indexOf(step);
+    const map = { ...kept.current.map };
+    for (const n of [i - 1, i, i + 1]) {
+      const id = STEPS[n];
+      if (id && !map[id]) map[id] = recommendStep(id, lines, SHELF, SHELF_BY_ID);
+    }
+    kept.current = { lines, map };
+    return map;
+  }, [step, lines]);
+  const rec = step ? recs[step] ?? null : null;
   const covered = coveredBy(lines, SHELF_BY_ID);
-  const pickerMode = !!(step && rec && rec.picks.length);
+  const shelfMode = step != null;
   const p = progress(lines, SHELF_BY_ID);
   const starters = useMemo(() => GOALS.map((g) => ({ goal: g, build: starterFor(g.id, AI_BUILDS) })).filter((s) => s.build), []);
 
@@ -146,11 +394,20 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
     setHello("");
     scrollRef.current?.scrollTo({ top: 0 });
   }
+  function jump(next: SlotId) {
+    setView(next);
+    setSheet(null);
+    setArmed(null);
+  }
   function pick(item: ShelfItem) {
     const out = pickAndFix(lines, item, SHELF, SHELF_BY_ID);
     setLines(out.lines);
-    go(nextStep(out.lines, SHELF_BY_ID) ?? "done");
-    if (out.fixed.length) setFixed(out.fixed);
+    setFixed(out.fixed.length ? out.fixed : null);
+    setFlash((n) => n + 1);
+    setHello("");
+    setSheet(null);
+    setArmed(null);
+    setView(item.slot);
   }
   function fixAll() {
     const out = repairBuild(lines, SHELF, SHELF_BY_ID);
@@ -195,6 +452,19 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
             <span className="mt-1 block text-base leading-snug text-[#fecaca]">Answer a few easy questions. We pick the whole PC for you.</span>
           </span>
           <span className="text-3xl font-bold text-[#fecaca]" aria-hidden="true">›</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setUpgrade(true)}
+          data-testid="upgrade-start"
+          className="flex min-h-[112px] w-full items-center gap-4 rounded-3xl border-4 border-[#22c55e] bg-[#14301f] p-4 text-left shadow-[0_5px_0_#052e16] active:translate-y-[3px] active:shadow-[0_2px_0_#052e16]"
+        >
+          <span className="text-5xl leading-none" aria-hidden="true">🔼</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-3xl font-bold leading-tight text-[#bbf7d0]">Upgrade a PC</span>
+            <span className="mt-1 block text-base leading-snug text-[#bbf7d0]">You already have parts. Tell us what stays, and what you want next.</span>
+          </span>
+          <span className="text-3xl font-bold text-[#bbf7d0]" aria-hidden="true">›</span>
         </button>
         <h3 className="text-xl font-extrabold">Or tap what it's for. One tap and it's done:</h3>
         <div className="grid grid-cols-2 gap-3" data-testid="goals">
@@ -268,7 +538,8 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
           <p className="text-5xl font-extrabold tabular-nums" data-testid="done-total" data-cents={t.cents}>
             {money(t.total)}
           </p>
-          <p className="text-xs text-muted">Shelf prices added up. Taxes not included.{t.fromPrices ? " Includes a starting (from) price." : ""}</p>
+          <p className="text-xs text-muted">Shelf prices from {LIST_DATE}, added up. Taxes and shipping are not in this total.{t.unpriced ? " " + t.unpriced + " part(s) have no price and are not counted." : ""}{t.fromPrices ? " " + t.fromPrices + " part(s) use a starting (from) price, not a single shelf price." : ""}</p>
+          {buildFacts(lines, SHELF_BY_ID) ? <p className="mt-2 text-base font-semibold leading-snug" data-testid="build-facts">{buildFacts(lines, SHELF_BY_ID)}</p> : null}
           <ul className="mt-3 divide-y-2 divide-line" data-testid="done-lines">
             {SLOTS.flatMap((slot) =>
               lines
@@ -285,7 +556,10 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
                       <p className="text-base font-semibold leading-snug">{item.name}</p>
                       <CodeLabel code={item.itemCode} className={CODE_CHIP} />
                       <div className="mt-1 flex items-center justify-between gap-2">
-                        <Price item={item} />
+                        <span>
+                          <Price item={item} />
+                          {l.qty > 1 && !item.missingPrice ? <span className="ml-1 text-sm text-muted">× {l.qty} = {money((Math.round(item.price * 100) * l.qty) / 100)}</span> : null}
+                        </span>
                         {inSteps ? (
                           <button type="button" onClick={() => go(item.slot)} className="min-h-11 shrink-0 rounded-xl border-2 border-[#22c55e] px-4 text-base font-bold" data-testid="done-change" data-slot={item.slot}>
                             Change
@@ -300,12 +574,13 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
           {lines.every((l) => SHELF_BY_ID.get(l.id)?.slot !== "cooler") && covered.has("cooler") ? <p className="text-sm text-muted">❄️ Cooling: {covered.get("cooler")?.coolerIncluded ? "comes with the Brain" : "covered by the parts above"}</p> : null}
           <details className="mt-3 text-sm">
             <summary className="min-h-11 cursor-pointer py-2 font-bold" data-testid="done-headline">
-              <Badge status={summaryHeadline(checks).status}>{ok ? "No conflicts found" : STATUS_LABEL[summaryHeadline(checks).status]}</Badge> See every fit check
+              <Badge status={summaryHeadline(checks).status}>{summaryHeadline(checks).status === "ok" ? "No conflicts found" : STATUS_LABEL[summaryHeadline(checks).status]}</Badge> {summaryHeadline(checks).text}
             </summary>
-            <ul className="space-y-1">
+            <ul className="space-y-2">
               {checks.map((c) => (
                 <li key={c.key}>
-                  <Badge status={c.status} /> <span className="ml-1">{c.title}</span>
+                  <Badge status={c.status} /> <span className="ml-1 font-medium">{c.title}</span>
+                  <p className="mt-0.5 text-xs text-muted">{c.detail}</p>
                 </li>
               ))}
             </ul>
@@ -353,108 +628,30 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
     );
   } else {
     const slot = view;
-    const words = kid(slot);
     const index = STEPS.indexOf(slot);
     const current = lines.map((l) => SHELF_BY_ID.get(l.id) as ShelfItem | undefined).find((i) => i?.slot === slot);
     const by = covered.get(slot);
     const best = rec?.picks[0]?.item as ShelfItem | undefined;
     const fits = (rec?.fits ?? []) as ShelfItem[];
-    // Best Pick first, then the other badges, then everything else that fits, cheapest first.
-    const badged = new Set((rec?.picks ?? []).map((pk) => pk.item.id));
-    const deck: { item: ShelfItem; badge: Pick["label"] | null }[] = [
-      ...(rec?.picks ?? []).map((pk) => ({ item: pk.item as ShelfItem, badge: pk.label })),
-      ...fits.filter((i) => !badged.has(i.id)).sort((a, b) => a.price - b.price || a.name.localeCompare(b.name)).slice(0, 40).map((item) => ({ item, badge: null })),
-    ];
-    body = (
-      <div className={pickerMode ? "flex min-h-0 flex-1 flex-col gap-2 pt-2" : "space-y-4 pt-3"} data-testid="easy-step" data-step={slot}>
-        <div className="flex shrink-0 items-center gap-3 [@media(max-height:520px)]:gap-2">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#0f3d2a] text-3xl [@media(max-height:520px)]:hidden">{words.emoji}</span>
-          <div className="min-w-0 [@media(max-height:520px)]:flex [@media(max-height:520px)]:items-baseline [@media(max-height:520px)]:gap-3">
-            <p className="text-sm font-extrabold uppercase tracking-wide text-[#86efac]">
-              Step {index + 1} of {STEPS.length}
-            </p>
-            <h2 className="font-display text-3xl font-bold leading-tight [@media(max-height:520px)]:text-2xl" data-testid="step-title">
-              {words.title}
-            </h2>
-          </div>
-        </div>
-        <p className={pickerMode ? "shrink-0 text-base leading-snug [@media(max-height:520px)]:hidden" : "text-lg"}>{words.say}</p>
-        {fixed?.length ? <FixNote fixed={fixed} /> : null}
-        {by && !current ? (
-          <div className="rounded-3xl border-4 border-[#22c55e] bg-[#14301f] p-4 text-[#bbf7d0]" data-testid="step-covered">
-            <p className="text-xl font-extrabold">✓ Already covered!</p>
-            <p className="text-base">{by.coolerIncluded && slot === "cooler" ? "Your Brain comes with its own cooler." : shortName(by) + " already includes this."} Nothing to pick here.</p>
-          </div>
-        ) : null}
-        {current ? (
-          <div className="shrink-0 rounded-2xl border-4 border-[#22c55e] bg-[#14301f] px-3 py-2 text-[#bbf7d0]" data-testid="step-current">
-            <p className="line-clamp-1 text-base font-bold leading-snug">✓ You picked: {current.name}</p>
-            <CodeLabel code={current.itemCode} className={CODE_CHIP} />
-            <p className="mt-1 text-sm [@media(max-height:520px)]:hidden">Happy with it? Tap “Keep it” below. Or pick a different one.</p>
-          </div>
-        ) : null}
-        {rec && rec.picks.length ? (
-          <div data-testid="recs" className="flex min-h-0 flex-1 flex-col">
-            <p className="mb-1 shrink-0 text-xs font-bold text-muted [@media(max-height:520px)]:hidden" data-testid="flick-hint">👆 Flick up or down to see all {deck.length} that fit, then tap Pick</p>
-            <FlickPicker
-              key={slot}
-              cards={deck.map((d) => ({ key: d.item.id, item: d }))}
-              label={words.title + " choices"}
-              isPicked={(d) => current?.id === d.item.id}
-              onPick={(d) => pick(d.item)}
-              pickLabel={(d) => "Pick this " + (d.badge ? BADGE[d.badge].icon : "👍")}
-              render={(d, _i, active) => {
-                const item = d.item;
-                const top = d.badge === "Best match";
-                return (
-                  <article className={"min-h-[9rem] [@media(max-height:520px)]:min-h-0 rounded-3xl border-4 bg-elevated p-4 [@media(max-height:520px)]:p-2 " + (top ? "border-[#ef4444] shadow-[0_5px_0_#7f1d1d]" : active ? "border-[#22c55e]" : "border-line")} data-testid="rec" data-label={d.badge ?? "fits"} data-item={item.id}>
-                    {d.badge ? (
-                      <span className={"inline-block rounded-full px-3 py-1 text-sm font-extrabold " + (top ? "bg-[#dc2626] text-white" : "bg-[#0f3d2a] text-white")} data-testid="rec-badge">
-                        {BADGE[d.badge].icon} {BADGE[d.badge].text}
-                      </span>
-                    ) : (
-                      <span className="inline-block rounded-full bg-subtle px-3 py-1 text-sm font-bold text-muted">✓ Fits your PC</span>
-                    )}
-                    <p className="mt-2 line-clamp-3 text-lg font-bold leading-snug [@media(max-height:520px)]:mt-1 [@media(max-height:520px)]:line-clamp-2 [@media(max-height:520px)]:text-base">{item.name}</p>
-                    <CodeLabel code={item.itemCode} className={CODE_CHIP} />
-                    <div className="mt-2 [@media(max-height:520px)]:mt-0">
-                      <Price item={item} />
-                    </div>
-                  </article>
-                );
-              }}
-            />
-          </div>
-        ) : !by ? (
-          <div className="rounded-3xl border-4 border-[#ef4444] bg-[#3b1214] p-4 text-[#fecaca]" data-testid="step-empty">
-            <p className="text-lg font-bold">Nothing on the shelf fits your earlier parts for this step.</p>
-            <p>Tap ← to go back and pick a different {index > 0 ? kid(STEPS[index - 1]).title.replace(/ \(.*\)/, "").toLowerCase() : "part"}.</p>
-          </div>
-        ) : null}
-        {rec && rec.hidden ? <p className="shrink-0 text-xs text-muted" data-testid="hidden-note">🙈 {rec.hidden} parts that wouldn't fit are hidden for you.</p> : null}
-      </div>
-    );
-    const primary = current ? (
-      <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="keep">
-        ✓ Keep it · Next →
-      </button>
-    ) : by ? (
-      <button type="button" onClick={() => go(nextStep(lines, SHELF_BY_ID) ?? "done")} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="next">
-        Next step →
+    const nxt = index < STEPS.length - 1 ? STEPS[index + 1] : null;
+    body = <StepShelf slot={slot} lines={lines} recs={recs} fixed={fixed} flash={flash} onJump={jump} onPick={pick} />;
+    const primary = current || by ? (
+      <button type="button" onClick={() => (nxt ? jump(nxt) : go("done"))} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action={current ? "keep" : "next"}>
+        {nxt ? kid(nxt).emoji + " " + (SHORT[nxt] ?? "Next") + " →" : "See my PC →"}
       </button>
     ) : best ? (
       <button type="button" onClick={() => pick(best)} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="best" data-item={best.id}>
         ⭐ Pick the Best one →
       </button>
     ) : (
-      <button type="button" onClick={() => go(index > 0 ? STEPS[index - 1] : "start")} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="back">
+      <button type="button" onClick={() => (index > 0 ? jump(STEPS[index - 1]) : go("start"))} className={THUMB_YELLOW + " flex-1 min-h-[60px] text-xl"} data-testid="dock-primary" data-action="back">
         ← Change an earlier part
       </button>
     );
     dock = (
       <>
         <div className="flex gap-2">
-          <button type="button" onClick={() => go(index > 0 ? STEPS[index - 1] : "start")} className={THUMB_BLUE + " w-[72px] shrink-0 min-h-[60px] text-2xl"} aria-label="Back" data-testid="dock-back">
+          <button type="button" onClick={() => (index > 0 ? jump(STEPS[index - 1]) : go("start"))} className={THUMB_BLUE + " w-[72px] shrink-0 min-h-[60px] text-2xl"} aria-label="Back" data-testid="dock-back">
             ←
           </button>
           {primary}
@@ -473,8 +670,20 @@ export function EasyFlow({ lines, setLines, tools, onAi, onAdvanced, onFive }: {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="easy-flow" data-view={view}>
-      <div ref={scrollRef} className={"min-h-0 flex-1 overflow-y-auto overflow-x-hidden" + (pickerMode ? " flex flex-col" : "")} data-testid="easy-scroll">
-        <div className={"mx-auto w-full max-w-2xl px-4 pb-3" + (pickerMode ? " flex min-h-0 flex-1 flex-col" : " pb-6")}>
+      {upgrade ? (
+        <UpgradeFlow
+          onClose={() => setUpgrade(false)}
+          onUse={(next) => {
+            setLines(next);
+            setFixed(null);
+            setHello("Upgrade added. The parts you kept stayed, and the new ones replaced what you were upgrading.");
+            setView("done");
+            setUpgrade(false);
+          }}
+        />
+      ) : null}
+      <div ref={scrollRef} className={"min-h-0 flex-1 overflow-x-hidden" + (shelfMode ? " flex flex-col overflow-hidden" : " overflow-y-auto")} data-testid="easy-scroll">
+        <div className={"mx-auto w-full max-w-2xl px-4 pb-3" + (shelfMode ? " flex min-h-0 flex-1 flex-col" : " pb-6")}>
           <span data-testid="easy-top" />
           {status}
           {body}

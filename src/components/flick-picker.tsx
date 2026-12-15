@@ -24,6 +24,7 @@ export function FlickPicker<T>({
   isPicked,
   testid = "flick",
   label,
+  hotkeys = true,
 }: {
   cards: FlickCard<T>[];
   render: (item: T, index: number, active: boolean) => ReactNode;
@@ -32,6 +33,8 @@ export function FlickPicker<T>({
   isPicked?: (item: T) => boolean;
   testid?: string;
   label: string;
+  /** Only the category on screen should hear ↑/↓. Neighbours stay mounted for the sideways swipe. */
+  hotkeys?: boolean;
 }) {
   const strip = useRef<HTMLDivElement | null>(null);
   const [at, setAt] = useState(0);
@@ -98,12 +101,13 @@ export function FlickPicker<T>({
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
       if (document.querySelector("[role=dialog]")) return;
+      if (!hotkeys) return;
       if (e.key === "ArrowDown") { e.preventDefault(); go(atRef.current + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); go(atRef.current - 1); }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go]);
+  }, [go, hotkeys]);
 
   if (!cards.length) return null;
   const pick = (item: T, i: number) => {
@@ -116,7 +120,7 @@ export function FlickPicker<T>({
   return (
     <section className="vpick relative flex min-h-0 flex-1 flex-col" aria-roledescription="carousel" aria-label={label} data-testid={testid} data-index={at} data-count={cards.length} data-axis="vertical">
       <div className="flex min-h-0 flex-1 gap-2">
-        <div ref={strip} onScroll={onScroll} tabIndex={0} aria-label={label + ", scroll up or down"} className="vpick-strip min-w-0 flex-1" data-testid={testid + "-strip"}>
+        <div ref={strip} onScroll={onScroll} tabIndex={0} aria-label={label + ", scroll up or down"} className="vpick-strip min-h-0 min-w-0 flex-1" data-testid={testid + "-strip"}>
           {cards.map((c, i) => {
             const active = i === at;
             const picked = isPicked?.(c.item) ?? false;
@@ -152,7 +156,7 @@ export function FlickPicker<T>({
           <button type="button" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous part" className="flex size-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#14301f] text-2xl font-bold text-[#bbf7d0] active:translate-y-[2px] disabled:opacity-30" data-testid={testid + "-prev"}>▲</button>
           <div className="flex flex-col items-center text-center">
             <span className="text-base font-extrabold leading-tight tabular-nums" data-testid={testid + "-counter"} aria-live="polite">{at + 1} / {cards.length}</span>
-            <span className="mt-0.5 text-[0.65rem] leading-tight text-muted">flick<br />up or down</span>
+            <span className="flick-caption mt-0.5 text-[0.65rem] leading-tight text-muted">flick<br />up or down</span>
           </div>
           <button type="button" onClick={() => go(at + 1)} disabled={at >= cards.length - 1} aria-label="Next part" className="flex size-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#14301f] text-2xl font-bold text-[#bbf7d0] active:translate-y-[2px] disabled:opacity-30" data-testid={testid + "-next"}>▼</button>
         </div>

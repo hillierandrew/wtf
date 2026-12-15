@@ -452,6 +452,19 @@ export function stockCats() {
   return CAT_ORDER.filter((cat) => counts.has(cat.id)).map((cat) => ({ ...cat, count: counts.get(cat.id) ?? 0 }));
 }
 
+export function summarizeItems(items: StockItem[]) {
+  const dated = items.map((item) => item.updated).filter((value): value is string => Boolean(value)).sort();
+  return {
+    total: items.length,
+    priced: items.filter((item) => !item.missingPrice).length,
+    missing: items.filter((item) => item.missingPrice).length,
+    stale: items.filter((item) => item.stale).length,
+    unknownDate: items.filter((item) => !item.updated).length,
+    newest: dated[dated.length - 1] ?? "Unknown",
+    oldest: dated[0] ?? "Unknown",
+  };
+}
+
 export function stockSummary() {
   const cats = stockCats();
   const dated = STOCK.map((item) => item.updated).filter((value): value is string => Boolean(value)).sort();

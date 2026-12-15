@@ -460,12 +460,14 @@ export function ramKindOf(part: Part | undefined): string {
 }
 
 function dimmSlots(board: Part | undefined): number {
-  if (!board) return 4;
-  const n = board.name.toUpperCase();
-  if (/2\s*DIMM/.test(n)) return 2;
-  if (/4\s*DIMM/.test(n)) return 4;
-  if (formOf(board) === "itx") return 2;
-  return 4;
+  return namedDimmSlots(board) ?? (formOf(board) === "itx" ? 2 : 4);
+}
+
+/** Memory slots only when the board name states them. */
+export function namedDimmSlots(board: Part | undefined): number | null {
+  if (!board) return null;
+  const match = board.name.toUpperCase().match(/([24])\s*-?\s*DIMM/);
+  return match ? Number(match[1]) : null;
 }
 
 export function wattOf(part: Part | undefined): number {
@@ -760,18 +762,15 @@ export function buildSpeed(build: Build): number {
   return 0;
 }
 
-export function m2Slots(board: Part | undefined): number {
-  if (!board) return 2;
+export function m2Slots(board: Part | undefined): number | null {
+  if (!board) return null;
   const n = board.name.toUpperCase();
-  if (/QUAD|4\s*[X×]?\s*M\.?2/.test(n)) return 4;
-  if (/TRIPLE|3\s*[X×]?\s*M\.?2/.test(n)) return 3;
-  if (/DUAL|2\s*[X×]?\s*M\.?2/.test(n)) return 2;
+  if (/QUAD\s*M\.?2|4\s*[X×]\s*M\.?2/.test(n)) return 4;
+  if (/TRIPLE\s*M\.?2|3\s*[X×]\s*M\.?2/.test(n)) return 3;
+  if (/DUAL\s*M\.?2|2\s*[X×]\s*M\.?2/.test(n)) return 2;
   const counted = n.match(/([1-4])\s*[X×]\s*M\.?2/);
   if (counted) return Number(counted[1]);
-  const form = formOf(board);
-  if (form === "itx") return 2;
-  if (form === "atx" || form === "eatx") return 3;
-  return 2;
+  return null;
 }
 
 export function driveKind(part: Part): "nvme" | "sata" | "hdd" | "2230" | "" {
@@ -783,7 +782,7 @@ export function driveKind(part: Part): "nvme" | "sata" | "hdd" | "2230" | "" {
   return "";
 }
 
-export const PRICE_CHECKED = "Nov 22, 2026";
+export const PRICE_CHECKED = "Dec 11, 2026";
 
 export function priceChange(part: Part): { kind: "down" | "up"; diff: number } | null {
   if (part.was == null || part.was === part.price) return null;
@@ -836,23 +835,23 @@ export function fitWhy(part: Part, others: Build): string {
     if (kind && want && kind !== want) return `${kind} does not fit a ${want} board.`;
     const sticks = sticksOf(part);
     if (sticks !== 1 && sticks !== 2 && sticks !== 4) return `${sticks} sticks. These boards take 1, 2, or 4.`;
-    const slots = dimmSlots(others.motherboard);
-    if (others.motherboard && sticks > slots) return `${sticks} sticks, and this board has ${slots} slots.`;
+    const slots = namedDimmSlots(others.motherboard);
+    if (others.motherboard && slots != null && sticks > slots) return `${sticks} sticks. The board name lists ${slots} slots.`;
   }
   if (part.cat === "motherboard" && others.memory) {
     const kind = ramKindOf(others.memory);
     const want = ramKindOf(part);
     if (kind && want && kind !== want) return `Memory is ${kind}. This board is ${want}.`;
     const sticks = sticksOf(others.memory);
-    const slots = dimmSlots(part);
-    if (sticks > slots) return `Memory is ${sticks} sticks. This board has ${slots} slots.`;
+    const slots = namedDimmSlots(part);
+    if (slots != null && sticks > slots) return `Memory is ${sticks} sticks. The board name lists ${slots} slots.`;
   }
   if (part.cat === "storage") {
     const kind = driveKind(part);
     if (kind === "2230") return "2230 is a tiny laptop drive. A desktop board takes a 2280 NVMe. Do not buy this.";
   }
-  if (part.cat === "cooler" && others.cpu && /cooler|wraith/i.test(others.cpu.name)) {
-    return "This processor already includes a cooler. A second one is an extra part.";
+  if (part.cat === "cooler" && others.cpu && /\bwith\s+cooler\b|\bWraith\b/i.test(others.cpu.name)) {
+    return "The processor name says a cooler is included. A second one is an extra part.";
   }
   if (part.cat === "case" && others.motherboard && formOf(part) && formOf(others.motherboard) && !fitsCase(part, others.motherboard)) {
     return "Case is too small for this motherboard.";
@@ -1103,7 +1102,10 @@ export function shelfNote(cat: Category, build: Build): string {
   if (cat === "memory") {
     const want = ramKindOf(build.motherboard) || ramKindOf(build.cpu);
     if (want) bits.push(want);
-    if (build.motherboard) bits.push(`up to ${dimmSlots(build.motherboard)} sticks`);
+    if (build.motherboard) {
+      const named = namedDimmSlots(build.motherboard);
+      bits.push(named ? `name lists ${named} memory slots` : "memory slot count isn't in the board name");
+    }
   }
   if (cat === "motherboard" && build.memory) {
     const kind = ramKindOf(build.memory);
@@ -1118,13 +1120,13 @@ export function shelfNote(cat: Category, build: Build): string {
   if (cat === "psu" && build.gpu) bits.push(`${needWatts(build)}W and up`);
   if (cat === "gpu" && build.psu && wattOf(build.psu)) bits.push(`within ${wattOf(build.psu)}W`);
   if (cat === "cooler" && build.cpu?.socket) bits.push(build.cpu.socket);
-  if (cat === "cooler" && build.cpu && /cooler|wraith/i.test(build.cpu.name)) {
-    bits.push("Skip this. A cooler is already in the processor box");
+  if (cat === "cooler" && build.cpu && /\bwith\s+cooler\b|\bWraith\b/i.test(build.cpu.name)) {
+    bits.push("The processor name says a cooler comes with it");
   }
   if (cat === "storage") {
     if (build.motherboard) {
       const slots = m2Slots(build.motherboard);
-      bits.push(`${slots} NVMe slots. Add a drive only while a slot is free`);
+      bits.push(slots == null ? "NVMe slot count isn't in the board name" : `name lists ${slots} NVMe slots`);
     } else bits.push("Pick one drive first. Add more after the board is chosen");
   }
   if (cat === "monitor") bits.push("Optional");
@@ -1153,8 +1155,8 @@ export function warnings(build: Build): string[] {
     const rad = build.cooler.name.toUpperCase().match(/\b(240|280|360|420)\s?MM\b/);
     if (rad) notes.push(`A ${rad[1]}mm cooler may not fit an ITX case.`);
   }
-  if (cpu && build.cooler && /cooler|wraith/i.test(cpu.name)) {
-    notes.push("This processor already includes a cooler.");
+  if (cpu && build.cooler && /\bwith\s+cooler\b|\bWraith\b/i.test(cpu.name)) {
+    notes.push("The processor name says a cooler is included.");
   }
   if (build.psu && wattOf(build.psu) && wattOf(build.psu) < needWatts(build) && !coveredByBundle(build).has("psu")) {
     notes.push(`Power supply is ${wattOf(build.psu)}W. This build wants about ${needWatts(build)}W.`);
@@ -2617,10 +2619,10 @@ export function extraWhy(part: Part, build: Build, extras: Extras): string {
   if (fit) return fit;
   if (part.cat === "memory") {
     if (!build.memory) return "Choose the first memory kit. Then you can add more.";
-    const slots = dimmSlots(build.motherboard);
+    const slots = namedDimmSlots(build.motherboard);
     const used = sticksOf(build.memory) + extras.memory.reduce((sum, item) => sum + sticksOf(item), 0);
     const add = sticksOf(part);
-    if (used + add > slots) return `${slots} memory slots. ${used} sticks are in. This kit needs ${add}.`;
+    if (slots != null && used + add > slots) return `The board name lists ${slots} memory slots. ${used} sticks are in. This kit needs ${add}.`;
     return "";
   }
   if (part.cat === "storage") {
@@ -2630,11 +2632,9 @@ export function extraWhy(part: Part, build: Build, extras: Extras): string {
     if (kind === "nvme") {
       const slots = m2Slots(build.motherboard);
       const used = countKind(all, ["nvme"]);
-      if (used >= slots) return `${slots} NVMe slots, and they are full.`;
+      if (slots != null && used >= slots) return `The board name lists ${slots} NVMe slots, and they are full.`;
       return "";
     }
-    const used = countKind(all, ["sata", "hdd"]);
-    if (used >= 4) return "Four SATA plugs is the limit. A hard drive or SATA SSD needs one.";
     return "";
   }
   if (!build.monitor) return "Choose the first screen. Then you can add another.";
@@ -2654,15 +2654,18 @@ export function trimExtras(build: Build, extras: Extras): Extras {
 
 export function slotLine(cat: Category, build: Build, extras: Extras): string {
   if (cat === "memory") {
-    const slots = dimmSlots(build.motherboard);
+    const slots = namedDimmSlots(build.motherboard);
     const used = (build.memory ? sticksOf(build.memory) : 0) + extras.memory.reduce((sum, part) => sum + sticksOf(part), 0);
-    return `${used} of ${slots} memory sticks used. Add another kit only if the sticks fit.`;
+    if (slots == null) return `${used} memory sticks in. The board name doesn't say how many slots.`;
+    return `${used} of ${slots} memory slots the name lists. Add another kit only if the sticks fit.`;
   }
   if (cat === "storage") {
     const all = [...(build.storage ? [build.storage] : []), ...extras.storage];
     const nvme = countKind(all, ["nvme"]);
     const sata = countKind(all, ["sata", "hdd"]);
-    return `${nvme} of ${m2Slots(build.motherboard)} NVMe slots used. ${sata} of 4 hard-drive plugs used.`;
+    const named = m2Slots(build.motherboard);
+    const nvmeLine = named == null ? `${nvme} NVMe. The board name doesn't list how many slots.` : `${nvme} of ${named} NVMe slots the name lists.`;
+    return `${nvmeLine} ${sata} SATA or hard drive${sata === 1 ? "" : "s"}. Plug count isn't in the data.`;
   }
   if (cat === "monitor") return "One screen is enough. You can add up to two more.";
   return "Only one. A new tap replaces it. You cannot have two.";

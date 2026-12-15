@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source(".");
 
 @theme {
   --color-bg: #16181b;
@@ -405,7 +405,8 @@ button:not(:disabled):active,
 
 .vpick-strip {
   position: relative;
-  min-height: 13rem;
+  min-height: 0;
+  flex: 1 1 0;
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
@@ -504,6 +505,76 @@ button:not(:disabled):active,
   .vpick-strip {
     scroll-behavior: auto;
   }
+  .pin-pick,
+  .shelf-x {
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+/* Two-axis shelf: sideways pages are categories, the flick list inside is the items. */
+.shelf-x {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  scrollbar-width: none;
+}
+.shelf-x::-webkit-scrollbar {
+  display: none;
+}
+.shelf-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.shelf-rail {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.shelf-rail::-webkit-scrollbar {
+  display: none;
+}
+.pin-pick {
+  animation: pin-in 220ms ease-out;
+}
+@keyframes pin-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.pick-lock {
+  border-radius: 1rem;
+  padding: 0.5rem 0.7rem;
+  background: #0f3d2a;
+  color: #fff;
+  border: 2px solid #22c55e;
+  box-shadow: 0 3px 0 #052e16;
+}
+
+/* Inside the category shelf the pin already marks the choice, so the list should show a whole card, not a faded slice. */
+.store-2222:has([data-testid="easy-step"]) .vpick-strip {
+  min-height: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 /* Door keypad on a phone held sideways (956x440): keep the whole card between the top and bottom edges. */
@@ -574,4 +645,60 @@ select {
 }
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* Short screens: the category shelf needs the height, so the title, the extra progress row, and the card slim down. */
+@media (max-height: 860px) {
+  .store-2222:has([data-testid="easy-step"]) .s2222-head h1 {
+    display: none;
+  }
+  .store-2222:has([data-testid="easy-step"]) .s2222-head {
+    padding-bottom: 0.25rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) .s2222-head [role="tablist"] {
+    margin-top: 0.25rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) [data-testid="progress"] ol {
+    display: none;
+  }
+  .store-2222:has([data-testid="easy-step"]) [data-testid="step-say"],
+  .store-2222:has([data-testid="easy-step"]) [data-testid="flick-hint"] {
+    display: none;
+  }
+  .store-2222:has([data-testid="easy-step"]) [data-testid="step-title"] {
+    font-size: 1.25rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) .vpick-card article {
+    min-height: 0;
+    padding: 0.55rem 0.7rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) .vpick-card article > p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .store-2222:has([data-testid="easy-step"]) [data-testid="flick-pick"] {
+    min-height: 44px;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) [data-testid="flick-prev"],
+  .store-2222:has([data-testid="easy-step"]) [data-testid="flick-next"] {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.15rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) .flick-caption {
+    display: none;
+  }
+  .store-2222:has([data-testid="easy-step"]) [data-testid="thumb-dock"] {
+    padding-top: 0.45rem;
+  }
+  .store-2222:has([data-testid="easy-step"]) [data-testid="thumb-dock"] button {
+    min-height: 48px;
+  }
 }

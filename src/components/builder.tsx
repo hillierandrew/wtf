@@ -22,6 +22,7 @@ import {
   isJunk,
   money,
   m2Slots,
+  driveKind,
   needWatts,
   partImage,
   partRank,
@@ -1281,6 +1282,8 @@ function Review({
   const filled = CATS.some((cat) => build[cat]);
   const covered = coveredByBundle(build);
   const rows = ready ? CATS.filter((cat) => cat === "prebuilt" || cat === "monitor") : CATS;
+  const namedNvme = m2Slots(build.motherboard);
+  const nvmeIn = [build.storage, ...extras.storage].filter((part): part is NonNullable<typeof part> => Boolean(part && driveKind(part) === "nvme")).length;
 
   return (
     <div className="space-y-5 px-4 py-4">
@@ -1298,12 +1301,10 @@ function Review({
               >
                 <span className="min-w-0">
                   <span className="block text-xs text-faint">{CAT_LABEL[cat]}</span>
-                  <span className="block truncate text-sm">
-                    {part ? shortName(part) : cat === "storage" ? "Choose a drive" : "Skip for now"}
-                  </span>
+                  <span className="block text-sm leading-snug">{part ? part.name : cat === "storage" ? "Choose a drive" : "Skip for now"}</span>
                   {part && priceChange(part) ? (
                     <span className={`block text-xs ${priceChange(part)!.kind === "down" ? "text-ok" : "text-danger"}`}>
-                      {priceChange(part)!.kind === "down" ? "Down" : "Up"} {money(priceChange(part)!.diff)} since {PRICE_CHECKED}
+                      {priceChange(part)!.kind === "down" ? "Down" : "Up"} {money(priceChange(part)!.diff)} from the previous shelf price
                     </span>
                   ) : null}
                 </span>
@@ -1321,7 +1322,7 @@ function Review({
           <ul className="mt-2 space-y-2">
             {[...extras.memory.map((part) => ({ label: "Memory", part })), ...extras.storage.map((part) => ({ label: "Drive", part })), ...extras.monitor.map((part) => ({ label: "Screen", part }))].map((item, index) => (
               <li key={`${item.label}-${index}`} className="flex justify-between gap-3">
-                <span className="min-w-0">{item.label} · {shortName(item.part)}</span>
+                <span className="min-w-0">{item.label} · {item.part.name}</span>
                 <span className="tabular shrink-0">{money(item.part.price)}</span>
               </li>
             ))}
@@ -1368,11 +1369,9 @@ function Review({
           <p className="text-xs text-faint">100 is an RX 9070</p>
         </div>
         <div>
-          <dt className="text-xs text-faint">Drive slots</dt>
-          <dd className="tabular text-lg font-medium">
-            {build.storage ? "1" : "0"} of {m2Slots(build.motherboard)}
-          </dd>
-          <p className="text-xs text-faint">Buy one. Leave the rest empty</p>
+          <dt className="text-xs text-faint">NVMe slots</dt>
+          <dd className="tabular text-lg font-medium">{namedNvme == null ? "Not listed" : `${nvmeIn} of ${namedNvme}`}</dd>
+          <p className="text-xs text-faint">{namedNvme == null ? "The board name doesn't say how many." : "Only the slots the name lists."}</p>
         </div>
       </dl>
       )}

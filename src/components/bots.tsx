@@ -1,4 +1,4 @@
-import { BOT_AS_OF, HOUSING, JOB_REPLIES, JOBS, PLACES, industryChart, jobsByIndustry, rentChart, type Place } from "@/data/bot-log";
+import { BOT_AS_OF, HOUSING, JOB_REPLIES, JOB_REPLY_LOG, JOBS, PLACES, industryChart, jobsByIndustry, rentChart, type Place } from "@/data/bot-log";
 import { Briefcase, Building2, ChevronDown, Lock, MessageSquare, Reply } from "lucide-react";
 import { useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -49,6 +49,21 @@ export function Bots({ onLock }: { onLock: () => void }) {
           <Mini label="Still waiting" value={HOUSING.waiting} />
           <Mini label="Job replies" value={JOB_REPLIES} />
         </section>
+
+        {JOB_REPLY_LOG.length ? (
+          <section>
+            <h2 className="font-display text-xl">Job replies</h2>
+            <ul className="mt-3 flex flex-col gap-3">
+              {JOB_REPLY_LOG.map((reply) => (
+                <li key={reply.company + reply.at} className="rounded-xl border border-line bg-elevated px-4 py-3">
+                  <p className="font-medium">{reply.company}</p>
+                  <p className="text-xs text-muted">{reply.at}</p>
+                  <p className="mt-2 text-sm leading-snug">{reply.text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <section className="rounded-xl border border-line bg-elevated p-4">
           <h2 className="font-display text-xl">Rent per month</h2>

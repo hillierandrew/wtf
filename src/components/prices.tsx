@@ -2,7 +2,7 @@ import { CodeLabel, useShowCodes } from "@/components/item-code";
 import { OntarioStock, PriceInfo, StockScopeSwitch } from "@/components/price-info";
 import { useEffect, useMemo, useState } from "react";
 import { rankFrom } from "@/lib/catalog";
-import { compareStock, stockFacts, stockSummary, sortsFor, STOCK, type PriceSort, type StockItem } from "@/lib/stock";
+import { compareStock, stockFacts, stockSummary, sortsFor, STOCK, STALE_BEFORE, summarizeItems, type PriceSort, type StockItem } from "@/lib/stock";
 
 function moneyLabelSafe(item: StockItem) {
   return item.missingPrice ? "No price" : item.price.toLocaleString("en-CA", { style: "currency", currency: "CAD" });
@@ -24,6 +24,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
   const CATS = useMemo(() => [...BASE_CATS, ...(extra?.cats ?? [])], [extra]);
   const ALL = useMemo(() => (extra ? [...STOCK, ...extra.items] : STOCK), [extra]);
   const TOTAL = ALL.length;
+  const live = useMemo(() => summarizeItems(ALL), [ALL]);
   const [picked, setPicked] = useState<string[]>(() => [...BASE_CATS, ...(extraCache?.cats ?? [])].map((cat) => cat.id));
   useEffect(() => {
     if (extra) return;
@@ -220,12 +221,12 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
         ) : null}
 
         <button type="button" onClick={() => setCountsOpen((value) => !value)} className="mt-4 text-left text-sm text-muted">
-          {TOTAL} products{extra ? "" : " (loading every department…)"} · {SUMMARY.priced} PC-shelf prices · {SUMMARY.missing} missing · {SUMMARY.stale} stale · newest price check {SUMMARY.newest}
+          {TOTAL.toLocaleString("en-CA")} products{extra ? "" : " (loading every department…)"} · {live.priced.toLocaleString("en-CA")} with a price · {live.missing.toLocaleString("en-CA")} missing a price · {live.stale.toLocaleString("en-CA")} stale · newest price check {live.newest}
         </button>
         {countsOpen ? (
           <ul className="mt-2 space-y-1 text-sm">
-            <li>Inventory import {SUMMARY.inventoryImport}. Duplicate rows hidden: {SUMMARY.duplicatesRemoved}. Unknown date: {SUMMARY.unknownDate}.</li>
-            <li>A price is stale when the check is before {SUMMARY.oldest === "Unknown" ? "a known date" : "2026-11-12"}.</li>
+            <li>Inventory import {SUMMARY.inventoryImport}. Duplicate PC-shelf rows hidden: {SUMMARY.duplicatesRemoved}. No date on {live.unknownDate.toLocaleString("en-CA")} product{live.unknownDate === 1 ? "" : "s"} in this list.</li>
+            <li>A price is stale when the check is before {STALE_BEFORE}.</li>
             {CATS.map((cat) => (
               <li key={cat.id}>
                 {cat.title}: {cat.count}

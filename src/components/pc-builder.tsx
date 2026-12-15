@@ -24,6 +24,7 @@ import {
   SLOT_BY_ID,
   SLOTS,
   summaryHeadline,
+  buildFacts,
   swapPart,
   totals,
   MAX_QTY,
@@ -33,7 +34,7 @@ import {
   type SlotId,
 } from "@/lib/pc-build";
 import { SHELF, SHELF_BY_ID, type ShelfItem } from "@/lib/pc-parts";
-import { Badge, chips, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
+import { Badge, chips, LIST_DATE, priceLabel, STATUS_LABEL } from "@/components/pc-bits";
 import { AiBuilds, EasyFlow } from "@/components/pc-easy-ui";
 import { Five } from "@/components/five";
 import { nextStep, recommend, STEPS, type Pick } from "@/lib/pc-easy";
@@ -185,7 +186,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
   function pick(item: ShelfItem) {
     setLines((current) => (picker?.replace ? swapPart(current, picker.replace, item, SHELF_BY_ID) : addPart(current, item, SHELF_BY_ID)));
     setNote((picker?.replace ? "Swapped in " : "Added ") + shortName(item));
-    setPicker(null);
+    setPicker((current) => (current ? { slot: item.slot, replace: null } : null));
   }
 
   async function copy(text: string, done: string) {
@@ -410,10 +411,11 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                   {money(total.total)}
                 </p>
                 <p className="text-xs text-muted">
-                  Sum of shelf prices × quantity. Taxes and shipping not included.
+                  Sum of shelf prices from {LIST_DATE} × quantity. Taxes and shipping not included.
                   {total.unpriced ? " " + total.unpriced + " part(s) have no price and aren't counted." : ""}
-                  {total.fromPrices ? " " + total.fromPrices + " part(s) use a starting (from) price." : ""}
+                  {total.fromPrices ? " " + total.fromPrices + " part(s) use a starting (from) price, not a single shelf price." : ""}
                 </p>
+                {lines.length ? <p className="mt-2 text-sm font-medium leading-snug" data-testid="build-facts">{buildFacts(lines, SHELF_BY_ID)}</p> : null}
                 {lines.length ? (
                   <ul className="mt-3 divide-y divide-line text-sm" data-testid="summary-lines">
                     {SLOTS.flatMap((slot) =>
@@ -427,7 +429,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
                                 <span className="text-xs text-muted">{slot.label}{line.qty > 1 ? " × " + line.qty : ""}</span>
                                 <span className="shrink-0 tabular-nums">{item.missingPrice ? "No price" : money((Math.round(item.price * 100) * line.qty) / 100)}</span>
                               </div>
-                              <p className="leading-snug">{shortName(item)}</p>
+                              <p className="leading-snug">{item.name}</p>
                               <CodeLabel code={item.itemCode} className="block text-xs text-muted" />
                             </li>
                           );
@@ -531,7 +533,7 @@ export function PcBuilder({ onLock }: { onLock: () => void }) {
         </div>
       ) : null}
 
-      {picker ? <PickerPanel picker={picker} lines={lines} onPick={pick} onClose={() => setPicker(null)} /> : null}
+      {picker ? <PickerPanel picker={picker} lines={lines} onPick={pick} onClose={() => setPicker(null)} onSlot={(slot) => setPicker({ slot, replace: null })} /> : null}
 
       {manual != null ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 edge-dialog sm:items-center" role="dialog" aria-label="Copy">
@@ -573,7 +575,7 @@ function CheckRow({ check }: { check: Check }) {
   );
 }
 
-function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines: Line[]; onPick: (item: ShelfItem) => void; onClose: () => void }) {
+function PickerPanel({ picker, lines, onPick, onClose, onSlot }: { picker: Picker; lines: Line[]; onPick: (item: ShelfItem) => void; onClose: () => void; onSlot: (slot: SlotId) => void }) {
   const slot = SLOT_BY_ID.get(picker.slot)!;
   const items = SLOT_ITEMS.get(picker.slot) ?? NO_ITEMS;
   const facets = useMemo(() => facetsFor(picker.slot), [picker.slot]);
@@ -588,14 +590,38 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
   const [limit, setLimit] = useState(PAGE);
   const replacing = picker.replace ? SHELF_BY_ID.get(picker.replace) : null;
   const base = useMemo(() => (picker.replace ? lines.filter((line) => line.id !== picker.replace) : lines), [lines, picker.replace]);
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setQuery("");
+    setSort("price-asc");
+    setMax("");
+    setBrand("all");
+    setHideOpen(false);
+    setHideConflicts(false);
+    setChosen({});
+    setLimit(PAGE);
+    listRef.current?.scrollTo({ top: 0 });
+  }, [picker.slot]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
+        if (e.key === "Escape") onClose();
+        return;
+      }
       if (e.key === "Escape") onClose();
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = LIVE_SLOTS.findIndex((s) => s.id === picker.slot);
+      const next = LIVE_SLOTS[i + (e.key === "ArrowRight" ? 1 : -1)];
+      if (!next) return;
+      e.preventDefault();
+      onSlot(next.id);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, onSlot, picker.slot]);
 
   const statusById = useMemo(() => {
     const out = new Map<string, Check | null>();
@@ -646,6 +672,10 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
   const recLabel = useMemo(() => new Map<string, Pick["label"]>((rec?.picks ?? []).map((p) => [p.item.id, p.label])), [rec]);
   const shown = matches.slice(0, limit);
   const pickedIds = new Set(lines.map((line) => line.id));
+  const pickedHere = lines.flatMap((line) => {
+    const item = SHELF_BY_ID.get(line.id);
+    return item && item.slot === picker.slot ? [{ line, item }] : [];
+  });
 
   return (
     <div className="edge-box fixed inset-0 z-40 flex justify-center bg-black/60 lg:items-center lg:p-6" role="dialog" aria-modal="true" aria-label={"Choose " + slot.label} data-testid="picker">
@@ -657,7 +687,18 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
               Close
             </button>
           </div>
-          {replacing ? <p className="mt-1 text-sm text-muted">Replacing {shortName(replacing)}</p> : <p className="mt-1 text-sm text-muted">{slot.hint}</p>}
+          {replacing ? <p className="mt-1 text-sm text-muted">Replacing {replacing.name}</p> : <p className="mt-1 text-sm text-muted">{slot.hint} Left and right change the category. Your pick stays at the top.</p>}
+          <div className="shelf-rail mt-2 flex gap-1 overflow-x-auto pb-1" data-testid="picker-cats" aria-label="Categories">
+            {LIVE_SLOTS.map((s) => {
+              const on = s.id === picker.slot;
+              const has = lines.some((line) => SHELF_BY_ID.get(line.id)?.slot === s.id);
+              return (
+                <button key={s.id} type="button" data-slot={s.id} aria-current={on ? "true" : undefined} onClick={() => onSlot(s.id)} className={"h-10 shrink-0 rounded-full border px-3 text-xs font-semibold " + (on ? "border-accent bg-accent text-accent-fg" : has ? "border-ok text-ok" : "border-line")}>
+                  {s.label}{has ? " ✓" : ""}
+                </button>
+              );
+            })}
+          </div>
           <input
             value={query}
             onChange={(e) => {
@@ -705,7 +746,19 @@ function PickerPanel({ picker, lines, onPick, onClose }: { picker: Picker; lines
             </button>
           </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+          {pickedHere.length ? (
+            <div className="sticky top-0 z-10 mb-3 space-y-2 bg-bg/95 pb-1 backdrop-blur" data-testid="pinned-pick">
+              {pickedHere.map(({ line, item: picked }) => (
+                <div key={picked.id} className="pick-lock" data-item={picked.id}>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#86efac]">Selected · stays at the top{line.qty > 1 ? " × " + line.qty : ""}</p>
+                  <p className="mt-0.5 text-base font-extrabold leading-snug text-white">{picked.name}</p>
+                  <CodeLabel code={picked.itemCode} className="mt-1 block text-xs text-[#bbf7d0]" />
+                  <p className="text-sm font-semibold tabular-nums text-white">{priceLabel(picked)}{line.qty > 1 && !picked.missingPrice ? " × " + line.qty + " = " + money((Math.round(picked.price * 100) * line.qty) / 100) : ""}</p>
+                </div>
+              ))}
+            </div>
+          ) : null}
           {options.map(({ facet, values }) => (
             <div key={facet.key} className="mb-2">
               <p className="text-xs text-muted">{facet.label}</p>
