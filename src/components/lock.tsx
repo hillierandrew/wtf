@@ -15,7 +15,6 @@ const Zero = lazy(() => import("@/components/zero").then((mod) => ({ default: mo
 const Fit = lazy(() => import("@/components/fit").then((mod) => ({ default: mod.Fit })));
 const CodesStore = lazy(() => import("@/components/codes-store").then((mod) => ({ default: mod.CodesStore })));
 const Bots = lazy(() => import("@/components/bots").then((mod) => ({ default: mod.Bots })));
-const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK"] as const;
 
 export const DoorLock = createContext<() => void>(() => {});
 export function useDoorLock() {
@@ -215,7 +214,6 @@ function playUwu() {
 function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, intro?: boolean) => void }) {
   const [digits, setDigits] = useState("");
   const [state, setState] = useState<"armed" | "denied" | "open">("armed");
-  const [showPad, setShowPad] = useState(true);
   const digitsRef = useRef("");
   const busy = useRef(false);
 
@@ -267,36 +265,15 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
     else if (next.length === 4) window.setTimeout(() => decide(next), 140);
   }
 
-  const field = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    field.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      const key = fromKey(event);
-      if (!key) return;
-      event.preventDefault();
-      press(key);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
   const label = state === "open" ? "OPEN" : state === "denied" ? "WRONG CODE" : "ARMED";
 
   const host = useRef<HTMLDivElement>(null);
   const ink = "#f3d9ff";
   const edge = "#d946ef";
-  const fill = "rgba(18, 8, 32, 0.72)";
 
   return (
     <div ref={host} className="relative flex h-dvh items-center justify-center overflow-hidden bg-[#050309] pb-[max(2rem,var(--sa-b))] pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] pt-[max(2rem,var(--sa-t))] text-white">
       <DoorAscii />
-      <button type="button" onClick={() => setShowPad((v) => !v)} className="absolute right-[max(1rem,var(--sa-r))] top-[max(1rem,var(--sa-t))] z-20 rounded-full border border-[#c9a8ff]/50 bg-[#0b0614]/75 px-3 py-1 text-xs font-medium text-[#f0e6ff] shadow-[0_0_18px_rgba(255,0,200,0.35)] backdrop-blur-md">
-        {showPad ? "Hide keypad" : "Show keypad"}
-      </button>
       <div className={`lock-card relative z-10 w-full max-w-sm rounded-[2rem] border-2 p-5 backdrop-blur-md ${state === "denied" ? "lock-shake" : ""}`} style={{ borderColor: edge, background: "rgba(7, 3, 14, 0.62)", boxShadow: "0 0 36px rgba(217, 70, 239, 0.45), 0 0 90px rgba(0, 255, 220, 0.12)" }}>
         <div className="flex items-center justify-between px-1">
           <p className="text-sm font-medium tracking-[0.28em]" style={{ color: ink }}>DOOR</p>
@@ -310,35 +287,8 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
             <span key={index} className="size-3 rounded-full border-2" style={{ borderColor: edge, background: index < digits.length ? ink : "transparent" }} />
           ))}
         </div>
-        {showPad ? (
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          {KEYS.map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => press(key)}
-              aria-label={key === "C" ? "Clear" : key === "OK" ? "OK" : key}
-              className="press flex h-16 items-center justify-center rounded-full border-2 text-2xl font-semibold active:translate-y-0.5"
-              style={{ borderColor: edge, background: fill, color: ink, boxShadow: "0 0 0 3px rgba(5, 3, 9, 0.85)" }}
-            >
-              {key}
-            </button>
-          ))}
-        </div>
-        ) : (
-          <p className="mt-6 text-center text-sm opacity-70">Keypad hidden. Tap show to bring it back.</p>
-        )}
-        <p className="mt-5 text-center text-sm" style={{ color: ink }}>Enter the code. It opens on its own, or press OK.</p>
-        <input
-          ref={field}
-          autoFocus
-          inputMode="numeric"
-          autoComplete="off"
-          aria-label="Type the code"
-          value=""
-          onChange={() => field.current?.focus()}
-          className="sr-only"
-        />
+        <p className="mt-6 text-center text-sm opacity-70">Keypad is inaccessible.</p>
+        <p className="mt-5 text-center text-sm" style={{ color: ink }}>The keypad is inaccessible.</p>
       </div>
     </div>
   );
