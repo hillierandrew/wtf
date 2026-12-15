@@ -72,12 +72,16 @@ function resetTo(set: {
   soft: (value: Soft | null) => void;
   budget: (value: number | null) => void;
   desk: (value: boolean | null) => void;
+  size: (value: "small" | "med" | "large" | "any" | null) => void;
+  touch: (value: "yes" | "no" | "any" | null) => void;
 }) {
   set.job(null);
   set.game(null);
   set.soft(null);
   set.budget(null);
   set.desk(null);
+  set.size(null);
+  set.touch(null);
 }
 
 function toBag(line: GuideLine, rule: string): BagLine {
@@ -118,11 +122,16 @@ export function Five({ onClose }: { onClose: () => void }) {
   const [soft, setSoft] = useState<Soft | null>(null);
   const [budget, setBudget] = useState<number | null>(null);
   const [desk, setDesk] = useState<boolean | null>(null);
+  const [size, setSize] = useState<"small" | "med" | "large" | "any" | null>(null);
+  const [touch, setTouch] = useState<"yes" | "no" | "any" | null>(null);
   const askGame = job === "games" && !game;
   const askSoft = job === "soft" && !soft;
   const askBudget = Boolean(job) && !askGame && !askSoft && budget == null;
-  const askDesk = budget != null && desk == null;
-  const done = job && budget != null && desk != null && (job !== "games" || game) && (job !== "soft" || soft);
+  const isLaptopJob = job === "school" || job === "work" || job === "grandma" || job === "zoom";
+  const askSize = Boolean(job) && !askGame && !askSoft && budget != null && size == null && (isLaptopJob || true);
+  const askTouch = askSize === false && size != null && touch == null;
+  const askDesk = touch != null && desk == null;
+  const done = job && budget != null && desk != null && size != null && touch != null && (job !== "games" || game) && (job !== "soft" || soft);
 
   const result = useMemo(() => {
     if (!done || !job || budget == null || desk == null) return null;
@@ -132,7 +141,7 @@ export function Five({ onClose }: { onClose: () => void }) {
       monitors: PARTS.filter((part) => part.cat === "monitor"),
       keys: KEYS,
       gear: simRaw as Gear[],
-    }, job === "soft" ? soft : null);
+    }, job === "soft" ? soft : null, { size: size || "any", touch: touch || "any" });
     const main = picked.lines.find((line) => line.kind === "pc" || line.kind === "lap");
     const lap = main?.kind === "lap" ? LAPS.find((item) => item.id === main.id) : undefined;
     const score = main?.kind === "pc" ? machineScore(main.name) : lap ? Math.round(laptopBits(lap).score) : 0;
@@ -144,7 +153,7 @@ export function Five({ onClose }: { onClose: () => void }) {
 
   const codeList = result ? result.bags.flatMap((line) => { const code = bagLineCode(line); return code ? [code] : []; }) : [];
   const codes = codeList.join(", ");
-  const step = !job ? "What do you want to do?" : askGame ? "Which games?" : askSoft ? "Which software?" : askBudget ? "What can they spend?" : askDesk ? "The whole desk?" : result?.over ? "Nothing in that budget." : "This is the one.";
+  const step = !job ? "What do you want to do?" : askGame ? "Which games?" : askSoft ? "Which software?" : askBudget ? "What can they spend?" : askSize ? "What size screen?" : askTouch ? "Touch screen?" : askDesk ? "The whole desk?" : result?.over ? "Nothing in that budget." : "This is the one.";
 
   return (
     <div className={"bg-bg px-4 py-4 pb-28 text-fg " + (big ? "flex flex-1 flex-col" : "min-h-full overflow-y-auto")}>
@@ -154,7 +163,7 @@ export function Five({ onClose }: { onClose: () => void }) {
       </button>
       )}
       {job && !big ? (
-        <button type="button" onClick={() => resetTo({ job: setJob, game: setGame, soft: setSoft, budget: setBudget, desk: setDesk })} className="ml-4 text-base text-muted">
+        <button type="button" onClick={() => resetTo({ job: setJob, game: setGame, soft: setSoft, budget: setBudget, desk: setDesk, size: setSize, touch: setTouch })} className="ml-4 text-base text-muted">
           Start over
         </button>
       ) : null}
@@ -179,6 +188,42 @@ export function Five({ onClose }: { onClose: () => void }) {
               {money(amount)}
             </button>
           ))}
+        </div>
+      ) : null}
+      {askSize ? (
+        <div className="mt-4 grid gap-3">
+          <button type="button" onClick={() => setSize("small")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Small (13-14")</span>
+            <span className="mt-1 block text-base text-muted">Portable. Easy to carry.</span>
+          </button>
+          <button type="button" onClick={() => setSize("med")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Medium (15-16")</span>
+            <span className="mt-1 block text-base text-muted">The sweet spot for most people.</span>
+          </button>
+          <button type="button" onClick={() => setSize("large")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Large (17"+)</span>
+            <span className="mt-1 block text-base text-muted">Big screen. More desk space.</span>
+          </button>
+          <button type="button" onClick={() => setSize("any")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Any size</span>
+            <span className="mt-1 block text-base text-muted">Doesn't matter.</span>
+          </button>
+        </div>
+      ) : null}
+      {askTouch ? (
+        <div className="mt-4 grid gap-3">
+          <button type="button" onClick={() => setTouch("yes")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Yes, touch screen</span>
+            <span className="mt-1 block text-base text-muted">Nice for drawing or tapping.</span>
+          </button>
+          <button type="button" onClick={() => setTouch("no")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">No touch</span>
+            <span className="mt-1 block text-base text-muted">Keyboard and trackpad only.</span>
+          </button>
+          <button type="button" onClick={() => setTouch("any")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Don't care</span>
+            <span className="mt-1 block text-base text-muted">Either is fine.</span>
+          </button>
         </div>
       ) : null}
       {askDesk ? (
@@ -223,7 +268,7 @@ export function Five({ onClose }: { onClose: () => void }) {
             </div>
           ) : null}
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={job ? () => resetTo({ job: setJob, game: setGame, soft: setSoft, budget: setBudget, desk: setDesk }) : onClose} className="flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#15803d] px-3 text-lg font-extrabold text-white shadow-[0_4px_0_rgba(0,0,0,0.35)]" data-testid="five-back">
+            <button type="button" onClick={job ? () => resetTo({ job: setJob, game: setGame, soft: setSoft, budget: setBudget, desk: setDesk, size: setSize, touch: setTouch }) : onClose} className="flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#15803d] px-3 text-lg font-extrabold text-white shadow-[0_4px_0_rgba(0,0,0,0.35)]" data-testid="five-back">
               {job ? "↺ Start over" : "← Back"}
             </button>
             <button type="button" onClick={onClose} className="flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#15803d] px-3 text-lg font-extrabold text-white shadow-[0_4px_0_rgba(0,0,0,0.35)]" data-testid="five-close">

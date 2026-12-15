@@ -106,6 +106,18 @@ function liveLaps(items: GuideLap[]) {
   return items.filter((item) => item.price > 0 && !item.open && !item.renewed && item.kind !== "tablet" && item.kind !== "chrome" && !BAD.test(item.name));
 }
 
+
+function screenInches(item: GuideLap): number {
+  const m = item.name.match(/(\d+(?:\.\d+)?)\s*"/);
+  return m ? parseFloat(m[1]) : 15;
+}
+function isTouch(item: GuideLap): boolean {
+  return /touch|flip|yoga|2-in-1|convertible|duo/i.test(item.name);
+}
+function isLight(item: GuideLap): boolean {
+  const inches = screenInches(item);
+  return inches <= 14.5 || /carbon|zenbook|x1|ultra\s*thin|light/i.test(item.name);
+}
 function memGb(item: GuideLap) {
   const match = item.specs.match(/(\d+)\s*GB\s*memory/i) ?? item.name.match(/(\d+)\s*GB/i);
   return match ? Number(match[1]) : 0;
@@ -154,8 +166,20 @@ function bestTower(catalog: Catalog, max: number, target: number, cap: number, m
   return choose(pool, max, target, (item) => gpuClass(item.name) * 10);
 }
 
-function bestLap(catalog: Catalog, max: number, target: number, allow: (item: GuideLap) => boolean) {
-  const pool = liveLaps(catalog.laptops).filter(allow);
+function bestLap(catalog: Catalog, max: number, target: number, allow: (item: GuideLap) => boolean, prefs?: { size?: string; touch?: string }) {
+  let pool = liveLaps(catalog.laptops).filter(allow);
+  if (prefs?.size && prefs.size !== "any") {
+    pool = pool.filter((item) => {
+      const inches = screenInches(item);
+      if (prefs.size === "small") return inches <= 14.5;
+      if (prefs.size === "med") return inches > 14.5 && inches <= 16.5;
+      if (prefs.size === "large") return inches > 16.5;
+      return true;
+    });
+  }
+  if (prefs?.touch && prefs.touch !== "any") {
+    pool = pool.filter((item) => prefs.touch === "yes" ? isTouch(item) : !isTouch(item));
+  }
   const roomy = pool.filter((item) => memGb(item) >= 16);
   return choose(roomy.length ? roomy : pool, max, target, lapFit);
 }
@@ -218,9 +242,9 @@ function overText(total: number, budget: number) {
   return `This is ${money(total)}. They said ${money(budget)}. Nothing cheaper does this job.`;
 }
 
-function laptopAnswer(catalog: Catalog, budget: number, desk: boolean, pickCap: number, target: number, allow: (item: GuideLap) => boolean, why: (item: GuideLap) => string, wantMonitor: boolean): GuideResult {
+function laptopAnswer(catalog: Catalog, budget: number, desk: boolean, pickCap: number, target: number, allow: (item: GuideLap) => boolean, why: (item: GuideLap) => string, wantMonitor: boolean, prefs?: { size?: string; touch?: string }): GuideResult {
   const cap = Math.min(budget, pickCap);
-  const pick = bestLap(catalog, cap, Math.min(budget, target), allow)
+  const pick = bestLap(catalog, cap, Math.min(budget, target), allow, prefs)
     ?? cheapest(liveLaps(catalog.laptops).filter(allow).filter((item) => memGb(item) >= 16))
     ?? cheapest(liveLaps(catalog.laptops).filter(allow));
   if (!pick) return { why: "Nothing in the list fits.", over: null, lines: [] };
@@ -410,22 +434,22 @@ function softAnswer(catalog: Catalog, budget: number, desk: boolean, soft: Guide
   return computerAnswer(catalog, budget, desk, rule.cap, rule.target, true, (item) => rule.line(cardLine(item), money(item.price)), floor, rule.min, rule.ram);
 }
 
-export function guide(job: GuideJob, game: GuideGame | null, budget: number, desk: boolean, catalog: Catalog, soft: GuideSoft | null = null): GuideResult {
+export function guide(job: GuideJob, game: GuideGame | null, budget: number, desk: boolean, catalog: Catalog, soft: GuideSoft | null = null, prefs?: { size?: string; touch?: string; form?: string }): GuideResult {
   if (game === "racing" || game === "farming" || game === "flight") return simAnswer(catalog, budget, desk, game);
   if (job === "soft") return softAnswer(catalog, budget, desk, soft ?? "any");
   if (job === "games") return playAnswer(catalog, budget, desk, game ?? "any");
 
   if (job === "school") {
-    return laptopAnswer(catalog, budget, desk, 1600, 1200, (item) => item.kind === "home" || item.kind === "work", (item) => `School. A normal Windows laptop with ${memGb(item) >= 16 ? "16GB or more" : "the memory it has"}. Not a gaming laptop and not a Chromebook.`, true);
+    return laptopAnswer(catalog, budget, desk, 1600, 1200, (item) => item.kind === "home" || item.kind === "work", (item) => `School. A normal Windows laptop with ${memGb(item) >= 16 ? "16GB or more" : "the memory it has"}. Not a gaming laptop and not a Chromebook.`, true, prefs);
   }
   if (job === "work") {
-    return laptopAnswer(catalog, budget, desk, 1800, 1600, (item) => item.kind === "home" || item.kind === "work", (item) => `Work. Windows, ${memGb(item) >= 16 ? "16GB or more" : "the memory on the sticker"}, for mail, sheets, and calls.`, true);
+    return laptopAnswer(catalog, budget, desk, 1800, 1600, (item) => item.kind === "home" || item.kind === "work", (item) => `Work. Windows, ${memGb(item) >= 16 ? "16GB or more" : "the memory on the sticker"}, for mail, sheets, and calls.`, true, prefs);
   }
   if (job === "grandma") {
-    return laptopAnswer(catalog, budget, desk, 1100, 950, (item) => item.kind === "home" && !/SNAPDRAGON/i.test(item.name), (item) => `Grandma. Email, photos, and a video call. Windows, ${memGb(item) >= 16 ? "16GB" : "light memory"}, a screen she can read. Not a Chromebook.`, false);
+    return laptopAnswer(catalog, budget, desk, 1100, 950, (item) => item.kind === "home" && !/SNAPDRAGON/i.test(item.name), (item) => `Grandma. Email, photos, and a video call. Windows, ${memGb(item) >= 16 ? "16GB" : "light memory"}, a screen she can read. Not a Chromebook.`, false, prefs);
   }
   if (job === "zoom") {
-    return laptopAnswer(catalog, budget, desk, 1600, 1200, (item) => (item.kind === "home" || item.kind === "work") && !/17\.3|\b17\b|SNAPDRAGON/i.test(item.name), () => `Zoom. A Windows laptop for the meeting, with enough memory to leave the camera on. Not a Chromebook.`, false);
+    return laptopAnswer(catalog, budget, desk, 1600, 1200, (item) => (item.kind === "home" || item.kind === "work") && !/17\.3|\b17\b|SNAPDRAGON/i.test(item.name), () => `Zoom. A Windows laptop for the meeting, with enough memory to leave the camera on. Not a Chromebook.`, false, prefs);
   }
   if (job === "think") {
     const floor = towersFor(catalog, (item) => nvidia(item.name) && gpuClass(item.name) >= 4).sort((a, b) => a.price - b.price)[0] ?? null;
