@@ -211,11 +211,88 @@ function playUwu() {
   void audio.play().catch(() => {});
 }
 
+function DinoPage({ onUnlock }: { onUnlock: () => void }) {
+  const [clicks, setClicks] = useState(0);
+
+  function tapDino() {
+    const next = clicks + 1;
+    setClicks(next);
+    if (next >= 5) onUnlock();
+  }
+
+  return (
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-white text-[#5f6368] font-sans select-none">
+      <div className="text-center">
+        <p className="text-[22px] font-normal text-[#202124]">No internet</p>
+        <p className="mt-2 text-sm">Try:</p>
+        <ul className="mt-1 text-sm list-disc list-inside text-left max-w-xs mx-auto">
+          <li>Checking the network cables, modem, and router</li>
+          <li>Reconnecting to Wi-Fi</li>
+          <li>Running Windows Network Diagnostics</li>
+        </ul>
+        <div className="mt-8 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={tapDino}
+            className="cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+            aria-label="Dinosaur"
+          >
+            <svg width="80" height="80" viewBox="0 0 40 40" className="pixelated" style={{ imageRendering: "pixelated" }}>
+              <rect x="8" y="12" width="4" height="4" fill="#535353" />
+              <rect x="12" y="8" width="4" height="4" fill="#535353" />
+              <rect x="16" y="8" width="8" height="4" fill="#535353" />
+              <rect x="24" y="12" width="4" height="4" fill="#535353" />
+              <rect x="28" y="16" width="4" height="4" fill="#535353" />
+              <rect x="12" y="16" width="4" height="4" fill="#535353" />
+              <rect x="16" y="16" width="4" height="4" fill="#535353" />
+              <rect x="20" y="16" width="4" height="4" fill="#535353" />
+              <rect x="12" y="20" width="4" height="4" fill="#535353" />
+              <rect x="16" y="20" width="4" height="4" fill="#535353" />
+              <rect x="20" y="20" width="4" height="4" fill="#535353" />
+              <rect x="8" y="24" width="4" height="4" fill="#535353" />
+              <rect x="12" y="24" width="4" height="4" fill="#535353" />
+              <rect x="16" y="24" width="4" height="4" fill="#535353" />
+              <rect x="20" y="24" width="4" height="4" fill="#535353" />
+              <rect x="8" y="28" width="4" height="4" fill="#535353" />
+              <rect x="12" y="28" width="4" height="4" fill="#535353" />
+              <rect x="16" y="32" width="4" height="4" fill="#535353" />
+              <rect x="20" y="32" width="4" height="4" fill="#535353" />
+              <rect x="24" y="28" width="4" height="4" fill="#535353" />
+              <rect x="28" y="24" width="4" height="4" fill="#535353" />
+              <rect x="32" y="20" width="4" height="4" fill="#535353" />
+            </svg>
+          </button>
+          <div>
+            <p className="text-sm">ERR_INTERNET_DISCONNECTED</p>
+            <button type="button" className="mt-4 rounded border border-[#dadce0] bg-[#f8f9fa] px-4 py-2 text-sm text-[#1a73e8] hover:bg-[#f1f3f4]">
+              Try again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, intro?: boolean) => void }) {
   const [digits, setDigits] = useState("");
   const [state, setState] = useState<"armed" | "denied" | "open">("armed");
+  const [unlocked, setUnlocked] = useState(false);
   const digitsRef = useRef("");
   const busy = useRef(false);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("drew-dino") === "1") setUnlocked(true);
+    } catch {}
+  }, []);
+
+  function unlock() {
+    try {
+      sessionStorage.setItem("drew-dino", "1");
+    } catch {}
+    setUnlocked(true);
+  }
 
   function decide(value: string) {
     if (busy.current) return;
@@ -268,10 +345,11 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
   const field = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    field.current?.focus();
-  }, []);
+    if (unlocked) field.current?.focus();
+  }, [unlocked]);
 
   useEffect(() => {
+    if (!unlocked) return;
     function onKey(event: KeyboardEvent) {
       const key = fromKey(event);
       if (!key) return;
@@ -288,14 +366,18 @@ function Lock({ onOpen }: { onOpen: (next: Exclude<Door, "wait" | "closed">, int
   const ink = "#f3d9ff";
   const edge = "#d946ef";
 
+  if (!unlocked) {
+    return <DinoPage onUnlock={unlock} />;
+  }
+
   return (
     <div ref={host} className="relative flex h-dvh items-center justify-center overflow-hidden bg-[#050309] pb-[max(2rem,var(--sa-b))] pl-[max(1rem,var(--sa-l))] pr-[max(1rem,var(--sa-r))] pt-[max(2rem,var(--sa-t))] text-white">
       <DoorAscii />
       {state !== "open" && (
         <>
-          <div className="pointer-events-none absolute left-1/4 top-1/3 z-30 text-6xl animate-bounce" style={{ animationDuration: "3s" }}>🤶</div>
-          <div className="pointer-events-none absolute right-1/4 top-1/4 z-30 text-5xl animate-bounce" style={{ animationDuration: "4s", animationDelay: "0.5s" }}>🤶</div>
-          <div className="pointer-events-none absolute left-1/3 bottom-1/3 z-30 text-7xl animate-bounce" style={{ animationDuration: "2.5s", animationDelay: "1s" }}>🤶</div>
+          <div className="pointer-events-none absolute left-1/4 top-1/3 z-30 text-6xl animate-bounce" style={{ animationDuration: "3s" }}>🎅🏻‍♀️</div>
+          <div className="pointer-events-none absolute right-1/4 top-1/4 z-30 text-5xl animate-bounce" style={{ animationDuration: "4s", animationDelay: "0.5s" }}>🎅🏻‍♀️</div>
+          <div className="pointer-events-none absolute left-1/3 bottom-1/3 z-30 text-7xl animate-bounce" style={{ animationDuration: "2.5s", animationDelay: "1s" }}>🎅🏻‍♀️</div>
           <div className="pointer-events-none absolute right-1/3 bottom-1/4 z-30 text-4xl animate-bounce" style={{ animationDuration: "3.5s", animationDelay: "0.2s" }}>🎅</div>
         </>
       )}
