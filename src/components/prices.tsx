@@ -53,10 +53,11 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
   const [limit, setLimit] = useState(40);
   const [openId, setOpenId] = useState<string | null>(null);
   const [countsOpen, setCountsOpen] = useState(false);
+  const [browseAll, setBrowseAll] = useState(false);
 
   const sorts = sortsFor(picked);
   const sortId = sorts.some((item) => item.id === sort) ? sort : "price-asc";
-  const narrowed = Boolean(query.trim() || budget || rank !== "all" || deal !== "all" || onlyMissing || onlyStale || cmr || picked.length !== CATS.length);
+  const narrowed = Boolean(query.trim() || budget || rank !== "all" || deal !== "all" || onlyMissing || onlyStale || cmr || picked.length !== CATS.length || browseAll);
   const matches = useMemo(() => {
     if (!narrowed) return [];
     const chosen = new Set(picked);
@@ -85,8 +86,34 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
   function toggle(id: string) {
     setLimit(40);
     setOpenId(null);
+    setBrowseAll(false);
     setPicked((currentIds) => (currentIds.includes(id) ? currentIds.filter((item) => item !== id) : [...currentIds, id]));
   }
+
+  function pickOnly(id: string | "all") {
+    setLimit(40);
+    setOpenId(null);
+    setBrowseAll(id === "all");
+    if (id === "all") {
+      setPicked(CATS.map((cat) => cat.id));
+    } else {
+      setPicked([id]);
+    }
+  }
+
+  const QUICK = [
+    { id: "all", title: "All" },
+    { id: "motherboard", title: "Motherboards" },
+    { id: "hdd", title: "Hard drives" },
+    { id: "ssd", title: "SSDs" },
+    { id: "bundle", title: "Bundles" },
+    { id: "cpu", title: "CPUs" },
+    { id: "gpu", title: "GPUs" },
+    { id: "memory", title: "RAM" },
+    { id: "psu", title: "PSUs" },
+    { id: "case", title: "Cases" },
+    { id: "monitor", title: "Monitors" },
+  ] as const;
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden bg-bg text-fg">
@@ -107,10 +134,26 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
             onChange={(event) => {
               setQuery(event.target.value);
               setLimit(40);
+              setBrowseAll(false);
             }}
             placeholder={placeholder}
             className="h-12 w-full rounded-2xl border border-line bg-elevated px-3 text-base outline-none"
           />
+          <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none]">
+            {QUICK.map((q) => {
+              const active = q.id === "all" ? picked.length === CATS.length && browseAll : picked.length === 1 && picked[0] === q.id;
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => pickOnly(q.id)}
+                  className={`h-10 shrink-0 rounded-full px-4 text-sm ${active ? "bg-accent text-accent-fg" : "border border-line bg-elevated"}`}
+                >
+                  {q.title}
+                </button>
+              );
+            })}
+          </div>
           <div className="grid grid-cols-2 gap-2">
             <label className="flex h-12 items-center gap-2 rounded-2xl border border-line bg-elevated px-3">
               <span className="shrink-0 text-sm text-muted">Budget</span>
@@ -129,6 +172,12 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <StockScopeSwitch />
+            <button type="button" onClick={() => { setSort("discount-desc"); setBrowseAll(picked.length === CATS.length); }} className={`h-10 rounded-full px-4 text-sm ${sortId === "discount-desc" ? "bg-accent text-accent-fg" : "border border-line"}`}>
+              Largest discount
+            </button>
+            <button type="button" onClick={() => { setSort("price-desc"); setBrowseAll(picked.length === CATS.length); }} className={`h-10 rounded-full px-4 text-sm ${sortId === "price-desc" ? "bg-accent text-accent-fg" : "border border-line"}`}>
+              Highest price
+            </button>
             <button type="button" onClick={() => setCatsOpen((value) => !value)} className="h-10 rounded-full bg-accent px-4 text-sm text-accent-fg">
               Categories ({picked.length}/{CATS.length})
             </button>
@@ -152,6 +201,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
                 setPicked(CATS.map((cat) => cat.id));
                 setSort("price-asc");
                 setLimit(40);
+                setBrowseAll(false);
               }}
               className="h-10 rounded-full border border-line px-4 text-sm"
             >
@@ -318,7 +368,7 @@ export function Prices({ onClose, title = "Prices", blurb = "One search for the 
             ))}
           </ul>
         )}
-        {matches.length === 0 ? <p className="mt-6 text-base text-muted">{narrowed ? "Nothing matches. Clear a filter or pick more categories." : `Search a name, set a budget, or turn a category off. All ${TOTAL} products stay in the search.`}</p> : null}
+        {matches.length === 0 ? <p className="mt-6 text-base text-muted">{narrowed ? "Nothing matches. Clear a filter or pick more categories." : `Tap a category above, search a name, set a budget, or hit All to browse. All ${TOTAL.toLocaleString("en-CA")} products are in the search.`}</p> : null}
         {limit < matches.length ? (
           <button type="button" onClick={() => setLimit((value) => value + 40)} className="mt-4 h-12 w-full rounded-2xl border border-line text-base">
             Show more ({matches.length - limit} left)
