@@ -13,80 +13,93 @@ import { guide, type GuideLine } from "@/lib/five-pick";
 import { pickLaptop, type LapAge, type LapCarry, type LapJob, type LapSize, type LapTouch, type LapYears, type ShelfLap } from "@/lib/five-laptop";
 
 const JOBS = [
-  { id: "games", label: "Games", line: "Playing is the main thing." },
-  { id: "soft", label: "Software", line: "Photos, video, code, or Office." },
-  { id: "school", label: "School", line: "Class, notes, and a browser." },
-  { id: "work", label: "Work", line: "The desk. Mail, sheets, and calls." },
-  { id: "grandma", label: "Grandma", line: "Email, photos, and a video call." },
-  { id: "zoom", label: "Zoom", line: "Meetings. Nothing else." },
-  { id: "think", label: "A model at home", line: "A small model on the machine." },
+  { id: "games", label: "Games", line: "I want to play." },
+  { id: "soft", label: "A program", line: "Photos, video, or school work." },
+  { id: "school", label: "School", line: "Class, homework, and the internet." },
+  { id: "work", label: "Work", line: "Email, Word, and video calls." },
+  { id: "grandma", label: "Easy", line: "Email, photos, and a video call." },
+  { id: "zoom", label: "Just meetings", line: "Zoom or Teams. Nothing else." },
+  { id: "think", label: "A helper at home", line: "A smart model that runs on this computer." },
 ] as const;
 
 const GAMES = [
-  { id: "valorant", label: "Valorant", line: "A light shooter. A big card is wasted.", group: "Light" },
-  { id: "league", label: "League", line: "A light game. A normal machine.", group: "Light" },
-  { id: "roblox", label: "Roblox", line: "Not a gaming tower.", group: "Light" },
+  { id: "valorant", label: "Valorant", line: "A light game.", group: "Light" },
+  { id: "league", label: "League", line: "A light game.", group: "Light" },
+  { id: "roblox", label: "Roblox", line: "Not a big gaming computer.", group: "Light" },
   { id: "sims", label: "The Sims", line: "A normal computer.", group: "Light" },
-  { id: "minecraft", label: "Minecraft", line: "Vanilla. A bigger card does not help.", group: "Light" },
-  { id: "fortnite", label: "Fortnite", line: "A mid card. Not the top card.", group: "The usual" },
-  { id: "cs2", label: "Counter-Strike", line: "High frames at 1080p.", group: "The usual" },
-  { id: "gta", label: "GTA", line: "Open world. A solid card.", group: "The usual" },
+  { id: "minecraft", label: "Minecraft", line: "Plain Minecraft. No packs.", group: "Light" },
+  { id: "fortnite", label: "Fortnite", line: "A middle computer.", group: "The usual" },
+  { id: "cs2", label: "Counter-Strike", line: "They want lots of frames.", group: "The usual" },
+  { id: "gta", label: "GTA", line: "A big open world.", group: "The usual" },
   { id: "elden", label: "Elden Ring", line: "A big single-player game.", group: "The usual" },
   { id: "baldur", label: "Baldur's Gate", line: "A story game. Memory matters.", group: "The usual" },
   { id: "shooters", label: "Shooters", line: "They want frames. Spend on the card.", group: "Heavy" },
-  { id: "cod", label: "Call of Duty", line: "Heavy. NVIDIA and lots of memory.", group: "Heavy" },
-  { id: "cyberpunk", label: "Cyberpunk", line: "1440p. The strongest card that fits.", group: "Heavy" },
-  { id: "shaders", label: "Modded Minecraft", line: "Shaders and packs. A real card.", group: "Heavy" },
+  { id: "cod", label: "Call of Duty", line: "A heavy game.", group: "Heavy" },
+  { id: "cyberpunk", label: "Cyberpunk", line: "The strongest card that fits.", group: "Heavy" },
+  { id: "shaders", label: "Modded Minecraft", line: "Shaders and packs.", group: "Heavy" },
   { id: "vr", label: "VR", line: "A headset. Needs a strong card.", group: "Heavy" },
   { id: "racing", label: "Racing", line: "A wheel and pedals.", group: "A wheel or a stick" },
   { id: "farming", label: "Farming", line: "A farm stick.", group: "A wheel or a stick" },
   { id: "flight", label: "Flight", line: "A stick and throttle.", group: "A wheel or a stick" },
-  { id: "any", label: "Not a specific game", line: "They just want to play.", group: "Not sure" },
+  { id: "any", label: "Not sure", line: "They just want to play.", group: "Not sure" },
 ] as const;
 
 const SOFT = [
   { id: "office", label: "Office", line: "Word, Excel, and Outlook.", group: "Everyday" },
-  { id: "any", label: "Everyday apps", line: "Mail, a browser, and the usual programs.", group: "Everyday" },
-  { id: "photo", label: "Photoshop", line: "Photos. Memory, and a real card if it fits.", group: "Pictures and video" },
-  { id: "video", label: "Premiere", line: "Video. NVIDIA for the timeline.", group: "Pictures and video" },
-  { id: "resolve", label: "DaVinci", line: "Color and video. A strong NVIDIA card.", group: "Pictures and video" },
-  { id: "effects", label: "After Effects", line: "Motion. Lots of memory.", group: "Pictures and video" },
+  { id: "any", label: "Not sure", line: "Mail, the internet, and normal programs.", group: "Everyday" },
+  { id: "photo", label: "Photos", line: "Photoshop.", group: "Pictures and video" },
+  { id: "video", label: "Video", line: "Premiere.", group: "Pictures and video" },
+  { id: "resolve", label: "DaVinci", line: "Color and video.", group: "Pictures and video" },
+  { id: "effects", label: "After Effects", line: "Motion. Needs lots of memory.", group: "Pictures and video" },
   { id: "blender", label: "Blender", line: "3D. The card does the work.", group: "Making things" },
-  { id: "cad", label: "AutoCAD", line: "Drawings. A solid NVIDIA card.", group: "Making things" },
+  { id: "cad", label: "AutoCAD", line: "Drawings.", group: "Making things" },
   { id: "code", label: "Code", line: "Visual Studio. Memory, not a gaming card.", group: "Making things" },
-  { id: "stream", label: "OBS", line: "Streaming. NVIDIA for the encoder.", group: "On air" },
-  { id: "music", label: "Music", line: "A quiet laptop. A card does not help.", group: "On air" },
+  { id: "stream", label: "Streaming", line: "OBS. They go live.", group: "On air" },
+  { id: "music", label: "Music", line: "Recording. A card does not help.", group: "On air" },
 ] as const;
 
-const BUDGETS = [700, 1100, 1600, 2500, 4000];
-const LAP_BUDGETS = [700, 1000, 1500, 2000, 3000, 4500];
+const BUDGETS: { amount: number; line: string }[] = [
+  { amount: 700, line: "A starter." },
+  { amount: 1100, line: "A normal computer." },
+  { amount: 1600, line: "A stronger one." },
+  { amount: 2500, line: "A serious one." },
+  { amount: 4000, line: "The top one." },
+];
+const LAP_BUDGETS: { amount: number; line: string }[] = [
+  { amount: 700, line: "A starter." },
+  { amount: 1000, line: "School or work." },
+  { amount: 1500, line: "What most people spend." },
+  { amount: 2000, line: "Games or a stronger one." },
+  { amount: 3000, line: "A serious one." },
+  { amount: 4500, line: "The top one." },
+];
 
 const LAP_JOBS: { id: LapJob; label: string; line: string }[] = [
-  { id: "school", label: "High school", line: "Class, notes, and homework." },
+  { id: "school", label: "School", line: "Class and homework." },
   { id: "work", label: "Work", line: "Email, sheets, and calls." },
-  { id: "games", label: "Games", line: "Playing is the main thing." },
-  { id: "poker", label: "Poker and casino", line: "A browser and a few windows." },
-  { id: "edit", label: "3D editing", line: "Blender and big files." },
+  { id: "games", label: "Games", line: "I want to play." },
+  { id: "poker", label: "Poker", line: "A browser and a few windows." },
+  { id: "edit", label: "3D", line: "Blender and big files." },
   { id: "web", label: "Just the internet", line: "Video, mail, and nothing else." },
   { id: "any", label: "Not sure", line: "A normal laptop. We will pick." },
 ];
 
 const LAP_SIZES: { id: LapSize; label: string; line: string }[] = [
-  { id: "small", label: "Small", line: "Fits in a backpack." },
-  { id: "normal", label: "Normal", line: "The usual size." },
-  { id: "big", label: "Big", line: "A big screen." },
+  { id: "small", label: "Small", line: "13 or 14 inches. Fits in a bag." },
+  { id: "normal", label: "Normal", line: "About 15 inches. Most people." },
+  { id: "big", label: "Big", line: "16 inches or bigger." },
   { id: "any", label: "Not sure", line: "We will pick a normal one." },
 ];
 
 const LAP_CARRY: { id: LapCarry; label: string; line: string }[] = [
-  { id: "bag", label: "Light", line: "I walk around with it." },
-  { id: "desk", label: "It stays put", line: "Weight does not matter." },
+  { id: "bag", label: "I carry it", line: "It has to be light." },
+  { id: "desk", label: "It stays on a desk", line: "Weight does not matter." },
   { id: "any", label: "Not sure", line: "Light if we can." },
 ];
 
 const LAP_AGE: { id: LapAge; label: string; line: string }[] = [
   { id: "new", label: "Brand new", line: "Still in the box." },
-  { id: "deal", label: "A deal", line: "Open box or refurbished is fine." },
+  { id: "deal", label: "A deal is fine", line: "Open box or refurbished." },
   { id: "older", label: "Older is ok", line: "Save money." },
   { id: "any", label: "Not sure", line: "Brand new." },
 ];
@@ -99,8 +112,8 @@ const LAP_YEARS: { id: LapYears; label: string; line: string }[] = [
 ];
 
 const LAP_TOUCH: { id: LapTouch; label: string; line: string }[] = [
-  { id: "yes", label: "Yes, touch screen", line: "I want to tap the screen." },
-  { id: "no", label: "No touch", line: "Keyboard and trackpad." },
+  { id: "yes", label: "Yes, I tap the screen", line: "A touch screen." },
+  { id: "no", label: "No", line: "Keyboard and trackpad." },
   { id: "any", label: "Not sure", line: "Either is fine." },
 ];
 
@@ -117,16 +130,12 @@ function resetTo(set: {
   soft: (value: Soft | null) => void;
   budget: (value: number | null) => void;
   desk: (value: boolean | null) => void;
-  size: (value: "small" | "med" | "large" | "any" | null) => void;
-  touch: (value: "yes" | "no" | "any" | null) => void;
 }) {
   set.job(null);
   set.game(null);
   set.soft(null);
   set.budget(null);
   set.desk(null);
-  set.size(null);
-  set.touch(null);
 }
 
 function toBag(line: GuideLine, rule: string): BagLine {
@@ -187,26 +196,22 @@ export function Five({ onClose }: { onClose: () => void }) {
   const [soft, setSoft] = useState<Soft | null>(null);
   const [budget, setBudget] = useState<number | null>(null);
   const [desk, setDesk] = useState<boolean | null>(null);
-  const [size, setSize] = useState<"small" | "med" | "large" | "any" | null>(null);
-  const [touch, setTouch] = useState<"yes" | "no" | "any" | null>(null);
   const askGame = job === "games" && !game;
   const askSoft = job === "soft" && !soft;
   const askBudget = Boolean(job) && !askGame && !askSoft && budget == null;
-  const askSize = Boolean(job) && !askGame && !askSoft && budget != null && size == null;
-  const askTouch = size != null && touch == null;
-  const askDesk = touch != null && desk == null;
-  const done = job && budget != null && desk != null && size != null && touch != null && (job !== "games" || game) && (job !== "soft" || soft);
+  const askDesk = Boolean(job) && !askGame && !askSoft && budget != null && desk == null;
+  const done = job && budget != null && desk != null && (job !== "games" || game) && (job !== "soft" || soft);
   const deskFlow = !big || box === "pc";
 
   const result = useMemo(() => {
-    if (!done || !job || budget == null || desk == null || !size || !touch) return null;
+    if (!done || !job || budget == null || desk == null) return null;
     const picked = guide(job, job === "games" ? game : null, budget, desk, {
       towers: PARTS.filter((part) => part.cat === "prebuilt"),
       laptops: LAPS,
       monitors: PARTS.filter((part) => part.cat === "monitor"),
       keys: KEYS,
       gear: simRaw as Gear[],
-    }, job === "soft" ? soft : null, { size, touch });
+    }, job === "soft" ? soft : null);
     const main = picked.lines.find((line) => line.kind === "pc" || line.kind === "lap");
     const lap = main?.kind === "lap" ? LAPS.find((item) => item.id === main.id) : undefined;
     const score = main?.kind === "pc" ? machineScore(main.name) : lap ? Math.round(laptopBits(lap).score) : 0;
@@ -214,13 +219,22 @@ export function Five({ onClose }: { onClose: () => void }) {
     const scoreLines = part ? explainPart(part) : lap ? explainLaptop(lap) : [`Score ${score}.`];
     const rule = `${picked.why} Budget ${money(budget)}. Score ${score || "n/a"}.`;
     return { ...picked, score, scoreLines, bags: picked.lines.map((line) => toBag(line, rule)) };
-  }, [done, job, game, soft, budget, desk, size, touch]);
+  }, [done, job, game, soft, budget, desk]);
 
   const lapReady = Boolean(big && box === "lap" && lapJob && lapSize && lapCarry && lapAge && lapYears && lapTouch && lapBudget != null);
   const laptop = useMemo(() => {
     if (!lapReady || !lapJob || !lapSize || !lapCarry || !lapAge || !lapYears || !lapTouch || lapBudget == null) return null;
     return pickLaptop({ job: lapJob, size: lapSize, carry: lapCarry, age: lapAge, years: lapYears, touch: lapTouch, budget: lapBudget }, LAPS as ShelfLap[]);
   }, [lapReady, lapJob, lapSize, lapCarry, lapAge, lapYears, lapTouch, lapBudget]);
+
+  function deskBack() {
+    if (desk != null) setDesk(null);
+    else if (budget != null) setBudget(null);
+    else if (game) setGame(null);
+    else if (soft) setSoft(null);
+    else if (job) setJob(null);
+    else setBox(null);
+  }
 
   function lapBack() {
     if (lapBudget != null) setLapBudget(null);
@@ -248,8 +262,8 @@ export function Five({ onClose }: { onClose: () => void }) {
   const lapCode = lapBagLine ? bagLineCode(lapBagLine) : null;
   const codeList = lapCode ? [lapCode] : result ? result.bags.flatMap((line) => { const code = bagLineCode(line); return code ? [code] : []; }) : [];
   const codes = codeList.join(", ");
-  const lapTitle = !lapJob ? "What is the laptop for?" : !lapSize ? "How big?" : !lapCarry ? "How heavy?" : !lapAge ? "New, or a deal?" : !lapYears ? "How long will you keep it?" : !lapTouch ? "Touch screen?" : lapBudget == null ? "How much money?" : "This is the laptop.";
-  const step = big && !box ? "Laptop or a desktop?" : big && box === "lap" ? lapTitle : !job ? "What do you want to do?" : askGame ? "Which games?" : askSoft ? "Which software?" : askBudget ? "What can they spend?" : askSize ? "What size screen?" : askTouch ? "Touch screen?" : askDesk ? "The whole desk?" : result?.over ? "Nothing in that budget." : "This is the one.";
+  const lapTitle = !lapJob ? "What will you use the laptop for?" : !lapSize ? "How big a screen?" : !lapCarry ? "Will you carry it?" : !lapAge ? "Brand new, or a deal?" : !lapYears ? "How long do you want to keep it?" : !lapTouch ? "Do you want to tap the screen?" : lapBudget == null ? "About how much?" : "This is the one.";
+  const step = big && !box ? "Laptop, or a computer that stays on the desk?" : big && box === "lap" ? lapTitle : !job ? "What do you need it for?" : askGame ? "What do you play?" : askSoft ? "What program?" : askBudget ? "About how much?" : askDesk ? "Do you already have a screen, keyboard, and mouse?" : result?.over ? "Nothing in that budget." : "This is the one.";
 
   return (
     <div className={"bg-bg px-4 py-4 pb-28 text-fg " + (big ? "flex flex-1 flex-col" : "min-h-full overflow-y-auto")}>
@@ -259,21 +273,21 @@ export function Five({ onClose }: { onClose: () => void }) {
       </button>
       )}
       {job && !big ? (
-        <button type="button" onClick={() => resetTo({ job: setJob, game: setGame, soft: setSoft, budget: setBudget, desk: setDesk, size: setSize, touch: setTouch })} className="ml-4 text-base text-muted">
+        <button type="button" onClick={() => resetTo({ job: setJob, game: setGame, soft: setSoft, budget: setBudget, desk: setDesk })} className="ml-4 text-base text-muted">
           Start over
         </button>
       ) : null}
       <h1 className="font-display mt-3 text-4xl font-medium leading-none">{step}</h1>
-      <p className="mt-2 text-base text-muted">{big && box === "lap" ? "One question. Big buttons. Not sure is always ok." : "Big buttons. One tap each."}</p>
+      <p className="mt-2 text-base text-muted">{big && box === "lap" ? "One question. Tap Not sure if you do not know." : "One question. Big buttons. Tap one."}</p>
       {big && !box ? (
         <div className="mt-4 grid gap-3">
           <button type="button" onClick={() => setBox("lap")} className={"min-h-28 rounded-3xl px-5 py-4 text-left " + OPT} data-testid="five-laptop">
             <span className="block text-4xl font-medium">Laptop</span>
-            <span className="mt-1 block text-lg text-muted">Easy questions. We pick one.</span>
+            <span className="mt-1 block text-lg text-muted">You can pick it up and take it.</span>
           </button>
           <button type="button" onClick={() => setBox("pc")} className={"min-h-28 rounded-3xl px-5 py-4 text-left " + OPT} data-testid="five-desktop">
             <span className="block text-4xl font-medium">Desktop</span>
-            <span className="mt-1 block text-lg text-muted">A tower that stays on the desk.</span>
+            <span className="mt-1 block text-lg text-muted">It stays on the desk.</span>
           </button>
         </div>
       ) : null}
@@ -285,9 +299,10 @@ export function Five({ onClose }: { onClose: () => void }) {
       {big && box === "lap" && lapYears && !lapTouch ? <BigChoices items={LAP_TOUCH} onPick={setLapTouch} opt={OPT} /> : null}
       {big && box === "lap" && lapTouch && lapBudget == null ? (
         <div className="mt-4 grid gap-3">
-          {LAP_BUDGETS.map((amount) => (
-            <button key={amount} type="button" onClick={() => setLapBudget(amount)} className={"min-h-20 rounded-3xl px-5 text-left text-3xl font-medium " + OPT}>
-              {money(amount)}
+          {LAP_BUDGETS.map((item) => (
+            <button key={item.amount} type="button" onClick={() => setLapBudget(item.amount)} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+              <span className="block text-3xl font-medium">{money(item.amount)}</span>
+              <span className="mt-1 block text-base text-muted">{item.line}</span>
             </button>
           ))}
           <button type="button" onClick={() => setLapBudget(1500)} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
@@ -328,64 +343,37 @@ export function Five({ onClose }: { onClose: () => void }) {
               <span className="mt-1 block text-base text-muted">{item.line}</span>
             </button>
           ))}
+          <button type="button" onClick={() => setJob("work")} className={"min-h-24 rounded-3xl px-5 py-4 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Not sure</span>
+            <span className="mt-1 block text-base text-muted">A normal computer. We will pick.</span>
+          </button>
         </div>
       ) : null}
       {deskFlow && askGame ? <ChoiceGrid items={GAMES} onPick={setGame} opt={OPT} /> : null}
       {deskFlow && askSoft ? <ChoiceGrid items={SOFT} onPick={setSoft} opt={OPT} /> : null}
       {deskFlow && askBudget ? (
         <div className="mt-4 grid gap-3">
-          {BUDGETS.map((amount) => (
-            <button key={amount} type="button" onClick={() => setBudget(amount)} className={"min-h-20 rounded-3xl px-5 text-left text-3xl font-medium " + OPT}>
-              {money(amount)}
+          {BUDGETS.map((item) => (
+            <button key={item.amount} type="button" onClick={() => setBudget(item.amount)} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+              <span className="block text-3xl font-medium">{money(item.amount)}</span>
+              <span className="mt-1 block text-base text-muted">{item.line}</span>
             </button>
           ))}
-        </div>
-      ) : null}
-      {deskFlow && askSize ? (
-        <div className="mt-4 grid gap-3">
-          <button type="button" onClick={() => setSize("small")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">Small (13-14")</span>
-            <span className="mt-1 block text-base text-muted">Portable. Easy to carry.</span>
-          </button>
-          <button type="button" onClick={() => setSize("med")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">Medium (15-16")</span>
-            <span className="mt-1 block text-base text-muted">The sweet spot for most people.</span>
-          </button>
-          <button type="button" onClick={() => setSize("large")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">Large (17"+)</span>
-            <span className="mt-1 block text-base text-muted">Big screen. More desk space.</span>
-          </button>
-          <button type="button" onClick={() => setSize("any")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">Any size</span>
-            <span className="mt-1 block text-base text-muted">Doesn't matter.</span>
-          </button>
-        </div>
-      ) : null}
-      {deskFlow && askTouch ? (
-        <div className="mt-4 grid gap-3">
-          <button type="button" onClick={() => setTouch("yes")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">Yes, touch screen</span>
-            <span className="mt-1 block text-base text-muted">Nice for drawing or tapping.</span>
-          </button>
-          <button type="button" onClick={() => setTouch("no")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">No touch</span>
-            <span className="mt-1 block text-base text-muted">Keyboard and trackpad only.</span>
-          </button>
-          <button type="button" onClick={() => setTouch("any")} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">Don't care</span>
-            <span className="mt-1 block text-base text-muted">Either is fine.</span>
+          <button type="button" onClick={() => setBudget(1600)} className={"min-h-20 rounded-3xl px-5 text-left " + OPT}>
+            <span className="block text-3xl font-medium">Not sure</span>
+            <span className="mt-1 block text-base text-muted">We will use {money(1600)}.</span>
           </button>
         </div>
       ) : null}
       {deskFlow && askDesk ? (
         <div className="mt-4 grid gap-3">
           <button type="button" onClick={() => setDesk(false)} className={"min-h-24 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">Just the computer</span>
-            <span className="mt-1 block text-base text-muted">Nothing else on the list.</span>
+            <span className="block text-3xl font-medium">I already have them</span>
+            <span className="mt-1 block text-base text-muted">Just the computer.</span>
           </button>
           <button type="button" onClick={() => setDesk(true)} className={"min-h-24 rounded-3xl px-5 text-left " + OPT}>
-            <span className="block text-3xl font-medium">The whole desk</span>
-            <span className="mt-1 block text-base text-muted">Computer, screen, keyboard, and mouse.</span>
+            <span className="block text-3xl font-medium">I need them</span>
+            <span className="mt-1 block text-base text-muted">Add a screen, keyboard, and mouse.</span>
           </button>
         </div>
       ) : null}
@@ -419,8 +407,8 @@ export function Five({ onClose }: { onClose: () => void }) {
             </div>
           ) : null}
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => { if (box === "lap") lapBack(); else if (box === "pc") { resetTo({ job: setJob, game: setGame, soft: setSoft, budget: setBudget, desk: setDesk, size: setSize, touch: setTouch }); setBox(null); } else onClose(); }} className="flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#15803d] px-3 text-lg font-extrabold text-white shadow-[0_4px_0_rgba(0,0,0,0.35)]" data-testid="five-back">
-              {box === "pc" && job ? "↺ Start over" : "← Back"}
+            <button type="button" onClick={() => { if (box === "lap") lapBack(); else if (box === "pc") deskBack(); else onClose(); }} className="flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#15803d] px-3 text-lg font-extrabold text-white shadow-[0_4px_0_rgba(0,0,0,0.35)]" data-testid="five-back">
+              ← Back
             </button>
             <button type="button" onClick={onClose} className="flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#22c55e] bg-[#15803d] px-3 text-lg font-extrabold text-white shadow-[0_4px_0_rgba(0,0,0,0.35)]" data-testid="five-close">
               ✕ Close
