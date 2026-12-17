@@ -1,6 +1,5 @@
 import { BOT_AS_OF, HOUSING, JOB_REPLIES, JOB_REPLY_LOG, JOBS, PLACES, industryChart, jobsByIndustry, rentChart, type Place } from "@/data/bot-log";
-import { Briefcase, Building2, ChevronDown, Lock, MessageSquare, Reply } from "lucide-react";
-import { useState } from "react";
+import { Briefcase, Building2, Lock, MessageSquare, Reply } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const tip = {
@@ -16,11 +15,52 @@ const tip = {
   itemStyle: { color: "var(--color-muted)" },
 };
 
+const JOB_BOT_FEATURES = [
+  "Finds jobs on LinkedIn, Indeed, and company career sites",
+  "Only shows jobs within a 30–60 minute drive",
+  "Applies with a custom résumé and cover letter",
+  "Screenshots the confirmation and the original posting",
+  "Emails full details, link, and confirmed distance",
+  "Includes driving and bus/transit directions",
+  "Sends possible interview questions for the position",
+  "Gives company history and what the role involves",
+  "Notes whether the workplace is unionized",
+  "Pulls recent Glassdoor reviews (newest negative + newest 5-star)",
+  "Gives a simple match score",
+  "Flags listed pay and competitiveness",
+  "Notes red flags (high turnover, bad reviews, closing soon)",
+  "Suggests questions to ask in the interview",
+  "Tracks every application and reminds when to follow up",
+  "Alerts if the company emails back",
+  "Avoids applying to the same company twice unless asked",
+  "Summarizes benefits, hours, and schedule",
+  "Tells if remote, hybrid, or on-site",
+  "Keeps a running list of applications",
+  "Flags roles that just went live (first 24 hours)",
+  "Detects mass-hiring events and prioritizes them",
+  "Identifies reposting patterns",
+  "A/B tests résumé variants",
+  "Tailors the résumé headline per posting",
+  "Checks for duplicates within 6 months",
+  "Auto-fills known portals (Workday, Taleo, iCIMS)",
+  "Salary negotiation simulator",
+  "Flags offer deadlines and drafts extension requests",
+  "Reference prep kit",
+  "Post-interview debrief prompt",
+  "Scam detector",
+  "Reverse-image checks on logos",
+  "Burnout meter",
+  "Drafts LinkedIn connection requests",
+  "Referral finder for 2nd-degree connections",
+  "90-day check-in reminders",
+  "Exit strategy tracker",
+  "Weekly digest email",
+];
+
 export function Bots({ onLock }: { onLock: () => void }) {
   const industries = industryChart();
   const groups = jobsByIndustry();
   const rents = rentChart();
-  const [open, setOpen] = useState<string | null>(PLACES.find((place) => place.messages.some((turn) => turn.who === "them"))?.id ?? null);
 
   return (
     <div className="min-h-dvh bg-bg text-fg">
@@ -82,10 +122,10 @@ export function Bots({ onLock }: { onLock: () => void }) {
 
         <section>
           <h2 className="font-display text-xl">Each place</h2>
-          <p className="mt-1 text-sm text-muted">Tap a row to open the conversation in place.</p>
+          <p className="mt-1 text-sm text-muted">All details and conversations are shown below. Just scroll.</p>
           <ul className="mt-4 flex flex-col gap-3">
             {PLACES.map((place) => (
-              <PlaceCard key={place.id} place={place} open={open === place.id} onToggle={() => setOpen(open === place.id ? null : place.id)} />
+              <PlaceCard key={place.id} place={place} />
             ))}
           </ul>
         </section>
@@ -129,16 +169,26 @@ export function Bots({ onLock }: { onLock: () => void }) {
             ))}
           </div>
         </section>
+
+        <section>
+          <h2 className="font-display text-xl">Job bot capabilities</h2>
+          <p className="mt-1 text-sm text-muted">What the job search bot can do.</p>
+          <ul className="mt-3 flex flex-col gap-1 text-sm">
+            {JOB_BOT_FEATURES.map((feature) => (
+              <li key={feature} className="leading-snug">• {feature}</li>
+            ))}
+          </ul>
+        </section>
       </main>
     </div>
   );
 }
 
-function PlaceCard({ place, open, onToggle }: { place: Place; open: boolean; onToggle: () => void }) {
+function PlaceCard({ place }: { place: Place }) {
   const replies = place.messages.filter((turn) => turn.who === "them").length;
   return (
     <li className="overflow-hidden rounded-xl border border-line bg-elevated">
-      <button type="button" onClick={onToggle} className="flex w-full items-start gap-3 px-4 py-3 text-left" aria-expanded={open}>
+      <div className="flex w-full items-start gap-3 px-4 py-3 text-left">
         <div className="min-w-0 flex-1">
           <p className="font-medium">{place.intersection}</p>
           <p className="text-sm text-muted">{place.kind}</p>
@@ -147,13 +197,10 @@ function PlaceCard({ place, open, onToggle }: { place: Place; open: boolean; onT
             <span className="text-muted"> / month</span>
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <span className={"rounded-full px-2 py-1 text-xs " + (replies ? "bg-accent text-accent-fg" : "bg-subtle text-muted")}>
-            {replies ? `${replies} replied` : "Waiting"}
-          </span>
-          <ChevronDown className={"size-4 text-muted transition " + (open ? "rotate-180" : "")} />
-        </div>
-      </button>
+        <span className={"rounded-full px-2 py-1 text-xs " + (replies ? "bg-accent text-accent-fg" : "bg-subtle text-muted")}>
+          {replies ? `${replies} replied` : "Waiting"}
+        </span>
+      </div>
       <dl className="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-line px-4 py-3 text-sm">
         <Fact label="Size" value={place.sqftFrom === "ad" ? `${place.sqft} sq ft` : `~${place.sqft} sq ft est.`} />
         <Fact label="Sent" value={`${place.sent} message${place.sent === 1 ? "" : "s"}`} />
@@ -163,17 +210,15 @@ function PlaceCard({ place, open, onToggle }: { place: Place; open: boolean; onT
         <Fact label="Parking" value={place.parking} />
         <div className="col-span-2 text-muted">{place.km}</div>
       </dl>
-      {open ? (
-        <div className="flex flex-col gap-2 border-t border-line bg-bg px-4 py-3">
-          <p className="text-xs font-medium tracking-wide text-muted">{place.messages.length} in this thread</p>
-          {place.messages.map((turn, index) => (
-            <div key={index} className={"max-w-[95%] rounded-2xl px-3 py-2 text-sm " + (turn.who === "you" ? "self-end bg-accent text-accent-fg" : "self-start border border-line bg-elevated")}>
-              <p className="text-xs opacity-70">{turn.who === "you" ? "You" : "Them"} · {turn.at}</p>
-              <p className="mt-1 whitespace-pre-wrap">{turn.text}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      <div className="flex flex-col gap-2 border-t border-line bg-bg px-4 py-3">
+        <p className="text-xs font-medium tracking-wide text-muted">{place.messages.length} in this thread</p>
+        {place.messages.map((turn, index) => (
+          <div key={index} className={"max-w-[95%] rounded-2xl px-3 py-2 text-sm " + (turn.who === "you" ? "self-end bg-accent text-accent-fg" : "self-start border border-line bg-elevated")}>
+            <p className="text-xs opacity-70">{turn.who === "you" ? "You" : "Them"} · {turn.at}</p>
+            <p className="mt-1 whitespace-pre-wrap">{turn.text}</p>
+          </div>
+        ))}
+      </div>
     </li>
   );
 }
