@@ -1,0 +1,69 @@
+/* Tron Ares theme override for Store 2222 / AI Store on drew.wtf */
+:root {
+  --color-bg: #000000 !important;
+  --color-elevated: #0a0a0a !important;
+  --color-subtle: #111111 !important;
+  --color-accent: #00f0ff !important;
+  --color-accent-fg: #000000 !important;
+  --color-ok: #00f0ff !important;
+}
+
+body {
+  background: #000000 !important;
+  background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 50%) !important;
+}
+
+/* Storefront specific */
+.h-full.overflow-y-auto {
+  background: #000000 !important;
+  color: #e0f7ff !important;
+}
+
+header, .sticky {
+  background: rgba(0, 0, 0, 0.85) !important;
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.4) !important;
+}
+
+button.rounded-full.bg-\[\#15803d\],
+.bg-\[\#15803d\] {
+  background: #00f0ff !important;
+  color: #000 !important;
+  box-shadow: 0 0 10px #00f0ff !important;
+}
+
+.bg-\[\#272b30\],
+.bg-\[\#1f2226\] {
+  background: #0a0a0a !important;
+  border: 1px solid rgba(0, 240, 255, 0.4) !important;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2) !important;
+}
+
+article, .rounded-3xl {
+  background: #0a0a0a !important;
+  border: 1px solid #00f0ff !important;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3) !important;
+}
+
+.text-orange-400 {
+  color: #ff00ff !important;
+  text-shadow: 0 0 8px #ff00ff !important;
+}
+
+.text-green-400 {
+  color: #00f0ff !important;
+}
+
+/* Glow for interactive elements */
+button:hover, .ring-1 {
+  box-shadow: 0 0 12px #00f0ff !important;
+}
+
+/* Basket and info placeholders - pure CSS enhancement */
+header .flex.items-center.justify-between::after {
+  content: "🛒";
+  font-size: 1.2rem;
+  color: #00f0ff;
+  text-shadow: 0 0 8px #00f0ff;
+  margin-left: 8px;
+}
