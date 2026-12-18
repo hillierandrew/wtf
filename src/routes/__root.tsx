@@ -12,11 +12,12 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: APP_NAME },
       { name: "description", content: "Build a PC from the shelf. Socket, memory, case, and power checked against the inventory." },
-      { name: "theme-color", content: "#16181b" },
+      { name: "theme-color", content: "#f5f5f7" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: "/apple-theme.css" },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -35,7 +36,7 @@ export const Route = createRootRoute({
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{document.documentElement.dataset.theme="night"}catch(e){}`,
+            __html: `try{document.documentElement.dataset.theme="light"}catch(e){}`,
           }}
         />
         <PreviewHostBridge />
