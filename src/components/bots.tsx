@@ -1,4 +1,6 @@
 import {
+  APARTMENT_RECORDS,
+  APARTMENT_TIMELINE,
   BOT_AS_OF,
   EXTRA_JOB,
   HOUSING,
@@ -142,6 +144,42 @@ export function Bots({ onLock }: { onLock: () => void }) {
           <Mini label="Open threads" value={HOUSING.threads} />
           <Mini label="Still waiting" value={HOUSING.waiting} />
           <Mini label="Job reply emails" value={JOB_TOTALS.replyEmails} />
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl">Apartment Search: totals</h2>
+          <p className="mt-1 text-sm text-muted">
+            Everything the apartment search bot did from Dec 13 to Dec 19, 2026 (ET). Paused on Dec 19.
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Mini label="Places messaged" value={HOUSING.looked} />
+            <Mini label="Messages sent" value={HOUSING.sent} />
+            <Mini label="Replies received" value={HOUSING.replies} />
+            <Mini label="Places that replied" value={HOUSING.threads} />
+            <Mini label="Still waiting" value={HOUSING.waiting} />
+            <Mini label="Record emails sent" value={APARTMENT_RECORDS.recordEmails} />
+            <Mini label="Summaries sent" value={APARTMENT_RECORDS.summaries} />
+            <Mini label="Screenshot emails sent" value={APARTMENT_RECORDS.screenshotEmails} />
+          </div>
+          <p className="mt-3 text-sm leading-snug text-muted">
+            Replies are counted per landlord message. Facebook Marketplace
+            chats are not in email, so any Facebook replies would not show here.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl">Apartment Search: activity log</h2>
+          <ol className="mt-3 flex flex-col gap-2">
+            {APARTMENT_TIMELINE.map((entry) => (
+              <li
+                key={entry.at + entry.text}
+                className="rounded-xl border border-line bg-elevated px-4 py-3"
+              >
+                <p className="text-xs font-medium text-muted">{entry.at} ET</p>
+                <p className="mt-1 text-sm leading-snug">{entry.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section>

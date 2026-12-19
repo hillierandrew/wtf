@@ -88,6 +88,26 @@ export const PLACES: Place[] = [
         at: "Dec 14, 3:20 PM",
         text: "We can do this Fri 18th Dec at 7:30 PM. Does that work for you?",
       },
+      {
+        who: "them",
+        at: "Dec 16, 12:01 PM",
+        text: "You can come on Fri 18th Dec @ 8:15 PM",
+      },
+      {
+        who: "them",
+        at: "Dec 18, 1:38 PM",
+        text: "Hi Andrew, can you please let me know what time you plan to come for the viewing today @ 8:15 PM? Thanks",
+      },
+      {
+        who: "them",
+        at: "Dec 18, 1:43 PM",
+        text: "Ok, thanks",
+      },
+      {
+        who: "them",
+        at: "Dec 18, 1:43 PM",
+        text: "The landlord sent the address for the viewing. The street address is kept off this page.",
+      },
     ],
   },
   {
@@ -144,11 +164,18 @@ export const PLACES: Place[] = [
     sqftFrom: "estimate",
     km: "2.2 km from Mavis & Burnhamthorpe",
     bath: "Private 3-piece",
-    parking: "Not in the ad",
+    parking: "None included, confirmed",
     via: "Kijiji",
     sentAt: "Dec 13, 11:39 PM",
     sent: 1,
-    messages: [{ who: "you", at: "Dec 13, 11:39 PM", text: INTRO }],
+    messages: [
+      { who: "you", at: "Dec 13, 11:39 PM", text: INTRO },
+      {
+        who: "them",
+        at: "Dec 17, 6:28 PM",
+        text: "Hi Andrew, there is no parking included in the unit sorry.",
+      },
+    ],
   },
   {
     id: "mavis-room",
@@ -284,6 +311,56 @@ export const HOUSING = {
   threads: PLACES.filter((place) => place.messages.some((turn) => turn.who === "them")).length,
   waiting: PLACES.filter((place) => !place.messages.some((turn) => turn.who === "them")).length,
 };
+
+/** Apartment Search: record emails and a short activity log, Dec 13–19, 2026 (ET). */
+export const APARTMENT_RECORDS = {
+  recordEmails: 12,
+  summaries: 1,
+  screenshotEmails: 1,
+};
+
+export const APARTMENT_TIMELINE: TimelineEntry[] = [
+  {
+    at: "Dec 13, 8:06 PM",
+    text: "First inquiry sent on Kijiji, to the Creditview room.",
+  },
+  {
+    at: "Dec 13, 9:02 PM – Dec 14, 12:30 AM",
+    text: "Inquiries sent to 12 places in total (Kijiji, Facebook Marketplace, email, and one text you sent yourself).",
+  },
+  {
+    at: "Dec 13, 10:02 PM",
+    text: "First landlord reply: the Near Square One basement suite confirmed parking and offered a viewing.",
+  },
+  {
+    at: "Dec 14, 12:29–12:31 AM",
+    text: "12 record emails (one per place), the apartment search summary, and a Facebook message screenshots email sent to you.",
+  },
+  {
+    at: "Dec 14, 11:23 AM – 12:01 PM",
+    text: "Replies from the Square One room (still available, parking extra $100) and the Hurontario studio (parking not included).",
+  },
+  {
+    at: "Dec 14, 3:20 PM",
+    text: "Near Square One basement suite offered a viewing on Fri Dec 18 at 7:30 PM.",
+  },
+  {
+    at: "Dec 16, 12:01 PM",
+    text: "Near Square One basement suite moved the viewing to Fri Dec 18 at 8:15 PM.",
+  },
+  {
+    at: "Dec 17, 6:28 PM",
+    text: "Erindale basement suite replied that no parking is included.",
+  },
+  {
+    at: "Dec 18, 1:38–1:43 PM",
+    text: "Near Square One basement suite asked what time you planned to come for the 8:15 PM viewing, then replied \"Ok, thanks\" and sent the address.",
+  },
+  {
+    at: "Dec 19",
+    text: "Apartment Search paused: its routines were paused and searching and outreach stopped.",
+  },
+];
 
 /** One row per application the job bot actually submitted. */
 export const JOBS: JobSingle[] = [
