@@ -29,6 +29,7 @@ import { SARAH_STATS } from "@/data/sarah-jobs";
 import { SarahJourney } from "@/components/sarah-journey";
 import { AndrewOptions } from "@/components/andrew-options";
 import { ANDREW_OPTIONS_STATS } from "@/data/andrew-jobs";
+import "@/components/bots-contrast.css";
 import {
   Briefcase,
   Building2,
@@ -128,7 +129,7 @@ export function Bots({ onLock }: { onLock: () => void }) {
   const [view, setView] = useState<View>("combined");
 
   return (
-    <div className="min-h-dvh bg-bg text-fg">
+    <div className="bots-1111 min-h-dvh bg-bg text-fg">
       <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md">
         <div className="min-w-0">
           <p className="text-xs font-medium tracking-[0.22em] text-muted">CODE 1111</p>
