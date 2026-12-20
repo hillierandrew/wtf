@@ -3,11 +3,16 @@ import test from "node:test";
 import { DOOR_CODES, doorFor } from "./door-codes.ts";
 
 const OLD = ["1234", "6969", "5678", "7777", "6767", "6666", "0000", "2000"];
-const KEPT = new Set(["2222", "1111"]);
+const KEPT = new Set(["2222", "1111", "2223"]);
 
 test("2222 still opens the PC-building store", () => {
   assert.equal(DOOR_CODES.CODES, "2222");
   assert.equal(doorFor("2222"), "codes");
+});
+
+test("2223 opens the 3D PC-building store", () => {
+  assert.equal(DOOR_CODES.CODES3D, "2223");
+  assert.equal(doorFor("2223"), "codes3d");
 });
 
 test("1111 opens the bot log", () => {
