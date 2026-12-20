@@ -14,6 +14,7 @@ const Spread = lazy(() => import("@/components/spread").then((mod) => ({ default
 const Zero = lazy(() => import("@/components/zero").then((mod) => ({ default: mod.Zero })));
 const Fit = lazy(() => import("@/components/fit").then((mod) => ({ default: mod.Fit })));
 const CodesStore = lazy(() => import("@/components/codes-store").then((mod) => ({ default: mod.CodesStore })));
+const Codes3dStore = lazy(() => import("@/components/codes-3d-store").then((mod) => ({ default: mod.Codes3dStore })));
 const Bots = lazy(() => import("@/components/bots").then((mod) => ({ default: mod.Bots })));
 
 export const DoorLock = createContext<() => void>(() => {});
@@ -39,7 +40,7 @@ function tone(kind: "tap" | "no" | "yes") {
   }
 }
 
-type Door = "wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes" | "bots";
+type Door = "wait" | "closed" | "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes" | "codes3d" | "bots";
 
 export function Gate({ children }: { children: React.ReactNode }) {
   const [door, setDoor] = useState<Door>("closed");
@@ -48,7 +49,29 @@ export function Gate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem("drew-gate");
-      setDoor(saved === "bots" ? "bots" : saved === "codes" ? "codes" : saved === "fit" ? "fit" : saved === "zero" ? "zero" : saved === "spread" ? "spread" : saved === "glass" ? "glass" : saved === "store" ? "store" : saved === "phone" ? "phone" : saved === "1" ? "site" : "closed");
+      setDoor(
+        saved === "bots"
+          ? "bots"
+          : saved === "codes3d"
+            ? "codes3d"
+            : saved === "codes"
+              ? "codes"
+              : saved === "fit"
+                ? "fit"
+                : saved === "zero"
+                  ? "zero"
+                  : saved === "spread"
+                    ? "spread"
+                    : saved === "glass"
+                      ? "glass"
+                      : saved === "store"
+                        ? "store"
+                        : saved === "phone"
+                          ? "phone"
+                          : saved === "1"
+                            ? "site"
+                            : "closed",
+      );
     } catch {
       setDoor("closed");
     }
@@ -96,6 +119,16 @@ export function Gate({ children }: { children: React.ReactNode }) {
       <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
         <Fit onLock={lock} />
       </Suspense>
+    );
+  }
+
+  if (door === "codes3d") {
+    return (
+      <DoorBoundary name="2223" onLock={lock}>
+        <Suspense fallback={<div className="min-h-dvh bg-black" />}>
+          <Codes3dStore onLock={lock} />
+        </Suspense>
+      </DoorBoundary>
     );
   }
 
