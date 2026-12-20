@@ -10,6 +10,8 @@ import {
   JOBS,
   PLATFORM_COUNTS,
   PLACES,
+  REPLY_TRACKER,
+  REPLY_TRACKER_COMPANIES,
   QUEUED_JOBS,
   REGION_COUNTS,
   SKIPPED_JOBS,
@@ -20,9 +22,22 @@ import {
   type Count,
   type JobRow,
   type Place,
+  type ReplyStatus,
+  type TrackedReply,
 } from "@/data/bot-log";
-import { Briefcase, Building2, Check, Copy, Lock, MessageSquare, Reply } from "lucide-react";
-import { useState } from "react";
+import { SARAH_STATS } from "@/data/sarah-jobs";
+import { SarahJourney } from "@/components/sarah-journey";
+import {
+  Briefcase,
+  Building2,
+  Check,
+  Copy,
+  Lock,
+  MessageSquare,
+  Reply,
+  Search,
+} from "lucide-react";
+import { useMemo, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const tip = {
@@ -108,6 +123,7 @@ export function Bots({ onLock }: { onLock: () => void }) {
   const industries = industryChart();
   const groups = jobsByIndustry();
   const rents = rentChart();
+  const [view, setView] = useState<View>("combined");
 
   return (
     <div className="min-h-dvh bg-bg text-fg">
@@ -126,284 +142,305 @@ export function Bots({ onLock }: { onLock: () => void }) {
         </button>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-6 pb-16">
-        <p className="text-sm text-muted">
-          {BOT_AS_OF}. Intersections and rents. No house numbers, names, or contact details.
-        </p>
+      <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-6 pb-16">
+        <CombinedBanner />
 
-        <section className="grid grid-cols-2 gap-3">
-          <Stat icon={Building2} label="Places messaged" value={HOUSING.looked} />
-          <Stat icon={MessageSquare} label="Messages sent" value={HOUSING.sent} />
-          <Stat icon={Reply} label="Replies received" value={HOUSING.replies} />
-          <Stat icon={Briefcase} label="Job applications" value={JOB_TOTALS.submitted} />
-        </section>
+        <ViewTabs view={view} onChange={setView} />
 
-        <section className="grid grid-cols-3 gap-3 text-center">
-          <Mini label="Open threads" value={HOUSING.threads} />
-          <Mini label="Still waiting" value={HOUSING.waiting} />
-          <Mini label="Job reply emails" value={JOB_TOTALS.replyEmails} />
-        </section>
+        {view !== "andrew" ? <SarahJourney /> : null}
 
-        <section>
-          <h2 className="font-display text-xl">Job Search Spice Girl: totals</h2>
-          <p className="mt-1 text-sm text-muted">
-            Everything the job search bot did from Dec 13 to Dec 19, 2026 (ET).
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Mini label="Submitted (log)" value={JOB_TOTALS.submitted} />
-            <Mini label="Skipped" value={JOB_TOTALS.skipped} />
-            <Mini label="Still queued" value={JOB_TOTALS.queued} />
-            <Mini label="Companies that replied" value={JOB_TOTALS.replyCompanies} />
-            <Mini label="Tailored résumé PDFs" value={JOB_TOTALS.resumePdfs} />
-            <Mini label="Cover letter PDFs" value={JOB_TOTALS.coverPdfs} />
-            <Mini label="Record emails sent" value={JOB_TOTALS.recordEmails} />
-            <Mini label="Daily summaries sent" value={JOB_TOTALS.summaries} />
-          </div>
-          <p className="mt-3 text-sm leading-snug text-muted">
-            The application log has {JOB_TOTALS.submitted} submitted applications. An earlier
-            version of this page also listed Vida's Vision, which is not in the log, so the total is{" "}
-            {JOB_TOTALS.withExtra} if Vida's Vision is counted. Tailored résumé PDFs include
-            alternate versions and résumés prepared for jobs that were skipped, queued, or not
-            applied to, plus 2 sample files.
-          </p>
-        </section>
+        {view !== "sarah" ? (
+          <div className="flex flex-col gap-8">
+            {view === "combined" ? (
+              <h2 className="border-t border-line pt-6 font-display text-2xl">
+                Andrew's job search &amp; apartment hunt
+              </h2>
+            ) : null}
+            <p className="text-sm text-muted">
+              {BOT_AS_OF}. Intersections and rents. No house numbers, names, or contact details.
+            </p>
 
-        <section>
-          <h2 className="font-display text-xl">Job replies</h2>
-          <p className="mt-1 text-sm text-muted">
-            {JOB_TOTALS.replyEmails} reply emails from {JOB_TOTALS.replyCompanies} companies.
-            Automatic "thank you for applying" confirmations are not counted.
-          </p>
-          <ul className="mt-3 flex flex-col gap-3">
-            {JOB_REPLY_ENTRIES.map((reply) => (
-              <li
-                key={reply.company + reply.at}
-                className="rounded-xl border border-line bg-elevated px-4 py-3"
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="font-medium">{reply.company}</p>
-                  <p className="shrink-0 text-xs text-faint">{reply.kind}</p>
-                </div>
-                <p className="text-xs text-muted">{reply.at} ET</p>
-                <p className="mt-2 text-sm leading-snug">{reply.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+            <section className="grid grid-cols-2 gap-3">
+              <Stat icon={Building2} label="Places messaged" value={HOUSING.looked} />
+              <Stat icon={MessageSquare} label="Messages sent" value={HOUSING.sent} />
+              <Stat icon={Reply} label="Replies received" value={HOUSING.replies} />
+              <Stat icon={Briefcase} label="Job applications" value={JOB_TOTALS.submitted} />
+            </section>
 
-        <section className="grid gap-4 sm:grid-cols-2">
-          <CountList title="By region" rows={REGION_COUNTS} />
-          <CountList title="By platform" rows={PLATFORM_COUNTS} />
-        </section>
+            <section className="grid grid-cols-3 gap-3 text-center">
+              <Mini label="Open threads" value={HOUSING.threads} />
+              <Mini label="Still waiting" value={HOUSING.waiting} />
+              <Mini label="Job reply emails" value={JOB_TOTALS.replyEmails} />
+            </section>
 
-        <section className="rounded-xl border border-line bg-elevated p-4">
-          <h2 className="font-display text-xl">Jobs by industry</h2>
-          <p className="mt-1 text-sm text-muted">
-            {JOB_ROWS.length} logged applications, shown by detailed industry below.
-          </p>
-          <div className="mt-3" style={{ height: INDUSTRY_COUNTS.length * 30 + 8 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={INDUSTRY_COUNTS}
-                layout="vertical"
-                margin={{ top: 0, right: 12, left: 4, bottom: 0 }}
-              >
-                <XAxis type="number" hide allowDecimals={false} />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={118}
-                  tick={{ fill: "var(--color-muted)", fontSize: 12 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip {...tip} />
-                <Bar
-                  dataKey="count"
-                  name="Applications"
-                  fill="var(--color-accent)"
-                  radius={[0, 8, 8, 0]}
-                  barSize={14}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="font-display text-xl">Every application</h2>
-          <p className="mt-1 text-sm text-muted">
-            All {JOB_ROWS.length} submitted applications in order. Times are ET. Intersections are
-            the closest major intersection where a street address or mall was known.
-          </p>
-          <ol className="mt-3 flex flex-col gap-3">
-            {JOB_ROWS.map((job) => (
-              <JobCard key={job.n ?? job.company} job={job} />
-            ))}
-          </ol>
-          <h3 className="mt-6 text-sm font-medium tracking-wide text-muted">
-            Listed before, not in the application log
-          </h3>
-          <ol className="mt-2 flex flex-col gap-3">
-            <JobCard job={EXTRA_JOB} />
-          </ol>
-        </section>
-
-        <section>
-          <h2 className="font-display text-xl">Skipped</h2>
-          <ol className="mt-3 flex flex-col gap-3">
-            {SKIPPED_JOBS.map((job) => (
-              <JobCard key={job.company} job={job} />
-            ))}
-          </ol>
-        </section>
-
-        <section>
-          <h2 className="font-display text-xl">Still queued</h2>
-          <p className="mt-1 text-sm text-muted">
-            {QUEUED_JOBS.length} approved GTA-list jobs not submitted yet.
-          </p>
-          <ol className="mt-3 flex flex-col gap-3">
-            {QUEUED_JOBS.map((job) => (
-              <JobCard key={job.company + job.role} job={job} />
-            ))}
-          </ol>
-        </section>
-
-        <section>
-          <h2 className="font-display text-xl">Activity log</h2>
-          <ol className="mt-3 flex flex-col gap-2">
-            {TIMELINE.map((entry) => (
-              <li
-                key={entry.at + entry.text}
-                className="rounded-xl border border-line bg-elevated px-4 py-3"
-              >
-                <p className="text-xs font-medium text-muted">{entry.at} ET</p>
-                <p className="mt-1 text-sm leading-snug">{entry.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <PromptBox />
-
-        <section className="rounded-xl border border-line bg-elevated p-4">
-          <h2 className="font-display text-xl">Rent per month</h2>
-          <p className="mt-1 text-sm text-muted">
-            What each place asked. Extras like utilities or parking are on the card.
-          </p>
-          <div className="mt-3" style={{ height: rents.length * 28 + 8 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={rents}
-                layout="vertical"
-                margin={{ top: 0, right: 12, left: 4, bottom: 0 }}
-              >
-                <XAxis type="number" hide />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={108}
-                  tick={{ fill: "var(--color-muted)", fontSize: 12 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip {...tip} formatter={(value) => [`$${value} / mo`, "Rent"]} />
-                <Bar
-                  dataKey="rent"
-                  name="Rent"
-                  fill="var(--color-accent)"
-                  radius={[0, 8, 8, 0]}
-                  barSize={14}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="font-display text-xl">Each place</h2>
-          <p className="mt-1 text-sm text-muted">
-            All details and conversations are shown below. Just scroll.
-          </p>
-          <ul className="mt-4 flex flex-col gap-3">
-            {PLACES.map((place) => (
-              <PlaceCard key={place.id} place={place} />
-            ))}
-          </ul>
-        </section>
-
-        <section className="rounded-xl border border-line bg-elevated p-4">
-          <h2 className="font-display text-xl">Applications by industry group</h2>
-          <p className="mt-1 text-sm text-muted">{JOBS.length} entries, including Vida's Vision.</p>
-          <div className="mt-3" style={{ height: industries.length * 36 + 8 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={industries}
-                layout="vertical"
-                margin={{ top: 0, right: 12, left: 4, bottom: 0 }}
-              >
-                <XAxis type="number" hide allowDecimals={false} />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={118}
-                  tick={{ fill: "var(--color-muted)", fontSize: 12 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip {...tip} />
-                <Bar
-                  dataKey="count"
-                  name="Applications"
-                  fill="var(--color-accent)"
-                  radius={[0, 8, 8, 0]}
-                  barSize={16}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="font-display text-xl">Each application, by industry group</h2>
-          <div className="mt-4 flex flex-col gap-6">
-            {groups.map((group) => (
-              <div key={group.name}>
-                <h3 className="flex items-baseline justify-between gap-3 text-sm font-medium tracking-wide text-muted">
-                  <span>{group.name}</span>
-                  <span className="tabular-nums text-fg">{group.jobs.length}</span>
-                </h3>
-                <ul className="mt-2 divide-y divide-line overflow-hidden rounded-xl border border-line bg-elevated">
-                  {group.jobs.map((job) => (
-                    <li
-                      key={job.company}
-                      className="flex items-start justify-between gap-3 px-4 py-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="font-medium">{job.company}</p>
-                        <p className="text-sm text-muted">{job.role}</p>
-                      </div>
-                      <p className="shrink-0 text-right text-xs text-faint">{job.industry}</p>
-                    </li>
-                  ))}
-                </ul>
+            <section>
+              <h2 className="font-display text-xl">Job Search Spice Girl: totals</h2>
+              <p className="mt-1 text-sm text-muted">
+                Everything the job search bot did from Dec 13 to Dec 19, 2026 (ET).
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <Mini label="Submitted (log)" value={JOB_TOTALS.submitted} />
+                <Mini label="Skipped" value={JOB_TOTALS.skipped} />
+                <Mini label="Still queued" value={JOB_TOTALS.queued} />
+                <Mini label="Companies that replied" value={JOB_TOTALS.replyCompanies} />
+                <Mini label="Tailored résumé PDFs" value={JOB_TOTALS.resumePdfs} />
+                <Mini label="Cover letter PDFs" value={JOB_TOTALS.coverPdfs} />
+                <Mini label="Record emails sent" value={JOB_TOTALS.recordEmails} />
+                <Mini label="Daily summaries sent" value={JOB_TOTALS.summaries} />
               </div>
-            ))}
-          </div>
-        </section>
+              <p className="mt-3 text-sm leading-snug text-muted">
+                The application log has {JOB_TOTALS.submitted} submitted applications. An earlier
+                version of this page also listed Vida's Vision, which is not in the log, so the
+                total is {JOB_TOTALS.withExtra} if Vida's Vision is counted. Tailored résumé PDFs
+                include alternate versions and résumés prepared for jobs that were skipped, queued,
+                or not applied to, plus 2 sample files.
+              </p>
+            </section>
 
-        <section>
-          <h2 className="font-display text-xl">Job bot capabilities</h2>
-          <p className="mt-1 text-sm text-muted">What the job search bot can do.</p>
-          <ul className="mt-3 flex flex-col gap-1 text-sm">
-            {JOB_BOT_FEATURES.map((feature) => (
-              <li key={feature} className="leading-snug">
-                • {feature}
-              </li>
-            ))}
-          </ul>
-        </section>
+            <ReplyTracker />
+
+            <section>
+              <h2 className="font-display text-xl">Job replies</h2>
+              <p className="mt-1 text-sm text-muted">
+                {JOB_TOTALS.replyEmails} reply emails from {JOB_TOTALS.replyCompanies} companies.
+                Automatic "thank you for applying" confirmations are not counted.
+              </p>
+              <ul className="mt-3 flex flex-col gap-3">
+                {JOB_REPLY_ENTRIES.map((reply) => (
+                  <li
+                    key={reply.company + reply.at}
+                    className="rounded-xl border border-line bg-elevated px-4 py-3"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="font-medium">{reply.company}</p>
+                      <p className="shrink-0 text-xs text-faint">{reply.kind}</p>
+                    </div>
+                    <p className="text-xs text-muted">{reply.at} ET</p>
+                    <p className="mt-2 text-sm leading-snug">{reply.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <ApplicationTable />
+
+            <section className="grid gap-4 sm:grid-cols-2">
+              <CountList title="By region" rows={REGION_COUNTS} />
+              <CountList title="By platform" rows={PLATFORM_COUNTS} />
+            </section>
+
+            <section className="rounded-xl border border-line bg-elevated p-4">
+              <h2 className="font-display text-xl">Jobs by industry</h2>
+              <p className="mt-1 text-sm text-muted">
+                {JOB_ROWS.length} logged applications, shown by detailed industry below.
+              </p>
+              <div className="mt-3" style={{ height: INDUSTRY_COUNTS.length * 30 + 8 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={INDUSTRY_COUNTS}
+                    layout="vertical"
+                    margin={{ top: 0, right: 12, left: 4, bottom: 0 }}
+                  >
+                    <XAxis type="number" hide allowDecimals={false} />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      width={118}
+                      tick={{ fill: "var(--color-muted)", fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip {...tip} />
+                    <Bar
+                      dataKey="count"
+                      name="Applications"
+                      fill="var(--color-accent)"
+                      radius={[0, 8, 8, 0]}
+                      barSize={14}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl">Every application</h2>
+              <p className="mt-1 text-sm text-muted">
+                All {JOB_ROWS.length} submitted applications in order. Times are ET. Intersections
+                are the closest major intersection where a street address or mall was known.
+              </p>
+              <ol className="mt-3 flex flex-col gap-3">
+                {JOB_ROWS.map((job) => (
+                  <JobCard key={job.n ?? job.company} job={job} />
+                ))}
+              </ol>
+              <h3 className="mt-6 text-sm font-medium tracking-wide text-muted">
+                Listed before, not in the application log
+              </h3>
+              <ol className="mt-2 flex flex-col gap-3">
+                <JobCard job={EXTRA_JOB} />
+              </ol>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl">Skipped</h2>
+              <ol className="mt-3 flex flex-col gap-3">
+                {SKIPPED_JOBS.map((job) => (
+                  <JobCard key={job.company} job={job} />
+                ))}
+              </ol>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl">Still queued</h2>
+              <p className="mt-1 text-sm text-muted">
+                {QUEUED_JOBS.length} approved GTA-list jobs not submitted yet.
+              </p>
+              <ol className="mt-3 flex flex-col gap-3">
+                {QUEUED_JOBS.map((job) => (
+                  <JobCard key={job.company + job.role} job={job} />
+                ))}
+              </ol>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl">Activity log</h2>
+              <ol className="mt-3 flex flex-col gap-2">
+                {TIMELINE.map((entry) => (
+                  <li
+                    key={entry.at + entry.text}
+                    className="rounded-xl border border-line bg-elevated px-4 py-3"
+                  >
+                    <p className="text-xs font-medium text-muted">{entry.at} ET</p>
+                    <p className="mt-1 text-sm leading-snug">{entry.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <PromptBox />
+
+            <section className="rounded-xl border border-line bg-elevated p-4">
+              <h2 className="font-display text-xl">Rent per month</h2>
+              <p className="mt-1 text-sm text-muted">
+                What each place asked. Extras like utilities or parking are on the card.
+              </p>
+              <div className="mt-3" style={{ height: rents.length * 28 + 8 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={rents}
+                    layout="vertical"
+                    margin={{ top: 0, right: 12, left: 4, bottom: 0 }}
+                  >
+                    <XAxis type="number" hide />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      width={108}
+                      tick={{ fill: "var(--color-muted)", fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip {...tip} formatter={(value) => [`$${value} / mo`, "Rent"]} />
+                    <Bar
+                      dataKey="rent"
+                      name="Rent"
+                      fill="var(--color-accent)"
+                      radius={[0, 8, 8, 0]}
+                      barSize={14}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl">Each place</h2>
+              <p className="mt-1 text-sm text-muted">
+                All details and conversations are shown below. Just scroll.
+              </p>
+              <ul className="mt-4 flex flex-col gap-3">
+                {PLACES.map((place) => (
+                  <PlaceCard key={place.id} place={place} />
+                ))}
+              </ul>
+            </section>
+
+            <section className="rounded-xl border border-line bg-elevated p-4">
+              <h2 className="font-display text-xl">Applications by industry group</h2>
+              <p className="mt-1 text-sm text-muted">
+                {JOBS.length} entries, including Vida's Vision.
+              </p>
+              <div className="mt-3" style={{ height: industries.length * 36 + 8 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={industries}
+                    layout="vertical"
+                    margin={{ top: 0, right: 12, left: 4, bottom: 0 }}
+                  >
+                    <XAxis type="number" hide allowDecimals={false} />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      width={118}
+                      tick={{ fill: "var(--color-muted)", fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip {...tip} />
+                    <Bar
+                      dataKey="count"
+                      name="Applications"
+                      fill="var(--color-accent)"
+                      radius={[0, 8, 8, 0]}
+                      barSize={16}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl">Each application, by industry group</h2>
+              <div className="mt-4 flex flex-col gap-6">
+                {groups.map((group) => (
+                  <div key={group.name}>
+                    <h3 className="flex items-baseline justify-between gap-3 text-sm font-medium tracking-wide text-muted">
+                      <span>{group.name}</span>
+                      <span className="tabular-nums text-fg">{group.jobs.length}</span>
+                    </h3>
+                    <ul className="mt-2 divide-y divide-line overflow-hidden rounded-xl border border-line bg-elevated">
+                      {group.jobs.map((job) => (
+                        <li
+                          key={job.company}
+                          className="flex items-start justify-between gap-3 px-4 py-3"
+                        >
+                          <div className="min-w-0">
+                            <p className="font-medium">{job.company}</p>
+                            <p className="text-sm text-muted">{job.role}</p>
+                          </div>
+                          <p className="shrink-0 text-right text-xs text-faint">{job.industry}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl">Job bot capabilities</h2>
+              <p className="mt-1 text-sm text-muted">What the job search bot can do.</p>
+              <ul className="mt-3 flex flex-col gap-1 text-sm">
+                {JOB_BOT_FEATURES.map((feature) => (
+                  <li key={feature} className="leading-snug">
+                    • {feature}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        ) : null}
       </main>
     </div>
   );
@@ -583,5 +620,343 @@ function Stat({
       <p className="mt-2 font-display text-3xl tabular-nums leading-none">{value}</p>
       <p className="mt-2 text-sm leading-snug text-muted">{label}</p>
     </div>
+  );
+}
+
+type View = "combined" | "andrew" | "sarah";
+
+const VIEWS: { key: View; label: string }[] = [
+  { key: "combined", label: "Combined" },
+  { key: "andrew", label: "Andrew" },
+  { key: "sarah", label: "Sarah" },
+];
+
+function CombinedBanner() {
+  const pdfs =
+    JOB_TOTALS.resumePdfs + JOB_TOTALS.coverPdfs + SARAH_STATS.resumePdfs + SARAH_STATS.coverPdfs;
+  const items = [
+    { label: "Applications submitted for Andrew", value: JOB_TOTALS.submitted },
+    { label: "Active remote jobs for Sarah B.", value: SARAH_STATS.active },
+    { label: "Tailored résumés & cover letters", value: pdfs },
+    { label: "Employer replies (Andrew)", value: REPLY_TRACKER.length },
+  ];
+  return (
+    <section
+      aria-label="Combined bot totals"
+      className="rounded-2xl border border-accent/50 bg-elevated p-4"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-display text-lg">Combined bot totals</h2>
+        <p className="text-xs text-faint">Updated Dec 20, 2026 (ET)</p>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {items.map((item) => (
+          <div key={item.label} className="rounded-xl bg-subtle px-3 py-3">
+            <p className="font-display text-3xl tabular-nums leading-none text-accent">
+              {item.value}
+            </p>
+            <p className="mt-1 text-xs leading-snug text-muted">{item.label}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[11px] leading-snug text-faint">
+        Tailored PDFs = Andrew's {JOB_TOTALS.resumePdfs} résumés + {JOB_TOTALS.coverPdfs} cover
+        letters, plus Sarah B.'s {SARAH_STATS.resumePdfs} résumés + {SARAH_STATS.coverPdfs} cover
+        letters. Employer replies = {REPLY_TRACKER.length} reply emails from{" "}
+        {REPLY_TRACKER_COMPANIES} companies, including Cozey on Dec 20.
+      </p>
+    </section>
+  );
+}
+
+function ViewTabs({ view, onChange }: { view: View; onChange: (v: View) => void }) {
+  return (
+    <div
+      role="tablist"
+      aria-label="Dashboard view"
+      className="sticky top-[68px] z-[5] grid grid-cols-3 gap-1 rounded-full border border-line bg-bg/90 p-1 backdrop-blur-md"
+    >
+      {VIEWS.map((v) => {
+        const on = view === v.key;
+        return (
+          <button
+            key={v.key}
+            type="button"
+            role="tab"
+            aria-selected={on}
+            onClick={() => {
+              onChange(v.key);
+              window.scrollTo({ top: 0 });
+            }}
+            className={
+              "h-10 rounded-full text-sm font-medium transition-colors " +
+              (on ? "bg-accent text-accent-fg" : "text-muted hover:bg-subtle hover:text-fg")
+            }
+          >
+            {v.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const STATUS_STYLE: Record<ReplyStatus, string> = {
+  "Action Needed": "border-amber-400/70 bg-amber-400/10 text-amber-300",
+  "Deadline Passed": "border-line bg-subtle text-muted",
+  Caution: "border-red-400/70 bg-red-400/10 text-red-300",
+  Info: "border-accent/60 bg-accent/10 text-accent",
+};
+
+function StatusPill({ status }: { status: ReplyStatus }) {
+  return (
+    <span
+      className={
+        "shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium " + STATUS_STYLE[status]
+      }
+    >
+      {status}
+    </span>
+  );
+}
+
+function ReplyTracker() {
+  const counts = REPLY_TRACKER.reduce<Record<string, number>>((acc, r) => {
+    acc[r.status] = (acc[r.status] ?? 0) + 1;
+    return acc;
+  }, {});
+  return (
+    <section>
+      <h2 className="font-display text-xl">Employer replies &amp; next steps</h2>
+      <p className="mt-1 text-sm text-muted">
+        {REPLY_TRACKER.length} reply emails from {REPLY_TRACKER_COMPANIES} companies, newest first.
+        Times are ET.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2 text-xs">
+        {(["Action Needed", "Deadline Passed", "Caution"] as ReplyStatus[]).map((s) => (
+          <span key={s} className="inline-flex items-center gap-1 text-muted">
+            <StatusPill status={s} /> {counts[s] ?? 0}
+          </span>
+        ))}
+      </div>
+      <ul className="mt-3 grid gap-3 md:grid-cols-2">
+        {REPLY_TRACKER.map((reply: TrackedReply) => (
+          <li
+            key={reply.company + reply.at}
+            className="rounded-xl border border-line bg-elevated px-4 py-3"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-medium">{reply.company}</p>
+                <p className="text-sm text-muted">
+                  {reply.role} · {reply.pay}
+                </p>
+              </div>
+              <StatusPill status={reply.status} />
+            </div>
+            <p className="mt-1 text-xs text-faint">
+              {reply.at} ET · {reply.kind}
+            </p>
+            <p className="mt-2 text-sm leading-snug">{reply.text}</p>
+            <p className="mt-2 text-sm leading-snug">
+              <span className="text-xs font-medium text-muted">Next: </span>
+              {reply.next}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+type AppSort = "date" | "company" | "pay" | "status" | "region";
+
+const APP_SORTS: { key: AppSort; label: string }[] = [
+  { key: "date", label: "Date" },
+  { key: "company", label: "Company" },
+  { key: "pay", label: "Pay" },
+  { key: "status", label: "Status" },
+  { key: "region", label: "Region" },
+];
+
+/** Rough annual CAD value from a pay string, for sorting only. "Not listed" sorts last. */
+function payValue(pay: string): number {
+  const nums = [...pay.matchAll(/\$?([\d,]+(?:\.\d+)?)/g)].map((m) =>
+    Number(m[1].replace(/,/g, "")),
+  );
+  if (!nums.length || !/\$/.test(pay)) return -1;
+  const top = Math.max(...nums);
+  return /\/\s*h|hour/i.test(pay) ? top * 2080 : top;
+}
+
+function dateValue(job: JobRow): number {
+  return job.n ?? 0;
+}
+
+function ApplicationTable() {
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<AppSort>("date");
+  const [desc, setDesc] = useState(false);
+  const [region, setRegion] = useState<string>("All");
+
+  const all = useMemo(() => [...JOB_ROWS, EXTRA_JOB], []);
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = all.filter((j) => {
+      if (region !== "All" && j.region !== region) return false;
+      if (!q) return true;
+      return [
+        j.company,
+        j.role,
+        j.city,
+        j.intersection,
+        j.pay,
+        j.platform,
+        j.status,
+        j.industry,
+        j.submitted,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+    const cmp = (a: JobRow, b: JobRow) => {
+      switch (sort) {
+        case "company":
+          return a.company.localeCompare(b.company);
+        case "pay":
+          return payValue(a.pay) - payValue(b.pay);
+        case "status":
+          return a.status.localeCompare(b.status);
+        case "region":
+          return a.region.localeCompare(b.region) || dateValue(a) - dateValue(b);
+        default:
+          return dateValue(a) - dateValue(b);
+      }
+    };
+    list.sort((a, b) => (desc ? -cmp(a, b) : cmp(a, b)));
+    return list;
+  }, [all, query, sort, desc, region]);
+
+  function pick(key: AppSort) {
+    if (key === sort) setDesc((d) => !d);
+    else {
+      setSort(key);
+      setDesc(key === "pay");
+    }
+  }
+
+  return (
+    <section>
+      <h2 className="font-display text-xl">Application table (sortable &amp; searchable)</h2>
+      <p className="mt-1 text-sm text-muted">
+        The {JOB_ROWS.length} logged applications plus Vida's Vision. Tap a column or sort button to
+        change the order. The full cards with intersections are below.
+      </p>
+      <div className="mt-3 flex flex-col gap-2">
+        <label className="relative block">
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search company, role, city, status…"
+            aria-label="Search Andrew's applications"
+            className="h-11 w-full rounded-xl border border-line bg-elevated pl-9 pr-3 text-sm text-fg placeholder:text-faint"
+          />
+        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          {["All", "GTA", "Alberta", "Remote"].map((r) => (
+            <button
+              key={r}
+              type="button"
+              aria-pressed={region === r}
+              onClick={() => setRegion(r)}
+              className={
+                "rounded-full border px-3 py-1 text-xs " +
+                (region === r ? "border-accent bg-accent text-accent-fg" : "border-line text-muted")
+              }
+            >
+              {r}
+            </button>
+          ))}
+          <span className="ml-2 text-xs text-muted">Sort:</span>
+          {APP_SORTS.map((s) => (
+            <button
+              key={s.key}
+              type="button"
+              aria-pressed={sort === s.key}
+              onClick={() => pick(s.key)}
+              className={
+                "rounded-lg border px-2.5 py-1 text-xs " +
+                (sort === s.key ? "border-accent text-accent" : "border-line text-muted")
+              }
+            >
+              {s.label}
+              {sort === s.key ? (desc ? " ▼" : " ▲") : ""}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-faint" aria-live="polite">
+          Showing {rows.length} of {all.length}
+        </p>
+      </div>
+      <div className="mt-2 overflow-x-auto rounded-xl border border-line">
+        <table className="w-full min-w-[720px] text-left text-sm">
+          <thead className="bg-subtle text-xs text-muted">
+            <tr>
+              <th className="px-3 py-2 font-medium">#</th>
+              {(
+                [
+                  ["company", "Company / role"],
+                  ["date", "Submitted"],
+                  ["pay", "Pay"],
+                  ["region", "Region"],
+                  ["status", "Status"],
+                ] as [AppSort, string][]
+              ).map(([k, label]) => (
+                <th key={k} className="px-3 py-2 font-medium">
+                  <button
+                    type="button"
+                    onClick={() => pick(k)}
+                    className={sort === k ? "text-accent" : "hover:text-fg"}
+                  >
+                    {label}
+                    {sort === k ? (desc ? " ▼" : " ▲") : ""}
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {rows.map((j) => (
+              <tr key={(j.n ?? "x") + j.company} className="bg-elevated align-top">
+                <td className="px-3 py-2 tabular-nums text-faint">{j.n ?? "—"}</td>
+                <td className="px-3 py-2">
+                  <p className="font-medium">{j.company}</p>
+                  <p className="text-xs text-muted">{j.role}</p>
+                  <p className="text-xs text-faint">{j.intersection}</p>
+                </td>
+                <td className="whitespace-nowrap px-3 py-2 text-xs">{j.submitted}</td>
+                <td className="whitespace-nowrap px-3 py-2">{j.pay}</td>
+                <td className="px-3 py-2">
+                  {j.region}
+                  <p className="text-xs text-faint">{j.city}</p>
+                </td>
+                <td className="px-3 py-2 text-xs">{j.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rows.length === 0 ? (
+          <p className="bg-elevated px-4 py-6 text-center text-sm text-muted">
+            No applications match.
+          </p>
+        ) : null}
+      </div>
+    </section>
   );
 }

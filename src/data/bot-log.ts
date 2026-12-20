@@ -1015,3 +1015,81 @@ RECORDS
 - Then email a record from [YOUR WORK EMAIL] to [YOUR PERSONAL EMAIL], numbered in order ("Daily Job Application N"), attaching the resume PDF, cover letter PDF, and screenshot. The body lists the job, location, drive distance and time, every question and answer, and the cover letter text.
 - At the end of each day, email a daily summary: every application submitted, locations, distances, replies received, and what is still queued.
 - Watch [YOUR WORK EMAIL] for employer replies, interview invites, and assessment links, and tell the person about them.`;
+
+/** Employer reply tracker with next-step status, including the Dec 20 Cozey reply. No names, emails, or phone numbers. */
+export type ReplyStatus = "Action Needed" | "Deadline Passed" | "Caution" | "Info";
+export type TrackedReply = {
+  company: string;
+  role: string;
+  pay: string;
+  at: string;
+  kind: string;
+  text: string;
+  next: string;
+  status: ReplyStatus;
+};
+
+export const REPLY_TRACKER: TrackedReply[] = [
+  {
+    company: "Cozey",
+    role: "Customer Happiness Ambassador (remote)",
+    pay: "$50,000/yr",
+    at: "Dec 20, 1:40 PM",
+    kind: "Screening questionnaire",
+    text: "Sent a screening questionnaire to fill out, with the company's Culture Playbook PDF attached. The role needs availability for varying shifts between 8 AM and midnight ET, Monday through Sunday.",
+    next: "Decide whether to fill out the screening questionnaire.",
+    status: "Action Needed",
+  },
+  {
+    company: "Vida's Vision",
+    role: "Sales (marketing & sales firm)",
+    pay: "Not listed",
+    at: "Dec 17, 5:07 PM",
+    kind: "Follow-up",
+    text: "Followed up (first email Dec 14, 5:48 PM) and asked for availability to connect if still interested.",
+    next: "Reply with availability if still interested.",
+    status: "Action Needed",
+  },
+  {
+    company: "DUCA Credit Union",
+    role: "Member Connect Representative",
+    pay: "Not listed",
+    at: "Dec 16, 9:52 AM",
+    kind: "Phone screen invite",
+    text: "Invited a 30-minute phone screen, booked through a scheduling link or by replying with availability.",
+    next: "Book the phone screen if still interested.",
+    status: "Action Needed",
+  },
+  {
+    company: "Bell (Best Buy Express)",
+    role: "Sales Consultant (Square One)",
+    pay: "Not listed",
+    at: "Dec 16, 1:01 AM",
+    kind: "Reminder",
+    text: "Moved to round two, a pre-screening video questionnaire (Dec 14, 1:01 AM). The reminder said it was not done yet, with a deadline of Dec 18, 1:01 AM ET.",
+    next: "The video questionnaire deadline has passed.",
+    status: "Deadline Passed",
+  },
+  {
+    company: "Global Trade & Distribution",
+    role: "E-commerce Customer Service Representative",
+    pay: "$20/hr",
+    at: "Dec 14, 12:56 PM",
+    kind: "Interview invite",
+    text: "Invited an in-person interview in Concord on Dec 15–17. The email landed in the spam folder and came from a free webmail address.",
+    next: "Check that the invite is genuine before responding. The interview dates have passed.",
+    status: "Caution",
+  },
+  {
+    company: "Optima Communications",
+    role: "Inbound Customer Service Specialist",
+    pay: "$19.75/hr + $0–3 bonus",
+    at: "Dec 13, 6:24 PM",
+    kind: "Next step",
+    text: "Confirmed the application and asked for a mandatory online reference check with at least 2 references.",
+    next: "Complete the online reference check if still interested.",
+    status: "Action Needed",
+  },
+];
+
+export const REPLY_TRACKER_COMPANIES = new Set(REPLY_TRACKER.map((r) => r.company)).size;
