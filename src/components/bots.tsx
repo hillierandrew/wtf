@@ -27,6 +27,8 @@ import {
 } from "@/data/bot-log";
 import { SARAH_STATS } from "@/data/sarah-jobs";
 import { SarahJourney } from "@/components/sarah-journey";
+import { AndrewOptions } from "@/components/andrew-options";
+import { ANDREW_OPTIONS_STATS } from "@/data/andrew-jobs";
 import {
   Briefcase,
   Building2,
@@ -160,6 +162,8 @@ export function Bots({ onLock }: { onLock: () => void }) {
               {BOT_AS_OF}. Intersections and rents. No house numbers, names, or contact details.
             </p>
 
+            <AndrewOptions />
+
             <section className="grid grid-cols-2 gap-3">
               <Stat icon={Building2} label="Places messaged" value={HOUSING.looked} />
               <Stat icon={MessageSquare} label="Messages sent" value={HOUSING.sent} />
@@ -178,7 +182,7 @@ export function Bots({ onLock }: { onLock: () => void }) {
               <p className="mt-1 text-sm text-muted">
                 Everything the job search bot did from Dec 13 to Dec 19, 2026 (ET).
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
                 <Mini label="Submitted (log)" value={JOB_TOTALS.submitted} />
                 <Mini label="Skipped" value={JOB_TOTALS.skipped} />
                 <Mini label="Still queued" value={JOB_TOTALS.queued} />
@@ -636,6 +640,7 @@ function CombinedBanner() {
     JOB_TOTALS.resumePdfs + JOB_TOTALS.coverPdfs + SARAH_STATS.resumePdfs + SARAH_STATS.coverPdfs;
   const items = [
     { label: "Applications submitted for Andrew", value: JOB_TOTALS.submitted },
+    { label: "Active job options for Andrew (find-only)", value: ANDREW_OPTIONS_STATS.total },
     { label: "Active remote jobs for Sarah B.", value: SARAH_STATS.active },
     { label: "Tailored résumés & cover letters", value: pdfs },
     { label: "Employer replies (Andrew)", value: REPLY_TRACKER.length },

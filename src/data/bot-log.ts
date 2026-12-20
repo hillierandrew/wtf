@@ -30,7 +30,7 @@ export type Place = {
   messages: Turn[];
 };
 
-export const BOT_AS_OF = "Updated Dec 19, 2026 (ET)";
+export const BOT_AS_OF = "Updated Dec 20, 2026 (ET)";
 
 const INTRO =
   "Hi, my name is Andrew. Is this still available? I work nearby at Mavis and Burnhamthorpe and I'm looking for a long-term place, ideally moving in January 1 or sometime in January. I can have first and last month's rent ready. Does it come with a parking spot? I'd like to book a viewing.";
