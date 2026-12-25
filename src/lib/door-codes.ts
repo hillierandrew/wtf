@@ -4,7 +4,7 @@
  * 1111 is the public bot log, chosen on purpose.
  * 2223 is the 3D-themed version of the codes store.
  */
-export type DoorStore = "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes" | "codes3d" | "bots";
+export type DoorStore = "site" | "phone" | "store" | "glass" | "spread" | "zero" | "fit" | "codes" | "codes3d" | "bots" | "box";
 
 export const DOOR_CODES = {
   /** Main PC floor (builder, prices, guides). */
@@ -29,6 +29,8 @@ export const DOOR_CODES = {
   CODES3D: "2223",
   /** Public log of what the bots did. No names or addresses. */
   BOTS: "1111",
+  /** Shut the Box scoreboard. */
+  BOX: "3333",
 } as const;
 
 const DOORS: Record<string, DoorStore> = {
@@ -43,6 +45,7 @@ const DOORS: Record<string, DoorStore> = {
   [DOOR_CODES.CODES]: "codes",
   [DOOR_CODES.CODES3D]: "codes3d",
   [DOOR_CODES.BOTS]: "bots",
+  [DOOR_CODES.BOX]: "box",
 };
 
 /** Which store a typed code opens, or null for a wrong code. */
