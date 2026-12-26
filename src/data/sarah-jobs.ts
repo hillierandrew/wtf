@@ -120,6 +120,10 @@ export const SARAH_MILESTONES: Milestone[] = [
     at: "Dec 20, evening",
     text: "The 189-job list and the 8 noon picks were merged (197), 7 closed postings were removed, and Glassdoor/Indeed star ratings and red-flag badges were added. 190 active jobs remain.",
   },
+  {
+    at: "Dec 26, morning",
+    text: "Added 10 new verified remote Canadian openings (#215–#224), bringing the active list to 200 jobs on Store 1111.",
+  },
 ];
 
 export const SARAH_RULES = [

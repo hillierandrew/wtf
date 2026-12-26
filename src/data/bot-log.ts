@@ -30,7 +30,7 @@ export type Place = {
   messages: Turn[];
 };
 
-export const BOT_AS_OF = "Updated Dec 20, 2026 (ET)";
+export const BOT_AS_OF = "Updated Dec 26, 2026 (ET)";
 
 const INTRO =
   "Hi, my name is Andrew. Is this still available? I work nearby at Mavis and Burnhamthorpe and I'm looking for a long-term place, ideally moving in January 1 or sometime in January. I can have first and last month's rent ready. Does it come with a parking spot? I'd like to book a viewing.";
@@ -1107,6 +1107,16 @@ export type TrackedReply = {
 };
 
 export const REPLY_TRACKER: TrackedReply[] = [
+  {
+    company: "BMO Financial Group",
+    role: "Customer Service Representative (R260032739)",
+    pay: "Not listed",
+    at: "Dec 22, 12:55 AM",
+    kind: "Status update",
+    text: "HR sent an automated update stating they are moving forward with another candidate for req R260032739.",
+    next: "No action needed; closed.",
+    status: "Info",
+  },
   {
     company: "Cozey",
     role: "Customer Happiness Ambassador (remote)",

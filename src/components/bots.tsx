@@ -707,7 +707,7 @@ function CombinedBanner() {
         Tailored PDFs = Andrew's {JOB_TOTALS.resumePdfs} résumés + {JOB_TOTALS.coverPdfs} cover
         letters, plus Sarah B.'s {SARAH_STATS.resumePdfs} résumés + {SARAH_STATS.coverPdfs} cover
         letters. Employer replies = {REPLY_TRACKER.length} reply emails from{" "}
-        {REPLY_TRACKER_COMPANIES} companies, including Cozey on Dec 20.
+        {REPLY_TRACKER_COMPANIES} companies, including BMO on Dec 22 and Cozey on Dec 20.
       </p>
     </section>
   );
