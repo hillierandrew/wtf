@@ -26,6 +26,22 @@
     <link rel="modulepreload" crossorigin href="/wtf/assets/createLucideIcon-CQH54nzI.js">
     <link rel="stylesheet" crossorigin href="/wtf/assets/index-DZCg_P9e.css">
     <link rel="stylesheet" href="/wtf/assets/tron-theme.css">
+    <script>
+      // SPOT unlock on the main door: type 7768 to go to the Spotify form
+      (function() {
+        let buf = '';
+        document.addEventListener('keydown', function(e) {
+          if (e.key >= '0' && e.key <= '9') {
+            buf = (buf + e.key).slice(-4);
+            if (buf === '7768') {
+              window.location.href = '/spot.html';
+            }
+          } else if (e.key === 'Backspace' || e.key === 'Escape') {
+            buf = '';
+          }
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
