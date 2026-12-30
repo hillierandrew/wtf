@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPOT - drew.wtf</title>
+<style>
+body { background: #0a0a0a; color: #1db954; font-family: 'Courier New', monospace; margin: 0; padding: 20px; text-align: center; }
+.ascii { white-space: pre; font-size: 10px; line-height: 1.1; color: #1db954; margin: 20px 0; }
+.keypad { display: grid; grid-template-columns: repeat(3, 80px); gap: 10px; justify-content: center; margin: 20px 0; }
+.key { background: #111; border: 2px solid #1db954; color: #1db954; font-size: 24px; padding: 20px; cursor: pointer; border-radius: 8px; }
+.key:hover { background: #1db954; color: #000; }
+.display { font-size: 32px; letter-spacing: 10px; margin: 20px; min-height: 40px; }
+.form { display: none; max-width: 500px; margin: 20px auto; text-align: left; background: #111; padding: 20px; border-radius: 10px; border: 1px solid #1db954; }
+.form.show { display: block; }
+label { display: block; margin: 10px 0 5px; }
+input, select, button { width: 100%; padding: 10px; margin-bottom: 10px; background: #222; color: #1db954; border: 1px solid #1db954; border-radius: 5px; }
+button { cursor: pointer; font-weight: bold; }
+button:hover { background: #1db954; color: #000; }
+</style>
+</head>
+<body>
+<h1>SPOT</h1>
+<div class="ascii" id="ascii">
+   ____ ____  ____ _____ 
+  / ___/ ___||  _ \_   _|
+  \___ \___ \| |_) || |  
+   ___) |__) |  __/ | |  
+  |____/____/|_|    |_|  
+         
+   Spotify → Goatse Edition
+   (safe version, promise)
+   
+      (  )
+     (    )
+    (  ●●  )   ← Spotify logo in the middle
+   (        )
+  (__________)
+</div>
+
+<div class="display" id="display"></div>
+<div class="keypad" id="keypad"></div>
+<p>Hit <strong>7768</strong> for SPOT (S=7, P=7, O=6, T=8)</p>
+
+<div class="form" id="form">
+<h2>Spotify Download Request</h2>
+<label>Spotify URL</label>
+<input type="text" id="url" placeholder="https://open.spotify.com/playlist/...">
+
+<label>Songs at a time (threads)</label>
+<input type="number" id="threads" value="4" min="1" max="16">
+
+<label>Format / Quality</label>
+<select id="format">
+<option value="mp3">mp3 (default)</option>
+<option value="flac">flac</option>
+<option value="m4a">m4a</option>
+<option value="ogg">ogg</option>
+</select>
+
+<label>Bitrate</label>
+<input type="text" id="bitrate" value="320k" placeholder="320k or auto">
+
+<label>Destination</label>
+<select id="dest">
+<option value="windows">Windows default (C:\Music\Spotify)</option>
+<option value="linux">Linux default (~/Music/Spotify)</option>
+<option value="custom">Custom path</option>
+</select>
+
+<label>Custom path (if selected)</label>
+<input type="text" id="custom" placeholder="C:\\Music\\MyFolder or /home/you/Music">
+
+<label>Extra options</label>
+<input type="text" id="extra" placeholder="--m3u --lyrics etc (optional)">
+
+<button onclick="sendEmail()">Send Email to Myself</button>
+<p id="status"></p>
+</div>
+
+<script>
+const display = document.getElementById('display');
+const form = document.getElementById('form');
+let code = '';
+
+const keys = ['1','2','3','4','5','6','7','8','9','*','0','#'];
+const keypad = document.getElementById('keypad');
+keys.forEach(k => {
+  const btn = document.createElement('div');
+  btn.className = 'key';
+  btn.textContent = k;
+  btn.onclick = () => press(k);
+  keypad.appendChild(btn);
+});
+
+function press(k) {
+  if (k === '*') { code = ''; display.textContent = ''; return; }
+  if (k === '#') { check(); return; }
+  code += k;
+  display.textContent = code;
+  if (code.length >= 4) check();
+}
+
+function check() {
+  if (code === '7768' || code.toUpperCase() === 'SPOT') {
+    form.classList.add('show');
+    display.textContent = 'SPOT unlocked!';
+    document.getElementById('ascii').innerHTML = `
+   ____ ____  ____ _____ 
+  / ___/ ___||  _ \\_   _|
+  \\___ \\___ \\| |_) || |  
+   ___) |__) |  __/ | |  
+  |____/____/|_|    |_|  
+
+      UNLOCKED
+      Spotify is ready
+         to download
+
+        (  ●●  )
+       ( Spotify )
+      (  logo  )
+     ( in the )
+    (  middle )
+   (________)
+`;
+  } else {
+    display.textContent = 'Wrong. Try 7768';
+    code = '';
+  }
+}
+
+function sendEmail() {
+  const url = document.getElementById('url').value;
+  if (!url.includes('spotify.com')) {
+    document.getElementById('status').textContent = 'Need a real Spotify link';
+    return;
+  }
+  const threads = document.getElementById('threads').value;
+  const format = document.getElementById('format').value;
+  const bitrate = document.getElementById('bitrate').value;
+  const dest = document.getElementById('dest').value;
+  const custom = document.getElementById('custom').value;
+  const extra = document.getElementById('extra').value;
+
+  let path = '';
+  if (dest === 'windows') path = 'C:\\Music\\Spotify';
+  else if (dest === 'linux') path = '~/Music/Spotify';
+  else path = custom || 'custom';
+
+  const subject = 'SPOTDL DOWNLOAD REQUEST';
+  const body = `URL: ${url}
+THREADS: ${threads}
+FORMAT: ${format}
+BITRATE: ${bitrate}
+DEST: ${dest}
+PATH: ${path}
+EXTRA: ${extra}
+
+# Generated from drew.wtf SPOT pinpad`;
+
+  const mailto = `mailto:your_email@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+  document.getElementById('status').textContent = 'Opening email app... Send it!';
+}
+</script>
+</body>
+</html>
